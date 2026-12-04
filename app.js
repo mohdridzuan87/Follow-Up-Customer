@@ -792,7 +792,7 @@ function formHTML(c) {
   return `
   <div class="sec">${t("secCust")}</div>
   <div class="fg">
-    <label class="f"><span>${t("fName")}</span><input name="name" placeholder="${t("required")}" value="${esc(c.name || "")}" autocomplete="off"></label>
+    <label class="f"><span>${t("fName")}</span><input name="name" placeholder="Wan Jasni" value="${esc(c.name || "")}" autocomplete="off"></label>
     <div class="f2"><label class="f"><span>${t("fPhone")}</span><input name="phone" type="tel" inputmode="tel" placeholder="012-345 6789" value="${esc(c.phone || "")}"></label>
       <label class="f"><span>${t("fIc")}</span><input name="ic" inputmode="numeric" placeholder="${c.icLast4 ? "•••• " + esc(c.icLast4) : t("ic12")}" maxlength="14"></label></div>
     <label class="f sel"><span>${t("fJob")}</span><select name="job">${opt("", t("notChosen"), c.job || "")}${JOBS.map(j => opt(j.k, L(j), c.job)).join("")}</select></label>
