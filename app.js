@@ -113,9 +113,9 @@ const JOBS = [
   { k: "gov", ms: "Kerajaan", en: "Government" }
 ];
 const DOCS = {
-  salary: [["ic", "IC", "IC"], ["lic", "Lesen memandu", "Driving licence"], ["slip", "Slip gaji 3 bulan", "3 months payslip"], ["bank3", "Penyata bank 3 bulan", "3 months bank statement"], ["epf", "Penyata EPF", "EPF statement"]],
+  salary: [["ic", "IC", "IC"], ["lic", "Lesen memandu", "Driving licence"], ["slip", "Slip gaji 3/6 bulan", "3/6 months payslip"], ["bank3", "Penyata bank 3/6 bulan", "3/6 months bank statement"], ["epf", "Penyata EPF", "EPF statement"]],
   business: [["ic", "IC", "IC"], ["lic", "Lesen memandu", "Driving licence"], ["ssm", "SSM / Lesen perniagaan", "SSM / Business licence"], ["bank6", "Penyata bank 6 bulan", "6 months bank statement"], ["formb", "Borang B / cukai", "Form B / tax return"]],
-  gov: [["ic", "IC", "IC"], ["lic", "Lesen memandu", "Driving licence"], ["slip", "Slip gaji 3 bulan", "3 months payslip"], ["conf", "Surat pengesahan majikan", "Employer confirmation letter"], ["bank3", "Penyata bank 3 bulan", "3 months bank statement"]]
+  gov: [["ic", "IC", "IC"], ["lic", "Lesen memandu", "Driving licence"], ["slip", "Slip gaji 3/6 bulan", "3/6 months payslip"], ["conf", "Surat pengesahan majikan", "Employer confirmation letter"], ["bank3", "Penyata bank 3/6 bulan", "3/6 months bank statement"]]
 };
 const SOURCES = [["fb", "Facebook Ads", "Facebook Ads"], ["tiktok", "TikTok Ads", "TikTok Ads"], ["ig", "Instagram", "Instagram"], ["wa", "WhatsApp", "WhatsApp"], ["google", "Google", "Google"], ["walkin", "Walk in", "Walk in"], ["ref", "Referral", "Referral"], ["repeat", "Repeat Customer", "Repeat Customer"], ["other", "Lain lain", "Others"]];
 // Bank & pembiaya sewa beli kereta di Malaysia, ikut kumpulan (konvensional, Islamik, pembiaya kereta).
