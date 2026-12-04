@@ -43,7 +43,7 @@ const T = {
     secView: "Paparan", theme: "Tema", themeD: "Cerah, gelap atau ikut tetapan phone", light: "Cerah", dark: "Gelap", auto: "Ikut phone",
     lang: "Bahasa", langD: "Bahasa Malaysia atau English",
     secProfile: "Profil", saName: "Nama anda", saNamePh: "Wan Jasni", monthTarget: "Sasaran unit sebulan",
-    secDrive: "Google Drive", driveD: "Simpan data dalam Google Drive anda sendiri. Fail: ", driveOff: "Belum disambung",
+    syncSafe: "Sync dihentikan: fail data dalam Google Drive tidak dapat dibaca, jadi tiada apa ditulis ganti. Data dalam Drive selamat.", secDrive: "Google Drive", driveD: "Simpan data dalam Google Drive anda sendiri. Fail: ", driveOff: "Belum disambung",
     driveOn: "Disambung", signIn: "Sign in dengan Google", syncNow: "Sync sekarang", signOut: "Putuskan Google Drive",
     lastSync: "Sync terakhir", syncing: "Sedang sync…", syncOk: "Data disimpan ke Google Drive", syncErr: "Sync gagal: ",
     reconnect: "Sambung semula Google Drive untuk sync", driveRestore: "Phone hilang atau tukar phone/tablet? Sign in dengan akaun Google yang sama, semua data dimuat semula dan terus sync antara peranti.", clientId: "Google OAuth Client ID", clientIdPh: "xxxx.apps.googleusercontent.com",
@@ -116,7 +116,7 @@ secTools: "Alat", tRenew: "Renewal roadtax & insurance", tRenewD: "Peringatan ta
     secView: "Display", theme: "Theme", themeD: "Light, dark or follow phone setting", light: "Light", dark: "Dark", auto: "Phone",
     lang: "Language", langD: "Bahasa Malaysia or English",
     secProfile: "Profile", saName: "Your name", saNamePh: "Wan Jasni", monthTarget: "Monthly unit target",
-    secDrive: "Google Drive", driveD: "Save your data in your own Google Drive. File: ", driveOff: "Not connected",
+    syncSafe: "Sync paused: the data file in Google Drive could not be read, so nothing was overwritten. Your Drive data is safe.", secDrive: "Google Drive", driveD: "Save your data in your own Google Drive. File: ", driveOff: "Not connected",
     driveOn: "Connected", signIn: "Sign in with Google", syncNow: "Sync now", signOut: "Disconnect Google Drive",
     lastSync: "Last sync", syncing: "Syncing…", syncOk: "Data saved to Google Drive", syncErr: "Sync failed: ",
     reconnect: "Reconnect Google Drive to sync", driveRestore: "Lost or changed phone/tablet? Sign in with the same Google account, all data is loaded back and kept in sync across devices.", clientId: "Google OAuth Client ID", clientIdPh: "xxxx.apps.googleusercontent.com",
@@ -892,11 +892,30 @@ async function syncNow(interactive, quiet) {
   if (syncing) return; syncing = true; syncState = "busy"; updateSyncDot();
   try {
     if (!Drive.hasToken()) { if (!interactive) throw new Error("NEED_SIGNIN"); await Drive.getToken(true); }
-    let fileId = SET.driveFileId, remote = null;
+    // Wan 4 Dec: phone baru TIDAK boleh tulis ganti data dalam Drive. Data digabung (bukan diganti),
+    // fail yang tak boleh dibaca tidak ditulis, dan sambungan pertama buat salinan sandaran dahulu.
+    let fileId = SET.driveFileId, remote = null, firstLink = false;
+    const valid = d => d && Array.isArray(d.customers);
     if (fileId) { try { remote = await Drive.read(fileId); } catch (e) { if (/404/.test(e.message)) fileId = ""; else throw e; } }
-    if (!fileId) { const f = await Drive.findFile(); if (f) { fileId = f.id; remote = await Drive.read(fileId); } }
-    if (remote && Array.isArray(remote.customers)) DB.customers = merge(DB.customers, remote.customers);
-    if (remote && Array.isArray(remote.bankers)) DB.bankers = merge(DB.bankers, remote.bankers);
+    if (!fileId) {
+      firstLink = true;
+      const files = await Drive.findFiles(); let best = null, bestN = -1;
+      remote = { customers: [], bankers: [] };
+      for (const f of files) {
+        const d = await Drive.read(f.id);
+        if (!valid(d)) throw new Error("REMOTE_UNREADABLE");
+        remote.customers = merge(remote.customers, d.customers); remote.bankers = merge(remote.bankers, d.bankers || []);
+        if (d.customers.length > bestN) { best = f; bestN = d.customers.length; }
+      }
+      if (best) fileId = best.id; else remote = null;
+    }
+    if (fileId && !valid(remote)) throw new Error("REMOTE_UNREADABLE");
+    if (remote) {
+      DB.customers = merge(DB.customers, remote.customers); DB.bankers = merge(DB.bankers, remote.bankers || []);
+      const have = new Set(DB.customers.map(c => c.id));
+      if (remote.customers.some(c => !have.has(c.id))) throw new Error("MERGE_GUARD"); // tidak sepatutnya berlaku; jangan tulis
+      if (firstLink && remote.customers.length) await Drive.copy(fileId, `${Drive.fileName()} (backup ${todayISO()})`);
+    }
     const payload = { app: "Follow Up Cust", version: 2, updatedAt: new Date().toISOString(), customers: DB.customers, bankers: DB.bankers };
     if (fileId) await Drive.update(fileId, payload); else fileId = (await Drive.create(payload)).id;
     SET.driveFileId = fileId; SET.lastSync = new Date().toISOString();
@@ -905,7 +924,7 @@ async function syncNow(interactive, quiet) {
     if (interactive && !quiet) toast(t("syncOk"));
   } catch (e) {
     syncState = e.message === "NEED_SIGNIN" ? "" : "err";
-    if (interactive) toast(e.message === "NO_CLIENT_ID" ? t("noClientId") : t("syncErr") + e.message);
+    if (interactive) toast(e.message === "NO_CLIENT_ID" ? t("noClientId") : /REMOTE_UNREADABLE|MERGE_GUARD/.test(e.message) ? t("syncSafe") : t("syncErr") + e.message);
   } finally { syncing = false; if (!SHEET) render(); else updateSyncDot(); }
 }
 async function signIn() {

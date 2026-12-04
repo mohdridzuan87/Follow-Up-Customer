@@ -59,6 +59,19 @@
     return j.files && j.files[0];
   }
 
+  // Semua fail data dengan nama ini (phone lain mungkin pernah cipta fail sendiri).
+  async function findFiles() {
+    const q = encodeURIComponent(`name='${fileName().replace(/'/g, "\\'")}' and trashed=false`);
+    const r = await api(`${API}?q=${q}&spaces=drive&fields=files(id,name,modifiedTime)&orderBy=modifiedTime desc&pageSize=50`);
+    return (await r.json()).files || [];
+  }
+
+  // Salinan sandaran dalam Drive sebelum phone baru mula sync (nama lain, jadi tidak dibaca sebagai data utama).
+  async function copy(id, name) {
+    const r = await api(`${API}/${id}/copy?fields=id`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name, description: "Sandaran automatik Follow Up Cust" }) });
+    return r.json();
+  }
+
   async function read(id) {
     const r = await api(`${API}/${id}?alt=media`);
     const txt = await r.text();
@@ -94,6 +107,6 @@
     token = null; expiry = 0;
   }
 
-  window.Drive = { clientId, fileName, getToken, findFile, read, create, update, email, signOut,
+  window.Drive = { clientId, fileName, getToken, findFile, findFiles, copy, read, create, update, email, signOut,
     hasToken: () => !!token && Date.now() < expiry - 60000 };
 })();
