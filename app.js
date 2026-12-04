@@ -147,6 +147,9 @@ const docCount = c => { const l = docList(c); return { done: l.filter(d => c.doc
 const initials = n => (n || "?").trim().split(/\s+/).slice(0, 2).map(w => w[0]).join("").toUpperCase();
 const carLabel = c => [c.brand && c.brand !== "Toyota" ? c.brand : "Toyota", c.model].filter(Boolean).join(" ");
 const waNum = p => { let d = String(p || "").replace(/\D/g, ""); if (d.startsWith("0")) d = "6" + d; return d; };
+// Proper case nama: "AHMAD BIN ALI" -> "Ahmad bin Ali"
+const LOWER_WORDS = ["bin", "binti", "bt", "bte", "a/l", "a/p", "@", "van", "de"];
+const properCase = v => String(v || "").trim().replace(/\s+/g, " ").toLowerCase().split(" ").map((w, i) => i && LOWER_WORDS.includes(w) ? w : w.replace(/(^|[-(\/.])(\p{L})/gu, (m, p, ch) => p + ch.toUpperCase())).join(" ");
 const isClosed = c => c.status === "deliver"; // Delivered = semua selesai
 const markDelivered = c => { if (c.status !== "deliver") return; c.docs = c.docs || {}; docList(c).forEach(d => c.docs[d.k] = true); };
 const isActive = c => c.status !== "lost" && !isClosed(c);
@@ -457,7 +460,7 @@ function readForm() {
       }
       return;
     }
-    c[n] = el.value.trim();
+    c[n] = n === "name" ? properCase(el.value) : el.value.trim();
   });
 }
 function rerenderForm() {
@@ -592,6 +595,7 @@ document.addEventListener("change", e => {
   const el = e.target;
   if (el.id === "imp" && el.files[0]) return importJSON(el.files[0]);
   if (el.id === "saName") { SET.name = el.value.trim(); saveSet(); return; }
+  if (SHEET && SHEET.mode === "form" && el.name === "name") { el.value = properCase(el.value); return; }
   if (el.id === "saTarget") { SET.target = Math.max(1, +el.value || 6); saveSet(); return; }
   if (SHEET && SHEET.mode === "form" && ["brandSel", "model", "variant", "payment", "colour"].includes(el.name)) {
     readForm();
