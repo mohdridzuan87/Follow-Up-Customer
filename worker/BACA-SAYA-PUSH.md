@@ -10,6 +10,10 @@ Matikan notifikasi dalam app untuk padam rekod phone itu.
 
 Tiada pemboleh ubah atau secret diperlukan: Worker menjana kunci VAPID sendiri pada permintaan pertama.
 
+> **Status (5 Dis 2026): sudah dideploy** pada akaun Cloudflare Wan: KV `fuc-push-kv`, Worker `fuc-push`
+> (binding `FUC_KV`, cron setiap 30 minit). Diuji hujung ke hujung (daftar, hantar push, padam). Langkah di bawah
+> hanya diperlukan jika Wan perlu membina semula. Jika kod `push-worker.js` diubah, tampal semula dan Deploy.
+
 ## Langkah (±5 minit, di dash.cloudflare.com)
 
 1. **Buat KV namespace:** Storage & databases → **KV** → **Create** → nama `fuc-push-kv` → Add.
