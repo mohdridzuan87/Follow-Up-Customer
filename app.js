@@ -78,6 +78,7 @@ secTools: "Alat", tRenew: "Renewal roadtax & insurance", tRenewD: "Peringatan ta
     notifOn: "Aktif", notifOff: "Tidak aktif", notifDenied: "Notifikasi disekat. Benarkan notifikasi untuk app ini dalam tetapan browser atau phone.",
     notifNoSupport: "Browser ini tidak menyokong notifikasi. Guna kalendar phone di bawah.", notifBg: "Notifikasi automatik walaupun app ditutup: aktif.",
     notifFg: "Notifikasi muncul bila app dibuka. Untuk peringatan pasti walaupun app tidak dibuka, tambah ke kalendar phone di bawah.",
+    notifPushOn: "Notifikasi push aktif: peringatan sampai ke phone walaupun app ditutup.", notifPushWait: "Push belum disambung ke pelayan. Pastikan ada internet dan buka app semula.", notifPushSent: "Notifikasi push dihantar. Tunggu beberapa saat.",
     notifIos: "iPhone: pasang app ke home screen dahulu (Share > Add to Home Screen), buka dari situ, kemudian hidupkan notifikasi.",
     calAll: "Tambah semua ke kalendar phone", calD: "Fail kalendar (.ics): birthday dan renewal setiap tahun, dengan peringatan. Tambah sekali; untuk customer baru, tekan Kalendar dalam butiran customer.",
     calOne: "Kalendar", calNone: "Tiada birthday atau tarikh register untuk ditambah.", calDone: "{n} acara kalendar disediakan",
@@ -151,6 +152,7 @@ secTools: "Tools", tRenew: "Roadtax & insurance renewal", tRenewD: "Yearly remin
     notifOn: "On", notifOff: "Off", notifDenied: "Notifications are blocked. Allow notifications for this app in your browser or phone settings.",
     notifNoSupport: "This browser does not support notifications. Use the phone calendar below.", notifBg: "Automatic notifications even when the app is closed: on.",
     notifFg: "Notifications show when the app is opened. For reminders even when the app is not opened, add them to your phone calendar below.",
+    notifPushOn: "Push notifications on: reminders reach your phone even when the app is closed.", notifPushWait: "Push is not connected to the server yet. Make sure you are online and reopen the app.", notifPushSent: "Push notification sent. Wait a few seconds.",
     notifIos: "iPhone: install the app to the home screen first (Share > Add to Home Screen), open it from there, then turn on notifications.",
     calAll: "Add all to phone calendar", calD: "Calendar file (.ics): birthdays and yearly renewals, with reminders. Add once; for new customers, tap Calendar in the customer details.",
     calOne: "Calendar", calNone: "No birthdays or registration dates to add.", calDone: "{n} calendar events ready",
@@ -206,7 +208,7 @@ const LS = { data: "fuc.data", set: "fuc.settings", cars: "fuc.cars" };
 const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch { return d; } };
 let DB = load(LS.data, { customers: [] });
 if (!Array.isArray(DB.bankers)) DB.bankers = [];
-let SET = Object.assign({ lang: "ms", theme: "auto", name: "", target: 6, driveOn: false, driveFileId: "", lastSync: "", driveEmail: "", notifOn: false, notifHour: 9, notifBg: false }, load(LS.set, {}));
+let SET = Object.assign({ lang: "ms", theme: "auto", name: "", target: 6, driveOn: false, driveFileId: "", lastSync: "", driveEmail: "", notifOn: false, notifHour: 9, notifBg: false, notifPush: false }, load(LS.set, {}));
 let CARS = (load(LS.cars, null) || {}).cars || window.CARS_FALLBACK || [];
 let CARS_META = (load(LS.cars, null) || {}).at || "";
 const saveSet = () => localStorage.setItem(LS.set, JSON.stringify(SET));
@@ -687,11 +689,41 @@ function buildReminders() {
   });
   return items.sort((a, b) => a.notifyOn.localeCompare(b.notifyOn));
 }
+// ---- Web Push (Wan 5 Dec 2026): pelayan Cloudflare Worker hantar peringatan walaupun app ditutup (termasuk iPhone) ----
+const PUSH = () => (window.FUC_CONFIG && window.FUC_CONFIG.pushServer) || "";
+const pushSupported = () => !!PUSH() && "serviceWorker" in navigator && "PushManager" in window;
+const u8FromB64u = s => { s = s.replace(/-/g, "+").replace(/_/g, "/"); while (s.length % 4) s += "="; const b = atob(s); return Uint8Array.from(b, c => c.charCodeAt(0)); };
+const pushPost = (path, body) => fetch(PUSH() + path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+async function pushSub(create) {
+  const reg = navigator.serviceWorker && await navigator.serviceWorker.getRegistration(); if (!reg) return null;
+  let s = await reg.pushManager.getSubscription();
+  if (s || !create) return s;
+  const key = u8FromB64u((await (await fetch(PUSH() + "/vapid")).json()).publicKey);
+  try { return await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key }); }
+  catch (e) { const old = await reg.pushManager.getSubscription(); if (old) await old.unsubscribe(); return reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key }); }
+}
+// Hantar senarai peringatan ke pelayan (hanya bila berubah, supaya tidak membazir tulis KV).
+async function pushSync(payload, force) {
+  if (!pushSupported() || !payload.on) return;
+  const s = await pushSub(true); if (!s) return;
+  const body = { subscription: s.toJSON(), hour: payload.hour, tz: -new Date().getTimezoneOffset(), items: payload.items };
+  const sig = JSON.stringify([body.subscription.endpoint, body.hour, body.tz, body.items]);
+  let h = 0; for (let i = 0; i < sig.length; i++) h = (Math.imul(h, 31) + sig.charCodeAt(i)) | 0;
+  if (!force && SET.notifPush && localStorage.getItem("fuc.pushHash") === String(h)) return;
+  const r = await pushPost("/sub", body); if (!r.ok) throw new Error("push_sub_" + r.status);
+  localStorage.setItem("fuc.pushHash", String(h));
+  if (!SET.notifPush) { SET.notifPush = true; saveSet(); render(); }
+}
+async function pushOff() {
+  try { const s = pushSupported() && await pushSub(false); if (s) { const ep = s.endpoint; await s.unsubscribe(); await pushPost("/unsub", { endpoint: ep }).catch(() => {}); } } catch (e) {}
+  SET.notifPush = false; localStorage.removeItem("fuc.pushHash");
+}
 let remTimer = null;
 function queueReminders() { if (!SET.notifOn) return; clearTimeout(remTimer); remTimer = setTimeout(() => writeReminders(false), 1000); }
 async function writeReminders(checkNow) {
   const on = SET.notifOn && notifSupported && Notification.permission === "granted";
-  const payload = { on, hour: SET.notifHour || 9, items: on ? buildReminders() : [] };
+  const payload = { on, hour: SET.notifHour || 9, items: on ? buildReminders() : [], server: on && SET.notifPush ? PUSH() : "" };
+  if (on) pushSync(payload, false).catch(() => {}); // senyap: jika pelayan tidak dapat dicapai, cuba lagi pada kali seterusnya
   try { if ("caches" in window) await (await caches.open("fuc-rem")).put("__reminders.json", new Response(JSON.stringify(payload), { headers: { "Content-Type": "application/json" } })); } catch (e) {}
   if (!checkNow || !on) return;
   const ctl = navigator.serviceWorker && navigator.serviceWorker.controller;
@@ -716,10 +748,14 @@ async function enableNotif() {
       if (st.state === "granted") { await reg.periodicSync.register("fuc-reminders", { minInterval: 6 * 60 * 60 * 1000 }); SET.notifBg = true; }
     }
   } catch (e) {}
-  saveSet(); await writeReminders(true); toast(t("notifOn")); render();
+  saveSet(); await writeReminders(true); // writeReminders juga mendaftar push (senyap; kad status dikemas kini bila siap)
+  toast(t("notifOn")); render();
 }
 async function testNotif() {
   if (!notifSupported || Notification.permission !== "granted") return enableNotif();
+  if (SET.notifPush) {
+    try { const s = await pushSub(false); if (s) { const r = await (await pushPost("/test", { endpoint: s.endpoint, title: t("nTestT"), body: t("nTestB") })).json(); if (r.ok) return toast(t("notifPushSent")); } } catch (e) {}
+  }
   const reg = navigator.serviceWorker && await navigator.serviceWorker.getRegistration();
   const opt = { body: t("nTestB"), icon: "app-icon-192.png", tag: "fuc-test" };
   if (reg) reg.showNotification(t("nTestT"), opt); else new Notification(t("nTestT"), opt);
@@ -733,7 +769,7 @@ function notifCard() {
     <p class="mut" style="margin:6px 0 0">${t("notifD")}</p>
     ${isIOS && !standalone ? `<p class="mut" style="margin:6px 0 0;color:var(--amber)">${t("notifIos")}</p>` : ""}
     ${perm === "unsupported" ? `<p class="mut" style="margin:6px 0 0">${t("notifNoSupport")}</p>` : perm === "denied" ? `<p class="mut" style="margin:6px 0 0;color:var(--red)">${t("notifDenied")}</p>` : ""}
-    ${on ? `<p class="mut" style="margin:6px 0 0">${SET.notifBg ? t("notifBg") : t("notifFg")}</p>
+    ${on ? `<p class="mut" style="margin:6px 0 0">${SET.notifPush ? t("notifPushOn") : SET.notifBg ? t("notifBg") : pushSupported() ? t("notifPushWait") + " " + t("notifFg") : t("notifFg")}</p>
       <div class="fg" style="margin-top:10px"><label class="f sel"><span>${t("notifHour")}</span><select id="notifHour">${hours.map(h => `<option value="${h}" ${h === (SET.notifHour || 9) ? "selected" : ""}>${String(h).padStart(2, "0")}:00</option>`).join("")}</select></label></div>
       <div class="grid2"><button class="btn" style="margin:0" data-notiftest>${t("notifTest")}</button><button class="btn danger" style="margin:0" data-notifoff>${t("notifOffBtn")}</button></div>`
     : perm !== "unsupported" && perm !== "denied" ? `<button class="btn" data-notifon>${t("notifOnBtn")}</button>` : ""}
@@ -1246,7 +1282,7 @@ document.addEventListener("click", e => {
   if (d.bdaydone) { const c = DB.customers.find(x => x.id === d.bdaydone); c.bdayWished = d.year; log(c, t("bdayDoneT")); touch(c); saveDB(); toast(t("bdayDoneT")); return render(); }
   if (d.addbanker !== undefined) return openBankerForm(null);
   if (d.notifon !== undefined) return enableNotif();
-  if (d.notifoff !== undefined) { SET.notifOn = false; saveSet(); writeReminders(); return render(); }
+  if (d.notifoff !== undefined) { SET.notifOn = false; saveSet(); writeReminders(); pushOff().then(() => { saveSet(); render(); }); return render(); }
   if (d.notiftest !== undefined) return testNotif();
   if (d.calall !== undefined) return exportICS(live());
   if (d.calone) return exportICS(live().filter(c => c.id === d.calone));
