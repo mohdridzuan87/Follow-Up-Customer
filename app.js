@@ -527,7 +527,7 @@ function openBankerForm(id) {
   <div class="sec">${t("tBanker")}</div>
   <div class="fg">
     ${"contacts" in navigator && "select" in (navigator.contacts || {}) ? `<button type="button" class="cchip" style="margin:10px 14px" data-pickcontact>👤 ${t("pickContact")}</button>` : ""}
-    <label class="f"><span>${t("bName")}</span><input name="b_name" placeholder="${t("required")}" value="${esc(b.name || "")}" autocomplete="off"></label>
+    <label class="f"><span>${t("bName")}</span><input name="b_name" placeholder="Wan Jasni" value="${esc(b.name || "")}" autocomplete="off"></label>
     <label class="f sel"><span>${t("bBank")}</span><select name="b_bank">${opt("", t("choose"), b.bank || "")}${BANK_GROUPS.map(g => `<optgroup label="${esc(L(g))}">${g.list.map(x => opt(x, x, b.bank)).join("")}</optgroup>`).join("")}</select></label>
     <div class="f2"><label class="f"><span>${t("bBranch")}</span><input name="b_branch" placeholder="${t("optional")}" value="${esc(b.branch || "")}"></label>
       <label class="f"><span>${t("bPhone")}</span><input name="b_phone" type="tel" inputmode="tel" placeholder="012-345 6789" value="${esc(b.phone || "")}"></label></div>
