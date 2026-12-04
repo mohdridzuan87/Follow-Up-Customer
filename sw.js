@@ -1,6 +1,6 @@
 // Cache ringkas supaya app boleh dibuka tanpa internet. Network dahulu untuk fail app.
 // Juga: notifikasi renewal roadtax & insurans + birthday (Periodic Background Sync, Android Chrome bila app dipasang).
-const C = "fuc-v45";
+const C = "fuc-v46";
 const REM = "fuc-rem"; // senarai peringatan yang ditulis oleh app (bukan fail app, jangan dipadam)
 const FILES = ["./", "index.html", "app-logo.png", "app-icon-192.png", "app-icon-180.png", "manifest.json"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(C).then(c => c.addAll(FILES))); self.skipWaiting(); });
@@ -18,13 +18,15 @@ async function writeJSON(key, v) { const c = await caches.open(REM); await c.put
 // Tunjuk notifikasi untuk peringatan yang jatuh pada hari ini dan belum dinotifikasi.
 async function notifyDue() {
   const data = await readJSON("__reminders.json"); if (!data || !data.on) return;
-  const today = localISO(), hour = new Date().getHours();
-  if (hour < (data.hour || 9)) return;
+  const today = localISO(), d = new Date(), now = d.getHours() * 60 + d.getMinutes(), m1 = data.min != null ? data.min : (data.hour || 9) * 60;
+  if (now < m1) return;
+  const m2 = Math.min(m1 + 360, 1290), two = m2 > m1 && now >= m2; // kali kedua: 6 jam kemudian, tidak lewat 21:30
   const sent = (await readJSON("__sent.json")) || {};
   for (const it of data.items || []) {
-    if (it.notifyOn !== today || sent[it.key]) continue;
-    await self.registration.showNotification(it.title, { body: it.body, tag: it.key, icon: "app-icon-192.png", badge: "app-icon-192.png", data: { url: it.url } });
-    sent[it.key] = today;
+    if (it.notifyOn !== today) continue;
+    const stage = sent[it.key] !== today ? 1 : (two && sent[it.key + "#2"] !== today ? 2 : 0); if (!stage) continue;
+    await self.registration.showNotification(it.title, { body: it.body, tag: stage === 2 ? it.key + ":2" : it.key, icon: "app-icon-192.png", badge: "app-icon-192.png", data: { url: it.url } });
+    if (stage === 1) sent[it.key] = today; if (stage === 2 || two) sent[it.key + "#2"] = today;
   }
   for (const k in sent) if (sent[k] < today.slice(0, 4) + "-01-01" && sent[k] !== today) delete sent[k];
   await writeJSON("__sent.json", sent);
@@ -42,7 +44,7 @@ self.addEventListener("pushsubscriptionchange", e => e.waitUntil((async () => {
   const key = e.oldSubscription && e.oldSubscription.options && e.oldSubscription.options.applicationServerKey;
   const s = e.newSubscription || (key ? await self.registration.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key }) : null);
   if (!s) return;
-  await fetch(data.server + "/sub", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ subscription: s.toJSON(), hour: data.hour || 9, tz: -new Date().getTimezoneOffset(), items: data.items || [] }) });
+  await fetch(data.server + "/sub", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ subscription: s.toJSON(), min: data.min != null ? data.min : (data.hour || 9) * 60, tz: -new Date().getTimezoneOffset(), items: data.items || [] }) });
 })()));
 self.addEventListener("periodicsync", e => { if (e.tag === "fuc-reminders") e.waitUntil(notifyDue()); });
 self.addEventListener("message", e => { if (e.data === "fuc-check") e.waitUntil(notifyDue()); });

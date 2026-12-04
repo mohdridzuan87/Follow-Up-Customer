@@ -73,7 +73,7 @@ secTools: "Alat", tRenew: "Renewal roadtax & insurance", tRenewD: "Peringatan ta
     msgLang: "Bahasa mesej", msgLangD: "Ayat WhatsApp siap ditulis", remindBtn: "Ingatkan", wishBtn: "Wish", pickContact: "Pilih dari kenalan phone",
     srcHint: "Sumber yang bawa customer, dan yang betul betul close.", srcLow: "Data belum cukup", srcLowD: "{n} lead · peratus dipaparkan selepas 5 lead",
     srcRate: "{c} close daripada {n} lead", srcNote: "Close bermaksud Delivered. Lost dikira dalam jumlah lead. Peratus closing perlu sekurang-kurangnya 5 lead supaya tidak mengelirukan.", noSource: "Pilih sumber lead dalam borang customer untuk lihat analisis ini.",
-    secNotif: "Notifikasi phone", notifD: "Peringatan renewal roadtax & insurans (30 hari, 7 hari dan pada hari tamat) dan birthday customer (pada hari jadi).",
+    secNotif: "Notifikasi phone", notifD: "Peringatan renewal roadtax & insurans (30 hari, 7 hari dan pada hari tamat) dan birthday customer (pada hari jadi). Setiap peringatan dihantar 2 kali pada hari itu (masa pilihan dan 6 jam kemudian, paling lewat 21:30).",
     notifOnBtn: "Hidupkan notifikasi", notifOffBtn: "Matikan notifikasi", notifTest: "Uji notifikasi", notifHour: "Masa peringatan",
     notifOn: "Aktif", notifOff: "Tidak aktif", notifDenied: "Notifikasi disekat. Benarkan notifikasi untuk app ini dalam tetapan browser atau phone.",
     notifNoSupport: "Browser ini tidak menyokong notifikasi. Guna kalendar phone di bawah.", notifBg: "Notifikasi automatik walaupun app ditutup: aktif.",
@@ -147,7 +147,7 @@ secTools: "Tools", tRenew: "Roadtax & insurance renewal", tRenewD: "Yearly remin
     msgLang: "Message language", msgLangD: "WhatsApp text ready to send", remindBtn: "Remind", wishBtn: "Wish", pickContact: "Pick from phone contacts",
     srcHint: "Sources that bring customers, and the ones that actually close.", srcLow: "Not enough data", srcLowD: "{n} leads · percentage shown after 5 leads",
     srcRate: "{c} closed of {n} leads", srcNote: "Closed means Delivered. Lost is counted in total leads. Closing rate needs at least 5 leads so it is not misleading.", noSource: "Choose a lead source in the customer form to see this analysis.",
-    secNotif: "Phone notifications", notifD: "Reminders for roadtax & insurance renewal (30 days, 7 days and on the expiry day) and customer birthdays (on the day).",
+    secNotif: "Phone notifications", notifD: "Reminders for roadtax & insurance renewal (30 days, 7 days and on the expiry day) and customer birthdays (on the day). Each reminder is sent twice that day (at your chosen time and 6 hours later, 21:30 at the latest).",
     notifOnBtn: "Turn on notifications", notifOffBtn: "Turn off notifications", notifTest: "Test notification", notifHour: "Reminder time",
     notifOn: "On", notifOff: "Off", notifDenied: "Notifications are blocked. Allow notifications for this app in your browser or phone settings.",
     notifNoSupport: "This browser does not support notifications. Use the phone calendar below.", notifBg: "Automatic notifications even when the app is closed: on.",
@@ -209,6 +209,9 @@ const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; 
 let DB = load(LS.data, { customers: [] });
 if (!Array.isArray(DB.bankers)) DB.bankers = [];
 let SET = Object.assign({ lang: "ms", theme: "auto", name: "", target: 6, driveOn: false, driveFileId: "", lastSync: "", driveEmail: "", notifOn: false, notifHour: 9, notifBg: false, notifPush: false }, load(LS.set, {}));
+// Masa notifikasi: minit sejak tengah malam, lalai 09:30. Pelayan semak sejam sekali pada minit :30, jadi hanya :30 ditawarkan. Tetapan lama (jam) dipindahkan ke jam:30.
+if (SET.notifMin == null) SET.notifMin = (SET.notifHour && SET.notifHour !== 9 ? SET.notifHour : 9) * 60 + 30;
+const NOTIF_GAP = 360, NOTIF_LAST = 1290; // kali kedua: 6 jam selepas kali pertama, tidak lewat 21:30
 let CARS = (load(LS.cars, null) || {}).cars || window.CARS_FALLBACK || [];
 let CARS_META = (load(LS.cars, null) || {}).at || "";
 const saveSet = () => localStorage.setItem(LS.set, JSON.stringify(SET));
@@ -706,8 +709,8 @@ async function pushSub(create) {
 async function pushSync(payload, force) {
   if (!pushSupported() || !payload.on) return;
   const s = await pushSub(true); if (!s) return;
-  const body = { subscription: s.toJSON(), hour: payload.hour, tz: -new Date().getTimezoneOffset(), items: payload.items };
-  const sig = JSON.stringify([body.subscription.endpoint, body.hour, body.tz, body.items]);
+  const body = { subscription: s.toJSON(), min: payload.min, tz: -new Date().getTimezoneOffset(), items: payload.items };
+  const sig = JSON.stringify([body.subscription.endpoint, body.min, body.tz, body.items]);
   let h = 0; for (let i = 0; i < sig.length; i++) h = (Math.imul(h, 31) + sig.charCodeAt(i)) | 0;
   if (!force && SET.notifPush && localStorage.getItem("fuc.pushHash") === String(h)) return;
   const r = await pushPost("/sub", body); if (!r.ok) throw new Error("push_sub_" + r.status);
@@ -722,7 +725,7 @@ let remTimer = null;
 function queueReminders() { if (!SET.notifOn) return; clearTimeout(remTimer); remTimer = setTimeout(() => writeReminders(false), 1000); }
 async function writeReminders(checkNow) {
   const on = SET.notifOn && notifSupported && Notification.permission === "granted";
-  const payload = { on, hour: SET.notifHour || 9, items: on ? buildReminders() : [], server: on && SET.notifPush ? PUSH() : "" };
+  const payload = { on, min: SET.notifMin, items: on ? buildReminders() : [], server: on && SET.notifPush ? PUSH() : "" };
   if (on) pushSync(payload, false).catch(() => {}); // senyap: jika pelayan tidak dapat dicapai, cuba lagi pada kali seterusnya
   try { if ("caches" in window) await (await caches.open("fuc-rem")).put("__reminders.json", new Response(JSON.stringify(payload), { headers: { "Content-Type": "application/json" } })); } catch (e) {}
   if (!checkNow || !on) return;
@@ -731,9 +734,13 @@ async function writeReminders(checkNow) {
 }
 // Tanpa service worker (contoh: http tempatan): tunjuk notifikasi terus dari halaman.
 function notifyInPage(p) {
-  const today = todayISO(); if (new Date().getHours() < p.hour) return;
+  const today = todayISO(), d = new Date(), now = d.getHours() * 60 + d.getMinutes(); if (now < p.min) return;
+  const m2 = Math.min(p.min + NOTIF_GAP, NOTIF_LAST), two = m2 > p.min && now >= m2;
   const sent = load("fuc.sent", {});
-  p.items.filter(it => it.notifyOn === today && !sent[it.key]).forEach(it => { try { new Notification(it.title, { body: it.body, tag: it.key, icon: "app-icon-192.png" }); sent[it.key] = today; } catch (e) {} });
+  p.items.filter(it => it.notifyOn === today).forEach(it => {
+    const stage = sent[it.key] !== today ? 1 : (two && sent[it.key + "#2"] !== today ? 2 : 0); if (!stage) return;
+    try { new Notification(it.title, { body: it.body, tag: stage === 2 ? it.key + ":2" : it.key, icon: "app-icon-192.png" }); if (stage === 1) sent[it.key] = today; if (stage === 2 || two) sent[it.key + "#2"] = today; } catch (e) {}
+  });
   localStorage.setItem("fuc.sent", JSON.stringify(sent));
 }
 async function enableNotif() {
@@ -762,7 +769,7 @@ async function testNotif() {
 }
 function notifCard() {
   const perm = notifSupported ? Notification.permission : "unsupported", on = SET.notifOn && perm === "granted";
-  const hours = [7, 8, 9, 10, 12, 14, 18, 20, 21];
+  const hours = [7, 8, 9, 10, 11, 12, 14, 16, 18, 20, 21];
   return `<div class="sec">${t("secNotif")}</div>
   <div class="card">
     <div class="row"><div class="lbl">🔔 ${t("secNotif")}</div><span class="pill" style="${on ? "color:var(--green)" : ""}">${on ? t("notifOn") : t("notifOff")}</span></div>
@@ -770,7 +777,7 @@ function notifCard() {
     ${isIOS && !standalone ? `<p class="mut" style="margin:6px 0 0;color:var(--amber)">${t("notifIos")}</p>` : ""}
     ${perm === "unsupported" ? `<p class="mut" style="margin:6px 0 0">${t("notifNoSupport")}</p>` : perm === "denied" ? `<p class="mut" style="margin:6px 0 0;color:var(--red)">${t("notifDenied")}</p>` : ""}
     ${on ? `<p class="mut" style="margin:6px 0 0">${SET.notifPush ? t("notifPushOn") : SET.notifBg ? t("notifBg") : pushSupported() ? t("notifPushWait") + " " + t("notifFg") : t("notifFg")}</p>
-      <div class="fg" style="margin-top:10px"><label class="f sel"><span>${t("notifHour")}</span><select id="notifHour">${hours.map(h => `<option value="${h}" ${h === (SET.notifHour || 9) ? "selected" : ""}>${String(h).padStart(2, "0")}:00</option>`).join("")}</select></label></div>
+      <div class="fg" style="margin-top:10px"><label class="f sel"><span>${t("notifHour")}</span><select id="notifHour">${hours.map(h => `<option value="${h * 60 + 30}" ${h * 60 + 30 === SET.notifMin ? "selected" : ""}>${String(h).padStart(2, "0")}:30</option>`).join("")}</select></label></div>
       <div class="grid2"><button class="btn" style="margin:0" data-notiftest>${t("notifTest")}</button><button class="btn danger" style="margin:0" data-notifoff>${t("notifOffBtn")}</button></div>`
     : perm !== "unsupported" && perm !== "denied" ? `<button class="btn" data-notifon>${t("notifOnBtn")}</button>` : ""}
   </div>
@@ -790,16 +797,16 @@ function exportICS(list) {
       const msg = bdayText(c);
       const sum = t("calBday", { name: c.name });
       ev.push(["BEGIN:VEVENT", `UID:fuc-b-${c.id}@follow-up-cust`, "DTSTAMP:" + stamp, "DTSTART;VALUE=DATE:" + ymd(bd), "DTEND;VALUE=DATE:" + ymd(addDays(bd, 1)), "RRULE:FREQ=YEARLY",
-        "SUMMARY:" + tx(sum), "DESCRIPTION:" + tx((c.phone ? t("calWa", { link: waLink(c.phone, msg) }) + "\n\n" : "") + msg), "TRANSP:TRANSPARENT", ...alarm("PT" + (SET.notifHour || 9) + "H", sum), "END:VEVENT"]);
+        "SUMMARY:" + tx(sum), "DESCRIPTION:" + tx((c.phone ? t("calWa", { link: waLink(c.phone, msg) }) + "\n\n" : "") + msg), "TRANSP:TRANSPARENT", ...alarm("PT" + SET.notifMin + "M", sum), "END:VEVENT"]);
     }
     const cyc = nextRenew(c, today);
     if (cyc) {
       const msg = renewText(c, cyc);
       const sum = t("calRenew", { name: c.name }) + (carTxt(c) ? " (" + carTxt(c) + ")" : "");
-      const h = SET.notifHour || 9;
+      const m = SET.notifMin;
       ev.push(["BEGIN:VEVENT", `UID:fuc-r-${c.id}@follow-up-cust`, "DTSTAMP:" + stamp, "DTSTART;VALUE=DATE:" + ymd(cyc), "DTEND;VALUE=DATE:" + ymd(addDays(cyc, 1)), "RRULE:FREQ=YEARLY",
         "SUMMARY:" + tx(sum), "DESCRIPTION:" + tx((c.phone ? t("calWa", { link: waLink(c.phone, msg) }) + "\n\n" : "") + msg), "TRANSP:TRANSPARENT",
-        ...alarm(`-P29DT${24 - h}H`, sum), ...alarm(`-P6DT${24 - h}H`, sum), ...alarm("PT" + h + "H", sum), "END:VEVENT"]);
+        ...alarm(`-PT${30 * 1440 - m}M`, sum), ...alarm(`-PT${7 * 1440 - m}M`, sum), ...alarm("PT" + m + "M", sum), "END:VEVENT"]);
     }
   });
   if (!ev.length) return toast(t("calNone"));
@@ -1310,7 +1317,7 @@ document.addEventListener("change", e => {
   if (SHEET && SHEET.mode === "form" && el.name === "name") { el.value = properCase(el.value); return; }
   if (el.id === "saTarget") { SET.target = Math.max(1, +el.value || 6); saveSet(); return; }
   if (el.dataset.rf) { RF[el.dataset.rf] = el.value; return render(); }
-  if (el.id === "notifHour") { SET.notifHour = +el.value; saveSet(); writeReminders(); return; }
+  if (el.id === "notifHour") { SET.notifMin = +el.value; saveSet(); writeReminders(); return; }
   if (SHEET && SHEET.mode === "form" && el.name === "bankerId") { readForm(); return rerenderForm(); }
   if (SHEET && SHEET.mode === "form" && el.dataset.bankadd !== undefined) { readForm(); return rerenderForm(); }
   if (SHEET && SHEET.mode === "form" && ["brand", "model", "variant", "payment", "colour"].includes(el.name)) {

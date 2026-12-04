@@ -7,18 +7,20 @@
 //
 // Tetapan Cloudflare (tiada pemboleh ubah/secret diperlukan; kunci VAPID dijana sendiri oleh Worker):
 //   KV namespace binding : FUC_KV
-//   Cron Trigger         : */30 * * * *
+//   Cron Trigger         : 30 * * * *   (setiap 60 minit, pada minit :30)
 //
 // Laluan:
 //   GET  /        -> { ok, configured }
 //   GET  /vapid   -> { publicKey }                       (kunci awam untuk langganan push)
-//   POST /sub     { subscription, hour, tz, items }       (daftar/kemas kini peringatan)
+//   POST /sub     { subscription, min, tz, items }        (daftar/kemas kini peringatan; min = minit sejak tengah malam, lalai 570 = 09:30)
 //   POST /unsub   { endpoint }                            (padam langganan)
 //   POST /test    { endpoint }                            (hantar satu notifikasi ujian sekarang)
 
 const SUBJECT = "https://mohdridzuan87.github.io/Follow-Up-Customer/";
 const ALLOWED = ["https://mohdridzuan87.github.io"];
 const MAX_ITEMS = 4000;
+const GAP_MIN = 360;   // peringatan dihantar 2 kali sehari: kali kedua 6 jam selepas kali pertama
+const LAST_MIN = 1290; // kali kedua tidak lewat dari 21:30
 const enc = new TextEncoder();
 
 // ---------- base64url ----------
@@ -95,7 +97,7 @@ const idOf = async (endpoint) => b64u(await crypto.subtle.digest("SHA-256", enc.
 const validSub = (s) => s && typeof s.endpoint === "string" && /^https:\/\//.test(s.endpoint) && s.keys && typeof s.keys.p256dh === "string" && typeof s.keys.auth === "string";
 const localParts = (tzMin, now) => {
   const d = new Date(now + tzMin * 60000);
-  return { date: d.toISOString().slice(0, 10), hour: d.getUTCHours() };
+  return { date: d.toISOString().slice(0, 10), min: d.getUTCHours() * 60 + d.getUTCMinutes() };
 };
 
 // ---------- Cron: hantar peringatan yang sampai masa ----------
@@ -108,15 +110,20 @@ export async function runDue(env, now = Date.now(), send = sendPush) {
     for (const k of page.keys) {
       const rec = await env.FUC_KV.get(k.name, "json"); if (!rec || !validSub(rec.sub)) continue;
       stats.subs++;
-      const { date, hour } = localParts(rec.tz || 0, now);
-      if (hour < (rec.hour || 9)) continue;
+      const { date, min: nowMin } = localParts(rec.tz || 0, now);
+      const m1 = rec.min != null ? rec.min : (rec.hour || 9) * 60; // rekod lama simpan "hour"
+      if (nowMin < m1) continue;
+      const m2 = Math.min(m1 + GAP_MIN, LAST_MIN), two = m2 > m1 && nowMin >= m2;
       const sent = rec.sent || {};
       let dirty = false;
       for (const it of rec.items || []) {
-        if (it.notifyOn !== date || sent[it.key]) continue;
-        const r = await send(rec.sub, { title: it.title, body: it.body, tag: it.key, url: it.url || "./" }, v).catch(() => null);
+        if (it.notifyOn !== date) continue;
+        const done1 = sent[it.key] === date, done2 = sent[it.key + "#2"] === date;
+        const stage = !done1 ? 1 : (two && !done2 ? 2 : 0);
+        if (!stage) continue;
+        const r = await send(rec.sub, { title: it.title, body: it.body, tag: stage === 2 ? it.key + ":2" : it.key, url: it.url || "./" }, v).catch(() => null);
         if (r && (r.status === 404 || r.status === 410)) { await env.FUC_KV.delete(k.name); stats.removed++; dirty = false; break; }
-        if (r && r.status >= 200 && r.status < 300) { sent[it.key] = date; stats.sent++; dirty = true; }
+        if (r && r.status >= 200 && r.status < 300) { if (stage === 1) sent[it.key] = date; if (stage === 2 || two) sent[it.key + "#2"] = date; stats.sent++; dirty = true; }
       }
       if (dirty) {
         for (const key in sent) if (sent[key] < date.slice(0, 4) + "-01-01") delete sent[key];
@@ -151,8 +158,8 @@ export default {
       const id = "s:" + await idOf(input.subscription.endpoint);
       const old = await env.FUC_KV.get(id, "json");
       const tz = Math.max(-840, Math.min(840, Math.round(+input.tz || 0)));
-      const hour = Math.max(0, Math.min(23, Math.round(+input.hour || 9)));
-      await env.FUC_KV.put(id, JSON.stringify({ sub: { endpoint: input.subscription.endpoint, keys: { p256dh: input.subscription.keys.p256dh, auth: input.subscription.keys.auth } }, hour, tz, items, sent: (old && old.sent) || {}, updated: Date.now() }));
+      const min = Math.max(0, Math.min(1439, Math.round(input.min != null ? +input.min || 0 : (+input.hour || 9) * 60)));
+      await env.FUC_KV.put(id, JSON.stringify({ sub: { endpoint: input.subscription.endpoint, keys: { p256dh: input.subscription.keys.p256dh, auth: input.subscription.keys.auth } }, min, tz, items, sent: (old && old.sent) || {}, updated: Date.now() }));
       return json({ ok: true, count: items.length }, 200, h);
     }
     if (path === "/unsub") {
