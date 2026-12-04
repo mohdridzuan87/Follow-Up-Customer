@@ -29,8 +29,8 @@ const T = {
     complete: "Dokumen", allDone: "Selesai", allDoneD: "Delivered: semua langkah dan dokumen selesai.", followUp: "Follow up", followHint: "Tekan ✓ bila dah hubungi. Peringatan seterusnya diset 3 hari lagi.",
     late: "Lewat", today: "Hari ini", next7: "7 hari", next7t: "7 hari akan datang", nothingFollow: "Tiada follow up dalam 7 hari.",
     more: "Lagi", newCust: "Customer baru", editCust: "Edit customer", cancel: "Batal", save: "Simpan", close: "Tutup", edit: "Edit",
-    secCust: "Maklumat customer", fName: "Nama penuh", required: "Wajib", fPhone: "No. telefon", fIc: "No. IC / Passport", ic12: "900101-14-5678 / A12345678",
-    fJob: "Jenis pekerjaan", notChosen: "Belum pilih", icNote: "No. IC penuh tidak disimpan. Hanya tarikh lahir dan 4 digit akhir.",
+    secCust: "Maklumat customer", fName: "Nama penuh", required: "Wajib", fPhone: "No. telefon", fIc: "No. IC / Passport", ic12: "900101-14-5678",
+    fJob: "Jenis pekerjaan", notChosen: "Belum pilih", icNote: "IC Malaysia: tarikh lahir diambil automatik untuk birthday. Warga asing: isi no. passport.",
     secCar: "Kereta", fBrand: "Jenama", otherBrand: "Jenama lain…", fModel: "Model", fVariant: "Variant", fColour: "Warna", optional: "Pilihan",
     fPlate: "No. plat", secSale: "Jualan", fStatus: "Status", fSource: "Sumber lead", choose: "Pilih", fNext: "Follow up seterusnya",
     fPay: "Bayaran", loan: "Pinjaman bank", cash: "Tunai", fBanks: "Bank submit", fApproved: "Bank lulus", fBanker: "Banker",
@@ -102,8 +102,8 @@ secTools: "Alat", tRenew: "Renewal roadtax & insurance", tRenewD: "Peringatan ta
     complete: "Documents", allDone: "All complete", allDoneD: "Delivered: all steps and documents complete.", followUp: "Follow up", followHint: "Tap ✓ once contacted. Next reminder is set 3 days later.",
     late: "Overdue", today: "Today", next7: "7 days", next7t: "Next 7 days", nothingFollow: "No follow ups in the next 7 days.",
     more: "More", newCust: "New customer", editCust: "Edit customer", cancel: "Cancel", save: "Save", close: "Close", edit: "Edit",
-    secCust: "Customer details", fName: "Full name", required: "Required", fPhone: "Phone no.", fIc: "IC / Passport no.", ic12: "900101-14-5678 / A12345678",
-    fJob: "Employment type", notChosen: "Not chosen", icNote: "The full IC no. is not stored. Only date of birth and last 4 digits.",
+    secCust: "Customer details", fName: "Full name", required: "Required", fPhone: "Phone no.", fIc: "IC / Passport no.", ic12: "900101-14-5678",
+    fJob: "Employment type", notChosen: "Not chosen", icNote: "Malaysian IC: date of birth is taken automatically for birthdays. Foreigners: enter the passport no.",
     secCar: "Car", fBrand: "Brand", otherBrand: "Other brand…", fModel: "Model", fVariant: "Variant", fColour: "Colour", optional: "Optional",
     fPlate: "Plate no.", secSale: "Sale", fStatus: "Status", fSource: "Lead source", choose: "Choose", fNext: "Next follow up",
     fPay: "Payment", loan: "Bank loan", cash: "Cash", fBanks: "Banks submitted", fApproved: "Bank approved", fBanker: "Banker",
@@ -171,7 +171,7 @@ const STATUS = [
   { k: "rejected", ms: "Loan Rejected", en: "Loan Rejected", step: 0, extra: true },
   { k: "lost", ms: "Lost", en: "Lost", step: 0, extra: true }
 ];
-const STATUS_COLOR = { prospect: "#a1a1aa", pdoc: "#fbbf24", pproc: "#f97316", lou: "#a78bfa", allocate: "#60a5fa", deliver: "#4ade80", disburse: "#2dd4bf", rejected: "#fb7185", lost: "#f87171" };
+const STATUS_COLOR = { prospect: "#8e8e93", pdoc: "#ffcc00", pproc: "#ff9500", lou: "#af52de", allocate: "#007aff", deliver: "#34c759", disburse: "#30b0c7", rejected: "#ff2d55", lost: "#ff3b30" }; // warna sistem Apple
 const JOBS = [
   { k: "salary", ms: "Makan gaji", en: "Salaried" },
   { k: "business", ms: "Berniaga", en: "Self-employed" },
@@ -252,7 +252,7 @@ let RF = { month: "", model: "", status: "", source: "", bank: "", approved: "" 
 function applyTheme() {
   const th = SET.theme === "auto" ? (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark") : SET.theme;
   document.documentElement.dataset.theme = th;
-  document.querySelector('meta[name=theme-color]').content = th === "light" ? "#f4f4f5" : "#0b0b0c";
+  document.querySelector('meta[name=theme-color]').content = th === "light" ? "#f5f5f7" : "#000000";
   document.documentElement.lang = SET.lang === "en" ? "en" : "ms";
 }
 function toast(msg) { const el = $("#toast"); el.textContent = msg; el.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => el.hidden = true, 2600); }
@@ -267,7 +267,8 @@ function render() {
   updateSyncDot();
 }
 const ICON = {
-  chat: '<svg viewBox="0 0 24 24"><path d="M4 19l1.3-3.6A7.5 7.5 0 1 1 8.6 18.7z"/></svg>',
+  // WhatsApp bulat hijau (Wan 4 Dec): bulatan hijau + gelembung + gagang putih
+  chat: '<svg class="wa" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#25D366" stroke="none"/><path d="M6.3 17.7l.9-2.5a6 6 0 1 1 2.3 2.1z" fill="none" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/><path d="M9.7 9.2c.2-.4.5-.5.8-.5h.3c.2 0 .3.1.4.3l.5 1.2c.1.2 0 .4-.1.5l-.4.5c.4.8 1 1.4 1.8 1.8l.5-.4c.1-.1.3-.2.5-.1l1.2.5c.2.1.3.2.3.4v.3c0 .3-.1.6-.5.8-.5.3-1.3.3-2.4-.2a7 7 0 0 1-2.9-2.9c-.5-1.1-.5-1.9-.2-2.4z" fill="#fff" stroke="none"/></svg>',
   check: '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
   phone: '<svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>',
   pen: '<svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>',
@@ -743,7 +744,7 @@ function openDetail(id) {
   const bday = c.icDob ? `${+c.icDob.slice(8, 10)} ${MONTHS_FULL[+c.icDob.slice(5, 7) - 1]}` : "";
   const body = `
   <div class="dhead"><div class="av">${esc(initials(c.name))}</div><h3>${esc(c.name)}</h3><div class="mut">${esc(c.phone || "")}</div>
-    <div style="margin-top:8px"><span class="pill" style="color:${STATUS_COLOR[st.k]}">${L(st)}</span></div></div>
+    <div style="margin-top:8px"><span class="pill spill" style="--c:${STATUS_COLOR[st.k]}">${L(st)}</span></div></div>
   <div class="acts">
     <a class="act" ${c.phone ? `href="https://wa.me/${waNum(c.phone)}" target="_blank" rel="noopener"` : ""}>${ICON.chat}${t("whatsapp")}</a>
     <a class="act" ${c.phone ? `href="tel:+${waNum(c.phone)}"` : ""}>${ICON.phone}${t("call")}</a>
