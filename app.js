@@ -44,7 +44,7 @@ const T = {
     lang: "Bahasa", langD: "Bahasa Malaysia atau English",
     secProfile: "Profil", saName: "Nama anda", saNamePh: "Wan Jasni", monthTarget: "Sasaran unit sebulan",
     syncSafe: "Sync dihentikan: fail data dalam Google Drive tidak dapat dibaca, jadi tiada apa ditulis ganti. Data dalam Drive selamat.", secDrive: "Google Drive", driveD: "Simpan data dalam Google Drive anda sendiri. Fail: ", driveOff: "Belum disambung",
-    driveOn: "Disambung", drivePaused: "Perlu sambung semula", signIn: "Sign in dengan Google", syncNow: "Sync sekarang", signOut: "Putuskan Google Drive",
+    driveOn: "Disambung", drivePaused: "Perlu sambung semula", keyOn: "kunci kekal aktif", keyGet: "Aktifkan kunci kekal", keyOk: "Kunci kekal aktif. Tiada lagi sambung semula.", keyNone: "Google tidak beri kunci kekal. Lihat worker/BACA-SAYA.md.", signIn: "Sign in dengan Google", syncNow: "Sync sekarang", signOut: "Putuskan Google Drive",
     lastSync: "Sync terakhir", syncing: "Sedang sync…", syncOk: "Data disimpan ke Google Drive", syncErr: "Sync gagal: ",
     reconnect: "Sambung semula Google Drive untuk sync", driveRestore: "Phone hilang atau tukar phone/tablet? Sign in dengan akaun Google yang sama, semua data dimuat semula dan terus sync antara peranti.", clientId: "Google OAuth Client ID", clientIdPh: "xxxx.apps.googleusercontent.com",
     noClientId: "Client ID belum diisi. Ikut langkah di bawah (sekali sahaja).",
@@ -117,7 +117,7 @@ secTools: "Alat", tRenew: "Renewal roadtax & insurance", tRenewD: "Peringatan ta
     lang: "Language", langD: "Bahasa Malaysia or English",
     secProfile: "Profile", saName: "Your name", saNamePh: "Wan Jasni", monthTarget: "Monthly unit target",
     syncSafe: "Sync paused: the data file in Google Drive could not be read, so nothing was overwritten. Your Drive data is safe.", secDrive: "Google Drive", driveD: "Save your data in your own Google Drive. File: ", driveOff: "Not connected",
-    driveOn: "Connected", drivePaused: "Needs reconnect", signIn: "Sign in with Google", syncNow: "Sync now", signOut: "Disconnect Google Drive",
+    driveOn: "Connected", drivePaused: "Needs reconnect", keyOn: "permanent key on", keyGet: "Turn on permanent key", keyOk: "Permanent key on. No more reconnecting.", keyNone: "Google did not issue a permanent key. See worker/BACA-SAYA.md.", signIn: "Sign in with Google", syncNow: "Sync now", signOut: "Disconnect Google Drive",
     lastSync: "Last sync", syncing: "Syncing…", syncOk: "Data saved to Google Drive", syncErr: "Sync failed: ",
     reconnect: "Reconnect Google Drive to sync", driveRestore: "Lost or changed phone/tablet? Sign in with the same Google account, all data is loaded back and kept in sync across devices.", clientId: "Google OAuth Client ID", clientIdPh: "xxxx.apps.googleusercontent.com",
     noClientId: "Client ID not set. Follow the steps below (one time only).",
@@ -331,7 +331,7 @@ function viewHome() {
 }
 function driveBanner() {
   if (!Drive.clientId()) return "";
-  if (SET.driveOn && !Drive.hasToken()) return `<button class="banner" data-reconnect><span>☁ ${t("reconnect")}</span>${ICON.chev}</button>`;
+  if (SET.driveOn && !Drive.connected()) return `<button class="banner" data-reconnect><span>☁ ${t("reconnect")}</span>${ICON.chev}</button>`;
   if (!SET.driveOn) return `<button class="banner" data-go="more"><span>☁ ${t("localOnly")}</span>${ICON.chev}</button>`;
   return "";
 }
@@ -384,7 +384,7 @@ function viewMore() {
   const cid = Drive.clientId();
   const nModels = CARS.length, nVar = CARS.reduce((a, c) => a + c.grades.length, 0);
   const seg = (name, opts, cur) => `<div class="seg">${opts.map(([v, l]) => `<button class="${cur === v ? "on" : ""}" data-set="${name}" data-val="${v}">${l}</button>`).join("")}</div>`;
-  const connected = SET.driveOn && Drive.hasToken();
+  const connected = SET.driveOn && Drive.connected();
   const tools = [["renewal", "tRenew", "tRenewD", renewList().filter(x => x.days <= 30).length], ["birthdays", "tBday", "tBdayD", bdayList().filter(x => x.days <= 7).length], ["bankers", "tBanker", "tBankerD", liveBankers().length], ["reports", "tReport", "tReportD", 0], ["sources", "tSource", "tSourceD", 0]];
   return `<h1>${t("more")}</h1><div style="height:8px"></div>
   <div class="list menu">${tools.map(([k, a, b, n]) => `<button class="item" data-go="${k}"><span class="mid"><div>${t(a)}</div><div class="ds">${t(b)}</div></span>${n ? `<b class="badge">${n}</b>` : ""}${ICON.chev}</button>`).join("")}</div>
@@ -394,7 +394,8 @@ function viewMore() {
     <div class="row"><div class="lbl">☁ ${t("secDrive")}</div><span class="pill" style="${connected ? "color:var(--green)" : SET.driveOn ? "color:var(--amber)" : ""}">${connected ? t("driveOn") : SET.driveOn ? t("drivePaused") : t("driveOff")}</span></div>
     <p class="mut" style="margin:6px 0 0">${t("driveD")}<b>${esc(Drive.fileName())}</b></p>
     <p class="mut" style="margin:6px 0 0">${t("driveRestore")}</p>
-    ${SET.driveOn ? `<p class="mut" style="margin:6px 0 0">${esc(SET.driveEmail)}${SET.lastSync ? " · " + t("lastSync") + ": " + new Date(SET.lastSync).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : ""}</p>` : ""}
+    ${SET.driveOn ? `<p class="mut" style="margin:6px 0 0">${esc(SET.driveEmail)}${Drive.canRefresh() ? " · " + t("keyOn") : ""}${SET.lastSync ? " · " + t("lastSync") + ": " + new Date(SET.lastSync).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : ""}</p>` : ""}
+    ${SET.driveOn && Drive.hasServer() && !Drive.canRefresh() ? `<button class="btn" data-keyon>🔑 ${t("keyGet")}</button>` : ""}
     ${SET.driveOn ? `<button class="btn" data-sync>${connected ? t("syncNow") : t("reconnect")}</button><button class="btn danger" data-signout>${t("signOut")}</button>`
       : `<button class="btn" data-signin>${t("signIn")}</button>`}
   </div>
@@ -897,13 +898,17 @@ function merge(a, b) {
 }
 function updateSyncDot() {
   const d = $("#syncDot"); if (!d) return;
-  d.className = "sync-dot " + (!SET.driveOn ? "" : syncState === "busy" ? "busy" : syncState === "err" ? "err" : Drive.hasToken() ? "on" : "");
+  d.className = "sync-dot " + (!SET.driveOn ? "" : syncState === "busy" ? "busy" : syncState === "err" ? "err" : Drive.connected() ? "on" : "");
   d.title = !SET.driveOn ? t("driveOff") : syncState === "err" ? t("syncErr") : t("driveOn");
 }
 async function syncNow(interactive, quiet) {
   if (syncing) return; syncing = true; syncState = "busy"; updateSyncDot();
   try {
-    if (!Drive.hasToken()) { if (!interactive) throw new Error("NEED_SIGNIN"); await Drive.getToken(!SET.driveEmail, SET.driveEmail); }
+    // Kunci kekal (Wan 4 Dec): token akses baru diminta senyap melalui Worker, tanpa tetingkap Google.
+    if (!Drive.hasToken()) {
+      if (!interactive && !Drive.canRefresh()) throw new Error("NEED_SIGNIN");
+      await Drive.getToken(interactive && !SET.driveEmail, SET.driveEmail, interactive);
+    }
     // Wan 4 Dec: phone baru TIDAK boleh tulis ganti data dalam Drive. Data digabung (bukan diganti),
     // fail yang tak boleh dibaca tidak ditulis, dan sambungan pertama buat salinan sandaran dahulu.
     let fileId = SET.driveFileId, remote = null, firstLink = false;
@@ -943,7 +948,7 @@ async function syncNow(interactive, quiet) {
 async function signIn() {
   SET.driveOn = true; saveSet();
   await syncNow(true);
-  if (!Drive.hasToken()) { SET.driveOn = false; saveSet(); render(); }
+  if (!Drive.connected()) { SET.driveOn = false; saveSet(); render(); }
   else { SET.driveEmail = await Drive.email(); saveSet(); render(); }
 }
 
@@ -1011,6 +1016,7 @@ document.addEventListener("click", e => {
   if (d.set) { SET[d.set] = d.val; saveSet(); return render(); }
   if (d.signin !== undefined) return signIn();
   if (d.sync !== undefined || d.reconnect !== undefined) return syncNow(true);
+  if (d.keyon !== undefined) return Drive.grantKey(SET.driveEmail).then(() => { toast(Drive.canRefresh() ? t("keyOk") : t("keyNone")); syncNow(false); }).catch(e => toast(t("syncErr") + e.message));
   if (d.signout !== undefined) { Drive.signOut(); SET.driveOn = false; SET.driveFileId = ""; SET.driveEmail = ""; SET.lastSync = ""; saveSet(); return render(); }
   if (d.csv !== undefined) return exportCSV();
   if (d.rcsv !== undefined) return exportCSV(reportRows());
@@ -1065,12 +1071,12 @@ matchMedia("(prefers-color-scheme: light)").addEventListener("change", () => SET
 // (akaun sama, tiada pilih akaun) dan terus sync; banner hanya kekal jika Google menolak.
 let silentTry = 0;
 document.addEventListener("click", e => {
-  if (!SET.driveOn || !SET.driveEmail || Drive.hasToken() || syncing || Date.now() - silentTry < 60000) return;
+  if (!SET.driveOn || !SET.driveEmail || Drive.connected() || syncing || Date.now() - silentTry < 60000) return;
   if (e.target.closest("[data-reconnect],[data-sync],[data-signin],[data-signout]")) return;
   silentTry = Date.now();
   Drive.getToken(false, SET.driveEmail).then(() => syncNow(false)).catch(() => {});
 }, true);
-const autoPull = () => { if (SET.driveOn && Drive.hasToken() && !document.hidden && !syncing) syncNow(false); };
+const autoPull = () => { if (SET.driveOn && Drive.connected() && !document.hidden && !syncing) syncNow(false); };
 document.addEventListener("visibilitychange", autoPull);
 setInterval(autoPull, 60000);
 
@@ -1080,6 +1086,7 @@ if (["home", "customers", "followup", "more", ...SUBS].includes(h)) TAB = h;
 if (!SET._langSet) { SET.lang = (navigator.language || "").toLowerCase().startsWith("ms") ? "ms" : SET.lang; SET._langSet = true; saveSet(); }
 render();
 if (SET.notifOn) writeReminders(true);
+if (SET.driveOn && Drive.canRefresh()) setTimeout(autoPull, 800); // kunci kekal: tarik data terkini terus bila app dibuka
 if (!CARS_META || CARS_META < todayISO()) refreshCars(false).then(() => { if (!SHEET) render(); });
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
 })();

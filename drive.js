@@ -1,6 +1,7 @@
 // Simpan data ke Google Drive pengguna sendiri (skop drive.file: app hanya nampak fail yang ia cipta).
 // Fail: "Data Follow Up Customer" (JSON). Token akses (skop drive.file, tamat 1 jam) disimpan dalam peranti supaya
 // app tidak minta sambung semula setiap kali dibuka; ia dipadam bila tamat atau bila Google Drive diputuskan.
+// Dengan config.tokenServer, app juga simpan kunci kekal (refresh token) dan minta token baru senyap tanpa tetingkap Google.
 (function () {
   const SCOPE = "https://www.googleapis.com/auth/drive.file https://www.googleapis.com/auth/userinfo.email";
   const API = "https://www.googleapis.com/drive/v3/files";
@@ -24,12 +25,62 @@
     });
   }
 
+  // ---- Kunci kekal (refresh token) melalui pelayan token sendiri (Cloudflare Worker, lihat worker/BACA-SAYA.md) ----
+  // Refresh token disimpan dalam peranti ini sahaja; client secret kekal di Worker, tidak dalam app.
+  // Tanpa config.tokenServer, atau jika Worker gagal, app guna cara lama (token 1 jam).
+  const RT = "fuc.rt";
+  let rt = "", refreshing = null, serverBad = false;
+  try { rt = localStorage.getItem(RT) || ""; } catch (e) {}
+  const keepRt = () => { try { rt ? localStorage.setItem(RT, rt) : localStorage.removeItem(RT); } catch (e) {} };
+  const server = () => serverBad ? "" : ((window.FUC_CONFIG || {}).tokenServer || "").trim().replace(/\/+$/, "");
+  const setTok = (a, s) => { token = a; expiry = Date.now() + (s || 3600) * 1000; keep(); };
+  async function post(path, body) {
+    const r = await fetch(server() + path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    let j = {}; try { j = await r.json(); } catch (e) {}
+    if (!r.ok) throw new Error(j.error || "SERVER_" + r.status);
+    return j;
+  }
+  function refresh() {
+    if (!refreshing) refreshing = post("/refresh", { refresh_token: rt })
+      .then(j => { setTok(j.access_token, j.expires_in); return token; })
+      .catch(e => { if (e.message === "invalid_grant") { rt = ""; keepRt(); } throw e; })
+      .finally(() => { refreshing = null; });
+    return refreshing;
+  }
+  // Tetingkap Google sekali (persetujuan) -> kod -> Worker tukar kepada token akses + kunci kekal.
+  function codeGrant(id, hint) {
+    return new Promise((res, rej) => {
+      const c = google.accounts.oauth2.initCodeClient({
+        client_id: id, scope: SCOPE, ux_mode: "popup", prompt: "consent", select_account: !hint,
+        ...(hint ? { login_hint: hint } : {}),
+        callback: async r => {
+          if (r.error) return rej(new Error(r.error));
+          try {
+            const j = await post("/exchange", { code: r.code });
+            if (j.refresh_token) { rt = j.refresh_token; keepRt(); }
+            setTok(j.access_token, j.expires_in); res(token);
+          } catch (e) { if (/^SERVER_|Failed to fetch|NetworkError/.test(e.message)) serverBad = true; rej(e); }
+        },
+        error_callback: e => rej(new Error(e.type || "popup_failed"))
+      });
+      c.requestCode();
+    });
+  }
+
   // interactive: pilih akaun. Tanpa interactive (hint = emel): sambung semula senyap, tetingkap Google tutup sendiri.
-  async function getToken(interactive, hint) {
+  // grant: boleh buka tetingkap persetujuan untuk dapat kunci kekal (hanya bila pengguna tekan butang).
+  async function getToken(interactive, hint, grant) {
     if (token && Date.now() < expiry - 60000) return token;
+    if (rt && server()) {
+      try { return await refresh(); }
+      catch (e) {
+        if (e.message !== "invalid_grant") { if (!interactive && !grant) throw e; serverBad = true; } // Worker tidak dapat dihubungi: guna cara lama sesi ini
+      }
+    }
     const id = clientId();
     if (!id) throw new Error("NO_CLIENT_ID");
     await gisReady();
+    if (server() && (interactive || grant)) return codeGrant(id, interactive ? "" : hint);
     if (!client || clientFor !== id) {
       client = google.accounts.oauth2.initTokenClient({
         client_id: id, scope: SCOPE,
@@ -114,10 +165,20 @@
   }
 
   function signOut() {
-    if (token && window.google && google.accounts) google.accounts.oauth2.revoke(token, () => {});
-    token = null; expiry = 0; keep();
+    if (rt && server()) post("/revoke", { token: rt }).catch(() => {});
+    else if (token && window.google && google.accounts) google.accounts.oauth2.revoke(token, () => {});
+    token = null; expiry = 0; keep(); rt = ""; keepRt();
   }
 
+  const hasToken = () => !!token && Date.now() < expiry - 60000;
+  const canRefresh = () => !!rt && !!server();
+  // Butang "Aktifkan kunci kekal": phone yang sudah bersambung (token 1 jam) terus dapat kunci kekal.
+  async function grantKey(hint) {
+    const id = clientId();
+    if (!id) throw new Error("NO_CLIENT_ID");
+    await gisReady();
+    return codeGrant(id, hint);
+  }
   window.Drive = { clientId, fileName, getToken, findFile, findFiles, copy, meta, read, create, update, email, signOut,
-    hasToken: () => !!token && Date.now() < expiry - 60000 };
+    hasToken, canRefresh, grantKey, hasServer: () => !!server(), connected: () => hasToken() || canRefresh() };
 })();
