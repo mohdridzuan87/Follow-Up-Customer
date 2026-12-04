@@ -29,10 +29,13 @@
   // Refresh token disimpan dalam peranti ini sahaja; client secret kekal di Worker, tidak dalam app.
   // Tanpa config.tokenServer, atau jika Worker gagal, app guna cara lama (token 1 jam).
   const RT = "fuc.rt";
-  let rt = "", refreshing = null, serverBad = false;
+  // Worker tidak dapat dicapai (cth router/ISP sekat workers.dev, Wan 4 Dec: DNS router beri 127.0.0.1): guna cara lama
+  // selama 10 minit, kemudian cuba Worker semula. Kunci kekal dalam peranti tidak dibuang.
+  let rt = "", refreshing = null, badUntil = 0;
   try { rt = localStorage.getItem(RT) || ""; } catch (e) {}
   const keepRt = () => { try { rt ? localStorage.setItem(RT, rt) : localStorage.removeItem(RT); } catch (e) {} };
-  const server = () => serverBad ? "" : ((window.FUC_CONFIG || {}).tokenServer || "").trim().replace(/\/+$/, "");
+  const server = () => Date.now() < badUntil ? "" : ((window.FUC_CONFIG || {}).tokenServer || "").trim().replace(/\/+$/, "");
+  const markBad = () => { badUntil = Date.now() + 10 * 60000; };
   const setTok = (a, s) => { token = a; expiry = Date.now() + (s || 3600) * 1000; keep(); };
   async function post(path, body) {
     const r = await fetch(server() + path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
@@ -59,7 +62,7 @@
             const j = await post("/exchange", { code: r.code });
             if (j.refresh_token) { rt = j.refresh_token; keepRt(); }
             setTok(j.access_token, j.expires_in); res(token);
-          } catch (e) { if (/^SERVER_|Failed to fetch|NetworkError/.test(e.message)) serverBad = true; rej(e); }
+          } catch (e) { if (e.message !== "invalid_grant" && e.message !== "missing_code") markBad(); rej(e); }
         },
         error_callback: e => rej(new Error(e.type || "popup_failed"))
       });
@@ -73,14 +76,15 @@
     if (token && Date.now() < expiry - 60000) return token;
     if (rt && server()) {
       try { return await refresh(); }
-      catch (e) {
-        if (e.message !== "invalid_grant") { if (!interactive && !grant) throw e; serverBad = true; } // Worker tidak dapat dihubungi: guna cara lama sesi ini
-      }
+      catch (e) { if (e.message !== "invalid_grant") markBad(); } // Worker tidak dapat dihubungi: terus ke cara lama
     }
     const id = clientId();
     if (!id) throw new Error("NO_CLIENT_ID");
     await gisReady();
-    if (server() && (interactive || grant)) return codeGrant(id, interactive ? "" : hint);
+    if (server() && (interactive || grant)) {
+      try { return await codeGrant(id, interactive ? "" : hint); }
+      catch (e) { if (server()) throw e; } // Worker gagal (ditanda rosak): terus ke cara lama, bukan berhenti dengan ralat
+    }
     if (!client || clientFor !== id) {
       client = google.accounts.oauth2.initTokenClient({
         client_id: id, scope: SCOPE,
