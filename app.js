@@ -332,7 +332,7 @@ function viewMore() {
     <label class="item" style="cursor:pointer"><span class="mid">${t("importJson")}</span><input id="imp" type="file" accept=".json,application/json" hidden>${ICON.chev}</label>
     <button class="item" data-cars><span class="mid"><div>${t("carData")}</div><div class="ds">${t("carSrc")} · ${nModels} ${t("models")}, ${nVar} ${t("variants")}${CARS_META ? " · " + fmtDate(CARS_META) : ""}</div></span><span class="pill">${t("refresh")}</span></button>
   </div>
-  <p class="hint">${t("about")}</p>`;
+  <p class="hint">${t("about")} · <a href="privacy.html" style="text-decoration:underline">Privacy</a></p>`;
 }
 
 /* ---------- Sheet: butiran & borang ---------- */

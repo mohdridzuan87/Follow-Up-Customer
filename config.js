@@ -3,7 +3,7 @@
 // Origin dibenarkan: https://mohdridzuan87.github.io  (lihat README.md untuk langkah penuh).
 // Boleh juga ditampal terus dalam app: Lagi > Google Drive > Client ID.
 window.FUC_CONFIG = {
-  googleClientId: "",
+  googleClientId: "257910466877-hrdm7uu70uskqnamkk3232gbefpvi92m.apps.googleusercontent.com",
   driveFileName: "Data Follow Up Customer",
   // Data model & warna diambil terus dari toyota-loan-calculator (cars.js = salinan sandaran).
   carsSource: "https://mohdridzuan87.github.io/toyota-loan-calculator/"
