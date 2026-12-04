@@ -247,6 +247,7 @@ function viewHome() {
   <div class="card">${Object.keys(src).length ? Object.entries(src).sort((a, b) => b[1] - a[1]).map(([k, n]) => `<div class="bar"><span class="t" style="font-size:14px">${esc(srcName(k))}</span><div class="track"><div class="fill" style="width:${n / srcMax * 100}%"></div></div><b style="width:30px;text-align:right">${n}</b></div>`).join("") : `<span class="mut">${t("noData")}</span>`}</div>`;
 }
 function driveBanner() {
+  if (!Drive.clientId()) return "";
   if (SET.driveOn && !Drive.hasToken()) return `<button class="banner" data-reconnect><span>☁ ${t("reconnect")}</span>${ICON.chev}</button>`;
   if (!SET.driveOn) return `<button class="banner" data-go="more"><span>☁ ${t("localOnly")}</span>${ICON.chev}</button>`;
   return "";
@@ -297,25 +298,20 @@ const touch = c => c.updatedAt = new Date().toISOString();
 
 /* ---------- Lagi ---------- */
 function viewMore() {
-  const cid = Drive.clientId(), origin = location.origin;
+  const cid = Drive.clientId();
   const nModels = CARS.length, nVar = CARS.reduce((a, c) => a + c.grades.length, 0);
   const seg = (name, opts, cur) => `<div class="seg">${opts.map(([v, l]) => `<button class="${cur === v ? "on" : ""}" data-set="${name}" data-val="${v}">${l}</button>`).join("")}</div>`;
   const connected = SET.driveOn && Drive.hasToken();
   return `<h1>${t("more")}</h1><div style="height:8px"></div>
-  <div class="sec">${t("secDrive")}</div>
+  ${cid ? `  <div class="sec">${t("secDrive")}</div>
   <div class="card">
     <div class="row"><div class="lbl">☁ ${t("secDrive")}</div><span class="pill" style="${SET.driveOn ? "color:var(--green)" : ""}">${SET.driveOn ? t("driveOn") : t("driveOff")}</span></div>
     <p class="mut" style="margin:6px 0 0">${t("driveD")}<b>${esc(Drive.fileName())}</b></p>
     ${SET.driveOn ? `<p class="mut" style="margin:6px 0 0">${esc(SET.driveEmail)}${SET.lastSync ? " · " + t("lastSync") + ": " + new Date(SET.lastSync).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : ""}</p>` : ""}
-    ${!cid ? `<p class="warn" style="white-space:normal;margin:10px 0 0">${t("noClientId")}</p>` : ""}
     ${SET.driveOn ? `<button class="btn" data-sync>${connected ? t("syncNow") : t("reconnect")}</button><button class="btn danger" data-signout>${t("signOut")}</button>`
-      : `<button class="btn" data-signin ${cid ? "" : "disabled"}>${t("signIn")}</button>`}
-    <details style="margin-top:14px" ${cid ? "" : "open"}><summary class="mut">${t("clientId")}</summary>
-      <div class="fg" style="margin-top:8px;background:var(--card2)"><label class="f"><input id="cid" placeholder="${t("clientIdPh")}" value="${esc(localStorage.getItem("fuc.clientId") || "")}"></label></div>
-      <button class="btn ghost" data-savecid>${t("save")}</button>
-      <ol class="steps-txt">${t("setup").map(s => `<li>${esc(s).replace("{o}", `<code>${esc(origin)}</code>`)}</li>`).join("")}</ol>
-    </details>
+      : `<button class="btn" data-signin>${t("signIn")}</button>`}
   </div>
+` : ""}
   <div class="sec">${t("secProfile")}</div>
   <div class="fg"><label class="f"><span>${t("saName")}</span><input id="saName" placeholder="${t("saNamePh")}" value="${esc(SET.name)}"></label>
     <label class="f"><span>${t("monthTarget")}</span><input id="saTarget" type="number" min="1" inputmode="numeric" value="${esc(SET.target)}"></label></div>
@@ -579,7 +575,6 @@ document.addEventListener("click", e => {
   if (d.signin !== undefined) return signIn();
   if (d.sync !== undefined || d.reconnect !== undefined) return syncNow(true);
   if (d.signout !== undefined) { Drive.signOut(); SET.driveOn = false; SET.driveFileId = ""; SET.driveEmail = ""; SET.lastSync = ""; saveSet(); return render(); }
-  if (d.savecid !== undefined) { const v = $("#cid").value.trim(); v ? localStorage.setItem("fuc.clientId", v) : localStorage.removeItem("fuc.clientId"); toast(t("saved")); return render(); }
   if (d.csv !== undefined) return exportCSV();
   if (d.json !== undefined) return exportJSON();
   if (d.cars !== undefined) return refreshCars(true);

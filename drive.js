@@ -6,7 +6,7 @@
   const UP = "https://www.googleapis.com/upload/drive/v3/files";
   let token = null, expiry = 0, client = null, clientFor = "", pending = null;
 
-  const clientId = () => (localStorage.getItem("fuc.clientId") || (window.FUC_CONFIG || {}).googleClientId || "").trim();
+  const clientId = () => ((window.FUC_CONFIG || {}).googleClientId || "").trim();
   const fileName = () => (window.FUC_CONFIG || {}).driveFileName || "Data Follow Up Customer";
 
   function gisReady() {
