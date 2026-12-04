@@ -1204,6 +1204,8 @@ async function syncNow(interactive, quiet) {
     }
     const payload = { app: "Follow Up Cust", version: 2, updatedAt: new Date().toISOString(), customers: DB.customers, bankers: DB.bankers };
     if (fileId) await Drive.update(fileId, payload); else fileId = (await Drive.create(payload)).id;
+    // Wan 5 Dec: fail data dan salinan sandaran disimpan dalam folder "App Follow Up Customer - Wan Jasni" (fail lama dipindah sekali).
+    if (SET.driveFolderFor !== fileId) { try { await Drive.toFolder(fileId); SET.driveFolderFor = fileId; } catch (e) { if (e.message === "AUTH_EXPIRED") throw e; } }
     SET.driveFileId = fileId; SET.lastSync = new Date().toISOString();
     if (!SET.driveEmail) SET.driveEmail = await Drive.email();
     saveSet(); saveDB(false); syncState = "";
@@ -1288,7 +1290,7 @@ document.addEventListener("click", e => {
   if (d.pickbank !== undefined) return openBankPicker();
   if (d.vso !== undefined) return openVso();
   if (d.keyon !== undefined) return Drive.grantKey(SET.driveEmail).then(() => { toast(Drive.canRefresh() ? t("keyOk") : t("keyNone")); syncNow(false); }).catch(e => toast(t("syncErr") + e.message));
-  if (d.signout !== undefined) { Drive.signOut(); SET.driveOn = false; SET.driveFileId = ""; SET.driveEmail = ""; SET.lastSync = ""; saveSet(); return render(); }
+  if (d.signout !== undefined) { Drive.signOut(); SET.driveOn = false; SET.driveFileId = ""; SET.driveFolderFor = ""; SET.driveEmail = ""; SET.lastSync = ""; saveSet(); return render(); }
   if (d.csv !== undefined) return exportCSV();
   if (d.rcsv !== undefined) return exportCSV(reportRows());
   if (d.rclear !== undefined) { RF = { month: "", model: "", status: "", source: "", bank: "", approved: "" }; return render(); }

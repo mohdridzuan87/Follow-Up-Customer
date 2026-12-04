@@ -13,6 +13,9 @@
 
   const clientId = () => ((window.FUC_CONFIG || {}).googleClientId || "").trim();
   const fileName = () => (window.FUC_CONFIG || {}).driveFileName || "Data Follow Up Customer";
+  // Wan 5 Dec: semua fail app disimpan dalam satu folder Drive bernama ini.
+  const folderName = () => (window.FUC_CONFIG || {}).driveFolderName || "App Follow Up Customer - Wan Jasni";
+  let folderId = "";
 
   function gisReady() {
     return new Promise((res, rej) => {
@@ -119,6 +122,30 @@
     return j.files && j.files[0];
   }
 
+  // Folder app dalam Drive: cari (yang app ini cipta sendiri, skop drive.file), jika tiada cipta baru.
+  async function folder() {
+    if (folderId) return folderId;
+    const q = encodeURIComponent(`name='${folderName().replace(/'/g, "\'")}' and mimeType='application/vnd.google-apps.folder' and trashed=false`);
+    const j = await (await api(`${API}?q=${q}&spaces=drive&fields=files(id)&orderBy=createdTime&pageSize=5`)).json();
+    if (j.files && j.files[0]) return (folderId = j.files[0].id);
+    const r = await api(`${API}?fields=id`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name: folderName(), mimeType: "application/vnd.google-apps.folder", description: "Fail app Follow Up Cust" }) });
+    return (folderId = (await r.json()).id);
+  }
+
+  // Untuk fail baharu: jika folder gagal dicipta, fail tetap disimpan (di akar Drive) dan dipindah pada sync seterusnya.
+  const parentsOrNone = () => folder().then(f => [f], () => undefined);
+
+  // Pastikan fail berada dalam folder app (pindah fail lama dari akar Drive; tiada yang dipadam).
+  async function toFolder(id) {
+    const f = await folder();
+    const m = await (await api(`${API}/${id}?fields=id,parents`)).json();
+    const parents = m.parents || [];
+    if (parents.includes(f)) return false;
+    const rm = parents.length ? "&removeParents=" + encodeURIComponent(parents.join(",")) : "";
+    await api(`${API}/${id}?addParents=${encodeURIComponent(f)}${rm}&fields=id`, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: "{}" });
+    return true;
+  }
+
   // Semua fail data dengan nama ini (phone lain mungkin pernah cipta fail sendiri).
   async function findFiles() {
     const q = encodeURIComponent(`name='${fileName().replace(/'/g, "\\'")}' and trashed=false`);
@@ -128,7 +155,8 @@
 
   // Salinan sandaran dalam Drive sebelum phone baru mula sync (nama lain, jadi tidak dibaca sebagai data utama).
   async function copy(id, name) {
-    const r = await api(`${API}/${id}/copy?fields=id`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name, description: "Sandaran automatik Follow Up Cust" }) });
+    const parents = await parentsOrNone();
+    const r = await api(`${API}/${id}/copy?fields=id`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name, parents, description: "Sandaran automatik Follow Up Cust" }) });
     return r.json();
   }
 
@@ -145,7 +173,7 @@
   }
 
   async function create(data) {
-    const meta = { name: fileName(), mimeType: "application/json", description: "Data Follow Up Cust app" };
+    const meta = { name: fileName(), mimeType: "application/json", description: "Data Follow Up Cust app", parents: await parentsOrNone() };
     const b = "fucb" + Math.random().toString(36).slice(2);
     const body = `--${b}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify(meta)}\r\n--${b}\r\nContent-Type: application/json\r\n\r\n${JSON.stringify(data)}\r\n--${b}--`;
     const r = await api(`${UP}?uploadType=multipart&fields=id,modifiedTime`, {
@@ -183,6 +211,6 @@
     await gisReady();
     return codeGrant(id, hint);
   }
-  window.Drive = { clientId, fileName, getToken, findFile, findFiles, copy, meta, read, create, update, email, signOut,
+  window.Drive = { clientId, fileName, folderName, folder, toFolder, getToken, findFile, findFiles, copy, meta, read, create, update, email, signOut,
     hasToken, canRefresh, grantKey, hasServer: () => !!server(), connected: () => hasToken() || canRefresh() };
 })();
