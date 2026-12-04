@@ -58,11 +58,11 @@ secTools: "Alat", tRenew: "Renewal roadtax & insurance", tRenewD: "Peringatan ta
     back: "Lagi", renewHint: "Roadtax dan insurans diperbaharui setiap tahun pada tarikh register (atau tarikh renew yang diisi). Tekan ✓ bila dah ingatkan customer.",
     renewLate: "Dah lepas tarikh", renew30: "Dalam 30 hari", renew60: "31 hingga 60 hari", renewNone: "Tiada renewal dalam 60 hari akan datang.",
     renewNeed: "Isi tarikh register customer (atau tarikh renew) untuk peringatan renewal.", daysLeft: "{n} hari lagi", daysAgo: "{n} hari lepas", todayW: "Hari ini",
-    renewMsg: "Salam {name}, roadtax dan insurans {car} anda akan tamat pada {date}. Saya boleh bantu renew, nak saya sediakan sebut harga?",
+    renewMsg_i: "Assalamualaikum {name} 😊\n\nIngatan mesra, roadtax dan insurans {car} anda akan tamat pada {date} 📅\n\nSaya boleh bantu renew dengan cepat dan mudah 🚗✅ Nak saya sediakan sebut harga?\n\nTerima kasih 🙏", renewMsg_g: "Hai {name} 😊\n\nIngatan mesra, roadtax dan insurans {car} anda akan tamat pada {date} 📅\n\nSaya boleh bantu renew dengan cepat dan mudah 🚗✅ Nak saya sediakan sebut harga?\n\nTerima kasih 😊", bdayMsg_i: "Assalamualaikum {name} 🎉\n\nSelamat hari jadi! 🎂 Semoga dipanjangkan umur, dimurahkan rezeki, sentiasa sihat dan dirahmati Allah 🤲✨{sa}", bdayMsg_g: "Hai {name} 🎉\n\nSelamat hari jadi! 🎂 Semoga sentiasa sihat, bahagia dan berjaya dalam semua perkara 🥳✨{sa}", bdayFrom: "\n\nDaripada {sa} 😊", carFallback: "kenderaan", msgStyle: "Gaya ucapan", styleI: "Islamik", styleG: "Umum", msgPreview: "Contoh ayat",
     renewDoneT: "Ditanda dah diingatkan", fRenew: "Tarikh renew roadtax & insurans", fRenewPh: "Kosong = ikut tarikh register",
     bdayHint: "Birthday dikira dari No. IC. Tekan WhatsApp untuk hantar ucapan, kemudian ✓.", bdayToday: "Hari ini", bdayWeek: "7 hari akan datang",
     bdayMonth: "Bulan ini", bdayNext: "Bulan depan", bdayNone: "Tiada birthday dalam masa terdekat.", bdayNeed: "Isi No. IC customer untuk paparan birthday.",
-    bdayMsg: "Selamat hari jadi {name}! Semoga sihat, bahagia dan dimurahkan rezeki selalu.{sa}", bdayFrom: " Daripada {sa}.", bdayDoneT: "Ditanda dah wish", turns: "umur {n}",
+    bdayDoneT: "Ditanda dah wish", turns: "umur {n}",
     bankers: "{n} banker · senarai peribadi anda", addBanker: "Tambah banker", newBanker: "Banker baru", editBanker: "Edit banker",
     bName: "Nama", bBank: "Bank", bBranch: "Cawangan", bPhone: "No. telefon", bNote: "Catatan", bOnly: "Hanya anda boleh lihat banker ini.",
     cases: "{n} kes", approvalRule: "Kadar lulus = lulus ÷ (lulus + tolak). Kes menunggu tidak dikira.", noBanker: "Belum ada banker. Tambah banker untuk pilih dalam borang customer.",
@@ -131,11 +131,11 @@ secTools: "Tools", tRenew: "Roadtax & insurance renewal", tRenewD: "Yearly remin
     back: "More", renewHint: "Roadtax and insurance renew every year on the registration date (or the renewal date entered). Tap ✓ once the customer is reminded.",
     renewLate: "Past due", renew30: "Within 30 days", renew60: "31 to 60 days", renewNone: "No renewals in the next 60 days.",
     renewNeed: "Enter the customer's registration date (or renewal date) for renewal reminders.", daysLeft: "in {n} days", daysAgo: "{n} days ago", todayW: "Today",
-    renewMsg: "Hi {name}, the roadtax and insurance for your {car} expire on {date}. I can help you renew, shall I prepare a quotation?",
+    renewMsg_i: "Assalamualaikum {name} 😊\n\nFriendly reminder: the roadtax and insurance for your {car} expire on {date} 📅\n\nI can help you renew quickly and easily 🚗✅ Shall I prepare a quotation?\n\nThank you 🙏", renewMsg_g: "Hi {name} 😊\n\nFriendly reminder: the roadtax and insurance for your {car} expire on {date} 📅\n\nI can help you renew quickly and easily 🚗✅ Shall I prepare a quotation?\n\nThank you 😊", bdayMsg_i: "Assalamualaikum {name} 🎉\n\nHappy birthday! 🎂 May Allah bless you with a long life, good health and abundant rezeki 🤲✨{sa}", bdayMsg_g: "Hi {name} 🎉\n\nHappy birthday! 🎂 Wishing you good health, happiness and success always 🥳✨{sa}", bdayFrom: "\n\nFrom {sa} 😊", carFallback: "car", msgStyle: "Greeting style", styleI: "Islamic", styleG: "General", msgPreview: "Sample text",
     renewDoneT: "Marked as reminded", fRenew: "Roadtax & insurance renewal date", fRenewPh: "Empty = registration date",
     bdayHint: "Birthdays come from the IC number. Tap WhatsApp to send a wish, then ✓.", bdayToday: "Today", bdayWeek: "Next 7 days",
     bdayMonth: "This month", bdayNext: "Next month", bdayNone: "No birthdays coming up.", bdayNeed: "Enter the customer's IC number to show birthdays.",
-    bdayMsg: "Happy birthday {name}! Wishing you good health, happiness and success always.{sa}", bdayFrom: " From {sa}.", bdayDoneT: "Marked as wished", turns: "turns {n}",
+    bdayDoneT: "Marked as wished", turns: "turns {n}",
     bankers: "{n} bankers · your private list", addBanker: "Add banker", newBanker: "New banker", editBanker: "Edit banker",
     bName: "Name", bBank: "Bank", bBranch: "Branch", bPhone: "Phone no.", bNote: "Notes", bOnly: "Only you can see this banker.",
     cases: "{n} cases", approvalRule: "Approval rate = approved ÷ (approved + rejected). Pending cases are not counted.", noBanker: "No bankers yet. Add a banker to pick them in the customer form.",
@@ -415,7 +415,15 @@ const dayDiff = (a, b) => Math.round((new Date(b + "T00:00:00") - new Date(a + "
 const isoOf = (y, md) => { if (md === "02-29" && !(y % 4 === 0 && (y % 100 !== 0 || y % 400 === 0))) md = "02-28"; return `${y}-${md}`; };
 const waLink = (phone, msg) => `https://wa.me/${waNum(phone)}?text=${encodeURIComponent(msg)}`;
 const msgT = (k, v) => { let s = (T[SET.msgLang || SET.lang] || T.ms)[k] || T.ms[k]; if (v) for (const x in v) s = s.replace("{" + x + "}", v[x]); return s; };
-const msgSeg = () => `<div class="card"><div class="row"><span class="lbl">${t("msgLang")}</span><span class="mut">${t("msgLangD")}</span></div><div class="seg">${[["ms", "Bahasa Melayu"], ["en", "English"]].map(([v, l]) => `<button class="${(SET.msgLang || SET.lang) === v ? "on" : ""}" data-set="msgLang" data-val="${v}">${l}</button>`).join("")}</div></div>`;
+const styleKey = k => k + ((SET.msgStyle || "i") === "g" ? "_g" : "_i");
+const renewText = (c, date) => msgT(styleKey("renewMsg"), { name: c.name, car: carTxt(c) || msgT("carFallback"), date: fmtDate(date) });
+const bdayText = c => msgT(styleKey("bdayMsg"), { name: c.name.split(" ")[0], sa: SET.name ? msgT("bdayFrom", { sa: SET.name }) : "" });
+const msgSeg = kind => { const seg = (key, opts, cur) => `<div class="seg">${opts.map(([v, l]) => `<button class="${cur === v ? "on" : ""}" data-set="${key}" data-val="${v}">${l}</button>`).join("")}</div>`;
+  const sample = { name: "Ahmad Bin Ali", model: "Vios", plate: "ABC 1234", brand: "Toyota" };
+  const text = kind === "renew" ? renewText(sample, addDays(todayISO(), 30)) : bdayText(sample);
+  return `<div class="card"><div class="row"><span class="lbl">${t("msgLang")}</span><span class="mut">${t("msgLangD")}</span></div>${seg("msgLang", [["ms", "Bahasa Melayu"], ["en", "English"]], SET.msgLang || SET.lang)}
+  <div class="row" style="margin-top:12px"><span class="lbl">${t("msgStyle")}</span></div>${seg("msgStyle", [["i", "☪️ " + t("styleI")], ["g", "🌏 " + t("styleG")]], SET.msgStyle || "i")}
+  <div class="mut" style="margin-top:12px">${t("msgPreview")}</div><div class="preview">${esc(text)}</div></div>`; };
 const subHead = (title, sub) => `<button class="back" data-go="more">‹ ${t("back")}</button><h1>${title}</h1>${sub ? `<p class="sub">${sub}</p>` : ""}`;
 const whenTxt = n => n === 0 ? t("todayW") : n > 0 ? t("daysLeft", { n }) : t("daysAgo", { n: -n });
 const carTxt = c => [c.model ? carLabel(c) : "", c.plate].filter(Boolean).join(" ");
@@ -438,13 +446,13 @@ function renewList() {
 }
 function viewRenewal() {
   const list = renewList(), hasDate = live().some(c => c.registerDate || c.renewDate);
-  const row = x => { const c = x.c, msg = msgT("renewMsg", { name: c.name, car: carTxt(c) || "", date: fmtDate(x.cycle) }).replace("  ", " ");
+  const row = x => { const c = x.c, msg = renewText(c, x.cycle);
     return `<div class="item"><button class="av" data-open="${c.id}">${esc(initials(c.name))}</button><button class="mid" style="text-align:left" data-open="${c.id}"><div class="nm">${esc(c.name)}</div><div class="ds ${x.days < 0 ? "late" : ""}">${fmtDate(x.cycle)} · ${whenTxt(x.days)}${carTxt(c) ? " · " + esc(carTxt(c)) : ""}</div></button>
     ${c.phone ? `<a class="wbtn" href="${esc(waLink(c.phone, msg))}" target="_blank" rel="noopener">${ICON.chat}${t("remindBtn")}</a>` : ""}<button class="ibtn solid" data-renewdone="${c.id}" data-cycle="${x.cycle}" aria-label="✓">${ICON.check}</button></div>`; };
   const sec = (title, arr) => arr.length ? `<div class="h2">${title} <span class="mut">${arr.length}</span></div><div class="list">${arr.map(row).join("")}</div>` : "";
   const late = list.filter(x => x.days < 0), d30 = list.filter(x => x.days >= 0 && x.days <= 30), d60 = list.filter(x => x.days > 30);
   return `${subHead(t("tRenew"), t("renewHint"))}
-  ${msgSeg()}
+  ${msgSeg("renew")}
   <div class="grid3"><div class="card"><div class="num" style="color:var(--red)">${late.length}</div><div class="mut">${t("renewLate")}</div></div>
   <div class="card"><div class="num" style="color:var(--amber)">${d30.length}</div><div class="mut">${t("renew30")}</div></div>
   <div class="card"><div class="num">${d60.length}</div><div class="mut">${t("renew60")}</div></div></div>
@@ -468,7 +476,7 @@ function bdayList() {
 function viewBirthdays() {
   const list = bdayList(), today = todayISO(), ym = today.slice(0, 7);
   const nm = new Date(+today.slice(0, 4), +today.slice(5, 7), 1), nym = `${nm.getFullYear()}-${String(nm.getMonth() + 1).padStart(2, "0")}`;
-  const row = x => { const c = x.c, msg = msgT("bdayMsg", { name: c.name.split(" ")[0], sa: SET.name ? msgT("bdayFrom", { sa: SET.name }) : "" });
+  const row = x => { const c = x.c, msg = bdayText(c);
     return `<div class="item"><button class="av" data-open="${c.id}">${esc(initials(c.name))}</button><button class="mid" style="text-align:left" data-open="${c.id}"><div class="nm">${esc(c.name)}</div><div class="ds">${+x.date.slice(8, 10)} ${MONTHS_FULL[+x.date.slice(5, 7) - 1]} · ${whenTxt(x.days)} · ${t("turns", { n: x.age })}</div></button>
     ${c.phone ? `<a class="wbtn" href="${esc(waLink(c.phone, msg))}" target="_blank" rel="noopener">${ICON.chat}${t("wishBtn")}</a>` : ""}<button class="ibtn solid" data-bdaydone="${c.id}" data-year="${x.date.slice(0, 4)}" aria-label="✓">${ICON.check}</button></div>`; };
   const sec = (title, arr) => arr.length ? `<div class="h2">${title} <span class="mut">${arr.length}</span></div><div class="list">${arr.map(row).join("")}</div>` : "";
@@ -476,7 +484,7 @@ function viewBirthdays() {
   const mo = list.filter(x => x.days > 7 && x.date.slice(0, 7) === ym), nx = list.filter(x => x.days > 7 && x.date.slice(0, 7) === nym);
   const hasIc = live().some(c => c.icDob);
   return `${subHead(t("tBday"), t("bdayHint"))}
-  ${msgSeg()}
+  ${msgSeg("bday")}
   ${sec(t("bdayToday"), td)}${sec(t("bdayWeek"), wk)}${sec(t("bdayMonth"), mo)}${sec(t("bdayNext"), nx)}
   ${!td.length && !wk.length && !mo.length && !nx.length ? `<div class="empty">${hasIc ? t("bdayNone") : t("bdayNeed")}</div>` : ""}`;
 }
@@ -690,14 +698,14 @@ function exportICS(list) {
     if (c.status === "lost") return;
     const bd = nextBday(c, today);
     if (bd) {
-      const msg = msgT("bdayMsg", { name: c.name.split(" ")[0], sa: SET.name ? msgT("bdayFrom", { sa: SET.name }) : "" });
+      const msg = bdayText(c);
       const sum = t("calBday", { name: c.name });
       ev.push(["BEGIN:VEVENT", `UID:fuc-b-${c.id}@follow-up-cust`, "DTSTAMP:" + stamp, "DTSTART;VALUE=DATE:" + ymd(bd), "DTEND;VALUE=DATE:" + ymd(addDays(bd, 1)), "RRULE:FREQ=YEARLY",
         "SUMMARY:" + tx(sum), "DESCRIPTION:" + tx((c.phone ? t("calWa", { link: waLink(c.phone, msg) }) + "\n\n" : "") + msg), "TRANSP:TRANSPARENT", ...alarm("PT" + (SET.notifHour || 9) + "H", sum), "END:VEVENT"]);
     }
     const cyc = nextRenew(c, today);
     if (cyc) {
-      const msg = msgT("renewMsg", { name: c.name, car: carTxt(c) || "", date: fmtDate(cyc) }).replace("  ", " ");
+      const msg = renewText(c, cyc);
       const sum = t("calRenew", { name: c.name }) + (carTxt(c) ? " (" + carTxt(c) + ")" : "");
       const h = SET.notifHour || 9;
       ev.push(["BEGIN:VEVENT", `UID:fuc-r-${c.id}@follow-up-cust`, "DTSTAMP:" + stamp, "DTSTART;VALUE=DATE:" + ymd(cyc), "DTEND;VALUE=DATE:" + ymd(addDays(cyc, 1)), "RRULE:FREQ=YEARLY",
