@@ -44,7 +44,7 @@ const T = {
     lang: "Bahasa", langD: "Bahasa Malaysia atau English",
     secProfile: "Profil", saName: "Nama anda", saNamePh: "Wan Jasni", monthTarget: "Sasaran unit sebulan",
     syncSafe: "Sync dihentikan: fail data dalam Google Drive tidak dapat dibaca, jadi tiada apa ditulis ganti. Data dalam Drive selamat.", secDrive: "Google Drive", driveD: "Simpan data dalam Google Drive anda sendiri. Fail: ", driveOff: "Belum disambung",
-    driveOn: "Disambung", signIn: "Sign in dengan Google", syncNow: "Sync sekarang", signOut: "Putuskan Google Drive",
+    driveOn: "Disambung", drivePaused: "Perlu sambung semula", signIn: "Sign in dengan Google", syncNow: "Sync sekarang", signOut: "Putuskan Google Drive",
     lastSync: "Sync terakhir", syncing: "Sedang sync…", syncOk: "Data disimpan ke Google Drive", syncErr: "Sync gagal: ",
     reconnect: "Sambung semula Google Drive untuk sync", driveRestore: "Phone hilang atau tukar phone/tablet? Sign in dengan akaun Google yang sama, semua data dimuat semula dan terus sync antara peranti.", clientId: "Google OAuth Client ID", clientIdPh: "xxxx.apps.googleusercontent.com",
     noClientId: "Client ID belum diisi. Ikut langkah di bawah (sekali sahaja).",
@@ -117,7 +117,7 @@ secTools: "Alat", tRenew: "Renewal roadtax & insurance", tRenewD: "Peringatan ta
     lang: "Language", langD: "Bahasa Malaysia or English",
     secProfile: "Profile", saName: "Your name", saNamePh: "Wan Jasni", monthTarget: "Monthly unit target",
     syncSafe: "Sync paused: the data file in Google Drive could not be read, so nothing was overwritten. Your Drive data is safe.", secDrive: "Google Drive", driveD: "Save your data in your own Google Drive. File: ", driveOff: "Not connected",
-    driveOn: "Connected", signIn: "Sign in with Google", syncNow: "Sync now", signOut: "Disconnect Google Drive",
+    driveOn: "Connected", drivePaused: "Needs reconnect", signIn: "Sign in with Google", syncNow: "Sync now", signOut: "Disconnect Google Drive",
     lastSync: "Last sync", syncing: "Syncing…", syncOk: "Data saved to Google Drive", syncErr: "Sync failed: ",
     reconnect: "Reconnect Google Drive to sync", driveRestore: "Lost or changed phone/tablet? Sign in with the same Google account, all data is loaded back and kept in sync across devices.", clientId: "Google OAuth Client ID", clientIdPh: "xxxx.apps.googleusercontent.com",
     noClientId: "Client ID not set. Follow the steps below (one time only).",
@@ -391,7 +391,7 @@ function viewMore() {
   ${notifCard()}
   ${cid ? `  <div class="sec">${t("secDrive")}</div>
   <div class="card">
-    <div class="row"><div class="lbl">☁ ${t("secDrive")}</div><span class="pill" style="${SET.driveOn ? "color:var(--green)" : ""}">${SET.driveOn ? t("driveOn") : t("driveOff")}</span></div>
+    <div class="row"><div class="lbl">☁ ${t("secDrive")}</div><span class="pill" style="${connected ? "color:var(--green)" : SET.driveOn ? "color:var(--amber)" : ""}">${connected ? t("driveOn") : SET.driveOn ? t("drivePaused") : t("driveOff")}</span></div>
     <p class="mut" style="margin:6px 0 0">${t("driveD")}<b>${esc(Drive.fileName())}</b></p>
     <p class="mut" style="margin:6px 0 0">${t("driveRestore")}</p>
     ${SET.driveOn ? `<p class="mut" style="margin:6px 0 0">${esc(SET.driveEmail)}${SET.lastSync ? " · " + t("lastSync") + ": " + new Date(SET.lastSync).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : ""}</p>` : ""}
@@ -903,7 +903,7 @@ function updateSyncDot() {
 async function syncNow(interactive, quiet) {
   if (syncing) return; syncing = true; syncState = "busy"; updateSyncDot();
   try {
-    if (!Drive.hasToken()) { if (!interactive) throw new Error("NEED_SIGNIN"); await Drive.getToken(true); }
+    if (!Drive.hasToken()) { if (!interactive) throw new Error("NEED_SIGNIN"); await Drive.getToken(!SET.driveEmail, SET.driveEmail); }
     // Wan 4 Dec: phone baru TIDAK boleh tulis ganti data dalam Drive. Data digabung (bukan diganti),
     // fail yang tak boleh dibaca tidak ditulis, dan sambungan pertama buat salinan sandaran dahulu.
     let fileId = SET.driveFileId, remote = null, firstLink = false;
@@ -1061,6 +1061,15 @@ document.addEventListener("input", e => {
 document.addEventListener("keydown", e => { if (e.key === "Escape" && SHEET) closeSheet(); });
 matchMedia("(prefers-color-scheme: light)").addEventListener("change", () => SET.theme === "auto" && applyTheme());
 // Sync antara phone/tablet: tarik data terkini dari Drive bila app dibuka semula dan setiap minit.
+// Wan 4 Dec: token tamat bila app ditutup lama. Sentuhan pertama pada app menyambung semula secara senyap
+// (akaun sama, tiada pilih akaun) dan terus sync; banner hanya kekal jika Google menolak.
+let silentTry = 0;
+document.addEventListener("click", e => {
+  if (!SET.driveOn || !SET.driveEmail || Drive.hasToken() || syncing || Date.now() - silentTry < 60000) return;
+  if (e.target.closest("[data-reconnect],[data-sync],[data-signin],[data-signout]")) return;
+  silentTry = Date.now();
+  Drive.getToken(false, SET.driveEmail).then(() => syncNow(false)).catch(() => {});
+}, true);
 const autoPull = () => { if (SET.driveOn && Drive.hasToken() && !document.hidden && !syncing) syncNow(false); };
 document.addEventListener("visibilitychange", autoPull);
 setInterval(autoPull, 60000);

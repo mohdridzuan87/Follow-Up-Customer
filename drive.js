@@ -1,10 +1,14 @@
 // Simpan data ke Google Drive pengguna sendiri (skop drive.file: app hanya nampak fail yang ia cipta).
-// Fail: "Data Follow Up Customer" (JSON). Token disimpan dalam memori sahaja, tidak dalam localStorage.
+// Fail: "Data Follow Up Customer" (JSON). Token akses (skop drive.file, tamat 1 jam) disimpan dalam peranti supaya
+// app tidak minta sambung semula setiap kali dibuka; ia dipadam bila tamat atau bila Google Drive diputuskan.
 (function () {
   const SCOPE = "https://www.googleapis.com/auth/drive.file https://www.googleapis.com/auth/userinfo.email";
   const API = "https://www.googleapis.com/drive/v3/files";
   const UP = "https://www.googleapis.com/upload/drive/v3/files";
+  const TK = "fuc.tok";
   let token = null, expiry = 0, client = null, clientFor = "", pending = null;
+  try { const s = JSON.parse(localStorage.getItem(TK) || "null"); if (s && s.token && Date.now() < s.expiry - 60000) { token = s.token; expiry = s.expiry; } } catch (e) {}
+  const keep = () => { try { token ? localStorage.setItem(TK, JSON.stringify({ token, expiry })) : localStorage.removeItem(TK); } catch (e) {} };
 
   const clientId = () => ((window.FUC_CONFIG || {}).googleClientId || "").trim();
   const fileName = () => (window.FUC_CONFIG || {}).driveFileName || "Data Follow Up Customer";
@@ -20,7 +24,8 @@
     });
   }
 
-  async function getToken(interactive) {
+  // interactive: pilih akaun. Tanpa interactive (hint = emel): sambung semula senyap, tetingkap Google tutup sendiri.
+  async function getToken(interactive, hint) {
     if (token && Date.now() < expiry - 60000) return token;
     const id = clientId();
     if (!id) throw new Error("NO_CLIENT_ID");
@@ -32,7 +37,7 @@
           const p = pending; pending = null;
           if (!p) return;
           if (r.error) return p.rej(new Error(r.error));
-          token = r.access_token; expiry = Date.now() + (r.expires_in || 3600) * 1000; p.res(token);
+          token = r.access_token; expiry = Date.now() + (r.expires_in || 3600) * 1000; keep(); p.res(token);
         },
         error_callback: e => { const p = pending; pending = null; if (p) p.rej(new Error(e.type || "popup_failed")); }
       });
@@ -40,14 +45,14 @@
     }
     return new Promise((res, rej) => {
       pending = { res, rej };
-      client.requestAccessToken({ prompt: interactive ? "select_account" : "" });
+      client.requestAccessToken(interactive ? { prompt: "select_account" } : { prompt: "", ...(hint ? { login_hint: hint, hint } : {}) });
     });
   }
 
   async function api(url, opt = {}) {
     const t = await getToken(false);
     const r = await fetch(url, { ...opt, headers: { Authorization: "Bearer " + t, ...(opt.headers || {}) } });
-    if (r.status === 401) { token = null; throw new Error("AUTH_EXPIRED"); }
+    if (r.status === 401) { token = null; expiry = 0; keep(); throw new Error("AUTH_EXPIRED"); }
     if (!r.ok) throw new Error("Drive " + r.status + ": " + (await r.text()).slice(0, 200));
     return r;
   }
@@ -110,7 +115,7 @@
 
   function signOut() {
     if (token && window.google && google.accounts) google.accounts.oauth2.revoke(token, () => {});
-    token = null; expiry = 0;
+    token = null; expiry = 0; keep();
   }
 
   window.Drive = { clientId, fileName, getToken, findFile, findFiles, copy, meta, read, create, update, email, signOut,
