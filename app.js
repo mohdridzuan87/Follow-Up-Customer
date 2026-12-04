@@ -29,7 +29,7 @@ const T = {
     complete: "Dokumen", allDone: "Selesai", allDoneD: "Delivered: semua langkah dan dokumen selesai.", followUp: "Follow up", followHint: "Tekan ✓ bila dah hubungi. Peringatan seterusnya diset 3 hari lagi.",
     late: "Lewat", today: "Hari ini", next7: "7 hari", next7t: "7 hari akan datang", nothingFollow: "Tiada follow up dalam 7 hari.",
     more: "Lagi", newCust: "Customer baru", editCust: "Edit customer", cancel: "Batal", save: "Simpan", close: "Tutup", edit: "Edit",
-    secCust: "Maklumat customer", fName: "Nama penuh", required: "Wajib", fPhone: "No. telefon", fIc: "No. IC", ic12: "12 digit",
+    secCust: "Maklumat customer", fName: "Nama penuh", required: "Wajib", fPhone: "No. telefon", fIc: "No. IC / Passport", ic12: "900101-14-5678 / A12345678",
     fJob: "Jenis pekerjaan", notChosen: "Belum pilih", icNote: "No. IC penuh tidak disimpan. Hanya tarikh lahir dan 4 digit akhir.",
     secCar: "Kereta", fBrand: "Jenama", otherBrand: "Jenama lain…", fModel: "Model", fVariant: "Variant", fColour: "Warna", optional: "Pilihan",
     fPlate: "No. plat", secSale: "Jualan", fStatus: "Status", fSource: "Sumber lead", choose: "Pilih", fNext: "Follow up seterusnya",
@@ -102,7 +102,7 @@ secTools: "Alat", tRenew: "Renewal roadtax & insurance", tRenewD: "Peringatan ta
     complete: "Documents", allDone: "All complete", allDoneD: "Delivered: all steps and documents complete.", followUp: "Follow up", followHint: "Tap ✓ once contacted. Next reminder is set 3 days later.",
     late: "Overdue", today: "Today", next7: "7 days", next7t: "Next 7 days", nothingFollow: "No follow ups in the next 7 days.",
     more: "More", newCust: "New customer", editCust: "Edit customer", cancel: "Cancel", save: "Save", close: "Close", edit: "Edit",
-    secCust: "Customer details", fName: "Full name", required: "Required", fPhone: "Phone no.", fIc: "IC no.", ic12: "12 digits",
+    secCust: "Customer details", fName: "Full name", required: "Required", fPhone: "Phone no.", fIc: "IC / Passport no.", ic12: "900101-14-5678 / A12345678",
     fJob: "Employment type", notChosen: "Not chosen", icNote: "The full IC no. is not stored. Only date of birth and last 4 digits.",
     secCar: "Car", fBrand: "Brand", otherBrand: "Other brand…", fModel: "Model", fVariant: "Variant", fColour: "Colour", optional: "Optional",
     fPlate: "Plate no.", secSale: "Sale", fStatus: "Status", fSource: "Lead source", choose: "Choose", fNext: "Next follow up",
@@ -765,7 +765,7 @@ function openDetail(id) {
   <div class="card">${kv(t("fSource"), srcName(c.source))}${kv(t("followUp"), fmtDate(c.followUp))}${kv(t("fPay"), c.payment === "cash" ? t("cash") : c.payment === "loan" ? t("loan") : "")}
     ${c.payment !== "cash" ? kv(t("fBanks"), banks) + kv(t("fApproved"), c.bankApproved) + kv(t("fBanker"), c.banker) + kv(t("fSubmit"), fmtDate(c.submitDate)) : ""}${kv(t("fRegister"), fmtDate(c.registerDate))}${c.renewDate ? kv(t("fRenew"), fmtDate(c.renewDate)) : ""}</div>
   <div class="sec">${t("personal")}</div>
-  <div class="card">${kv(t("fIc"), c.icLast4 ? "•••• " + c.icLast4 : "")}${kv(t("birthday"), bday)}${kv(t("created"), fmtDate((c.createdAt || "").slice(0, 10)))}${kv(t("fNotes"), c.notes)}</div>
+  <div class="card">${kv(t("fIc"), c.ic || (c.icLast4 ? "•••• " + c.icLast4 : ""))}${kv(t("birthday"), bday)}${kv(t("created"), fmtDate((c.createdAt || "").slice(0, 10)))}${kv(t("fNotes"), c.notes)}</div>
   ${isActive(c) ? `<button class="btn" data-done="${c.id}">✓ ${t("doneFollow")}</button>` : ""}
   ${c.icDob || c.registerDate || c.renewDate ? `<button class="btn" data-calone="${c.id}">📅 ${t("calOne")}</button>` : ""}
   ${(c.logs || []).length ? `<div class="sec">${t("history")}</div><div class="card">${c.logs.slice(0, 15).map(l => `<div class="log">${fmtDate(l.t.slice(0, 10))} · ${esc(l.text)}</div>`).join("")}</div>` : ""}`;
@@ -797,7 +797,7 @@ function formHTML(c) {
   <div class="fg">
     <label class="f"><span>${t("fName")}</span><input name="name" placeholder="Wan Jasni" value="${esc(c.name || "")}" autocomplete="off"></label>
     <div class="f2"><label class="f"><span>${t("fPhone")}</span><input name="phone" type="tel" inputmode="tel" placeholder="012-345 6789" value="${esc(c.phone || "")}"></label>
-      <label class="f"><span>${t("fIc")}</span><input name="ic" inputmode="numeric" placeholder="${c.icLast4 ? "•••• " + esc(c.icLast4) : t("ic12")}" maxlength="14"></label></div>
+      <label class="f"><span>${t("fIc")}</span><input name="ic" autocapitalize="characters" autocomplete="off" placeholder="${c.icLast4 && !c.ic ? "•••• " + esc(c.icLast4) : t("ic12")}" value="${esc(c.ic || "")}" maxlength="30"></label></div>
     <label class="f sel"><span>${t("fJob")}</span><select name="job">${opt("", t("notChosen"), c.job || "")}${JOBS.map(j => opt(j.k, L(j), c.job)).join("")}</select></label>
   </div><p class="note">${t("icNote")}</p>
   <div class="sec">${t("secCar")}</div>
@@ -838,11 +838,15 @@ function readForm() {
     const n = el.name;
     if (n === "brandSel") { c.brand = el.value === "Toyota" ? "Toyota" : (c.brand && c.brand !== "Toyota" ? c.brand : ""); return; }
     if (n === "ic") {
-      const d = el.value.replace(/\D/g, "");
-      if (d.length === 12) {
+      // Wan 4 Dec: simpan & papar penuh; IC Malaysia (12 digit) atau passport warga asing (apa-apa format)
+      const v = el.value.trim().toUpperCase().replace(/\s+/g, " ");
+      if (!v) { if (c.ic) { c.ic = ""; c.icDob = ""; c.icLast4 = ""; } return; } // kosong: rekod lama (4 digit sahaja) tidak diusik
+      const d = v.replace(/\D/g, "");
+      if (/^[\d\s-]+$/.test(v) && d.length === 12) {
         const yy = +d.slice(0, 2), cy = new Date().getFullYear() % 100, y = (yy > cy ? 1900 : 2000) + yy;
+        c.ic = `${d.slice(0, 6)}-${d.slice(6, 8)}-${d.slice(8)}`;
         c.icDob = `${y}-${d.slice(2, 4)}-${d.slice(4, 6)}`; c.icLast4 = d.slice(8);
-      }
+      } else { c.ic = v; c.icDob = ""; c.icLast4 = ""; } // passport: tiada tarikh lahir dari nombor
       return;
     }
     if (n === "bankerId") { const b = DB.bankers.find(x => x.id === el.value); const had = c.bankerId; c.bankerId = el.value; if (b) c.banker = b.name; else if (!el.value && had) c.banker = ""; return; }
@@ -916,7 +920,7 @@ function download(name, text, type) {
   setTimeout(() => URL.revokeObjectURL(a.href), 2000);
 }
 function exportCSV(rows) {
-  const cols = [["name", t("fName")], ["phone", t("fPhone")], ["status", t("fStatus")], ["brand", t("fBrand")], ["model", t("fModel")], ["variant", t("fVariant")], ["colour", t("fColour")], ["plate", t("fPlate")], ["source", t("fSource")], ["followUp", t("fNext")], ["payment", t("fPay")], ["banks", t("fBanks")], ["bankApproved", t("fApproved")], ["banker", t("fBanker")], ["submitDate", t("fSubmit")], ["registerDate", t("fRegister")], ["renewDate", t("fRenew")], ["job", t("fJob")], ["docs", t("docs")], ["notes", t("fNotes")], ["createdAt", t("created")]];
+  const cols = [["name", t("fName")], ["phone", t("fPhone")], ["ic", t("fIc")], ["status", t("fStatus")], ["brand", t("fBrand")], ["model", t("fModel")], ["variant", t("fVariant")], ["colour", t("fColour")], ["plate", t("fPlate")], ["source", t("fSource")], ["followUp", t("fNext")], ["payment", t("fPay")], ["banks", t("fBanks")], ["bankApproved", t("fApproved")], ["banker", t("fBanker")], ["submitDate", t("fSubmit")], ["registerDate", t("fRegister")], ["renewDate", t("fRenew")], ["job", t("fJob")], ["docs", t("docs")], ["notes", t("fNotes")], ["createdAt", t("created")]];
   const val = (c, k) => k === "status" ? L(stat(c.status)) : k === "source" ? srcName(c.source) : k === "job" ? L(jobOf(c.job)) : k === "banks" ? (c.banks || []).join(" / ") : k === "payment" ? (c.payment === "cash" ? t("cash") : t("loan")) : k === "docs" ? (c.job ? docCount(c).done + "/" + docCount(c).total : "") : k === "createdAt" ? (c.createdAt || "").slice(0, 10) : k === "brand" ? (c.brand || "Toyota") : (c[k] || "");
   const q = s => `"${String(s).replace(/"/g, '""')}"`;
   const csv = "﻿" + [cols.map(c => q(c[1])).join(","), ...(rows || live()).map(c => cols.map(([k]) => q(val(c, k))).join(","))].join("\r\n");
