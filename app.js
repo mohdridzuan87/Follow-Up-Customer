@@ -22,11 +22,11 @@ const T = {
     score: "Skor prestasi", target: "Sasaran", units: "unit", outOf: "Daripada 100 mata · 4 kriteria",
     sExcellent: "Cemerlang", sGood: "Baik", sAvg: "Sederhana", sWeak: "Perlu usaha",
     cData: "Data customer lengkap", cDataD: "% rekod lengkap", cFollow: "Follow up ikut jadual", cFollowD: "% tiada yang lewat",
-    cClose: "Kadar closing", cCloseD: "% sampai Deliver atau Disburse · penuh pada 40%", cTarget: "Sasaran bulan ini", cTargetD: "daripada {n} unit register",
+    cClose: "Kadar closing", cCloseD: "% sampai Delivered · penuh pada 40%", cTarget: "Sasaran bulan ini", cTargetD: "daripada {n} unit register",
     pipeline: "Pipeline aktif", all: "Semua", lostNote: "Lost · tidak dikira dalam pipeline",
     docsIncomplete: "Dokumen belum lengkap", docsAllOk: "Semua dokumen lengkap.", leadSource: "Sumber lead", noData: "Belum ada data.",
     customers: "Customer", ofRecords: "{a} daripada {b} rekod", search: "Cari nama, telefon, plat", noCust: "Tiada customer. Tekan + untuk tambah.",
-    complete: "Lengkap", followUp: "Follow up", followHint: "Tekan ✓ bila dah hubungi. Peringatan seterusnya diset 3 hari lagi.",
+    complete: "Lengkap", allDone: "Selesai", allDoneD: "Delivered: semua langkah dan dokumen selesai.", followUp: "Follow up", followHint: "Tekan ✓ bila dah hubungi. Peringatan seterusnya diset 3 hari lagi.",
     late: "Lewat", today: "Hari ini", next7: "7 hari", next7t: "7 hari akan datang", nothingFollow: "Tiada follow up dalam 7 hari.",
     more: "Lagi", newCust: "Customer baru", editCust: "Edit customer", cancel: "Batal", save: "Simpan", close: "Tutup", edit: "Edit",
     secCust: "Maklumat customer", fName: "Nama penuh", required: "Wajib", fPhone: "No. telefon", fIc: "No. IC", ic12: "12 digit",
@@ -63,11 +63,11 @@ const T = {
     score: "Performance score", target: "Target", units: "units", outOf: "Out of 100 points · 4 criteria",
     sExcellent: "Excellent", sGood: "Good", sAvg: "Average", sWeak: "Needs work",
     cData: "Customer data complete", cDataD: "% records complete", cFollow: "Follow up on schedule", cFollowD: "% none overdue",
-    cClose: "Closing rate", cCloseD: "% reached Deliver or Disburse · full at 40%", cTarget: "This month's target", cTargetD: "of {n} units registered",
+    cClose: "Closing rate", cCloseD: "% reached Delivered · full at 40%", cTarget: "This month's target", cTargetD: "of {n} units registered",
     pipeline: "Active pipeline", all: "All", lostNote: "Lost · not counted in pipeline",
     docsIncomplete: "Documents incomplete", docsAllOk: "All documents complete.", leadSource: "Lead source", noData: "No data yet.",
     customers: "Customers", ofRecords: "{a} of {b} records", search: "Search name, phone, plate", noCust: "No customers yet. Tap + to add.",
-    complete: "Complete", followUp: "Follow up", followHint: "Tap ✓ once contacted. Next reminder is set 3 days later.",
+    complete: "Complete", allDone: "All complete", allDoneD: "Delivered: all steps and documents complete.", followUp: "Follow up", followHint: "Tap ✓ once contacted. Next reminder is set 3 days later.",
     late: "Overdue", today: "Today", next7: "7 days", next7t: "Next 7 days", nothingFollow: "No follow ups in the next 7 days.",
     more: "More", newCust: "New customer", editCust: "Edit customer", cancel: "Cancel", save: "Save", close: "Close", edit: "Edit",
     secCust: "Customer details", fName: "Full name", required: "Required", fPhone: "Phone no.", fIc: "IC no.", ic12: "12 digits",
@@ -102,8 +102,8 @@ const STATUS = [
   { k: "pproc", ms: "Pending Processing", en: "Pending Processing", step: 3 },
   { k: "lou", ms: "LOU", en: "LOU", step: 4 },
   { k: "allocate", ms: "Allocate", en: "Allocate", step: 4, extra: true },
-  { k: "deliver", ms: "Deliver", en: "Deliver", step: 5 },
-  { k: "disburse", ms: "Disburse", en: "Disburse", step: 5, extra: true },
+  { k: "disburse", ms: "Disburse", en: "Disburse", step: 4, extra: true },
+  { k: "deliver", ms: "Delivered", en: "Delivered", step: 5 },
   { k: "lost", ms: "Lost", en: "Lost", step: 0, extra: true }
 ];
 const STATUS_COLOR = { prospect: "#a1a1aa", pdoc: "#fbbf24", pproc: "#f97316", lou: "#a78bfa", allocate: "#60a5fa", deliver: "#4ade80", disburse: "#2dd4bf", lost: "#f87171" };
@@ -147,7 +147,8 @@ const docCount = c => { const l = docList(c); return { done: l.filter(d => c.doc
 const initials = n => (n || "?").trim().split(/\s+/).slice(0, 2).map(w => w[0]).join("").toUpperCase();
 const carLabel = c => [c.brand && c.brand !== "Toyota" ? c.brand : "Toyota", c.model].filter(Boolean).join(" ");
 const waNum = p => { let d = String(p || "").replace(/\D/g, ""); if (d.startsWith("0")) d = "6" + d; return d; };
-const isClosed = c => ["deliver", "disburse"].includes(c.status);
+const isClosed = c => c.status === "deliver"; // Delivered = semua selesai
+const markDelivered = c => { if (c.status !== "deliver") return; c.docs = c.docs || {}; docList(c).forEach(d => c.docs[d.k] = true); };
 const isActive = c => c.status !== "lost" && !isClosed(c);
 
 /* ---------- Data model & warna dari loan calculator ---------- */
@@ -223,7 +224,7 @@ function viewHome() {
   const lm = new Date(now.getFullYear(), now.getMonth() - 1, 1), lym = `${lm.getFullYear()}-${String(lm.getMonth() + 1).padStart(2, "0")}`;
   const newM = all.filter(c => (c.createdAt || "").slice(0, 7) === ym).length, newL = all.filter(c => (c.createdAt || "").slice(0, 7) === lym).length;
   const need = all.filter(c => isActive(c) && c.followUp && c.followUp <= today).length;
-  const pend = all.filter(c => c.status !== "lost" && c.job && docCount(c).done < docCount(c).total);
+  const pend = all.filter(c => c.status !== "lost" && !isClosed(c) && c.job && docCount(c).done < docCount(c).total);
   const h = now.getHours(), greet = h < 12 ? t("morning") : h < 15 ? t("noon") : h < 19 ? t("evening") : t("night");
   const s = scoreData(), lvl = s.total >= 80 ? t("sExcellent") : s.total >= 60 ? t("sGood") : s.total >= 40 ? t("sAvg") : t("sWeak");
   const crit = [[t("cData"), s.p[0], Math.round(s.dataPct * 100) + t("cDataD")], [t("cFollow"), s.p[1], Math.round(s.followPct * 100) + t("cFollowD")], [t("cClose"), s.p[2], Math.round(s.closeRate * 100) + t("cCloseD")], [t("cTarget"), s.p[3], s.reg + " " + t("cTargetD", { n: s.target })]];
@@ -262,7 +263,7 @@ function driveBanner() {
 /* ---------- Customer ---------- */
 function custRow(c) {
   const d = docCount(c), st = stat(c.status);
-  const right = !c.job ? "" : d.done === d.total ? `<span class="ok">✓ ${t("complete")}</span>` : `<span class="warn">${ICON.doc} ${d.done}/${d.total}</span>`;
+  const right = isClosed(c) ? `<span class="ok">✓ ${t("allDone")}</span>` : !c.job ? "" : d.done === d.total ? `<span class="ok">✓ ${t("complete")}</span>` : `<span class="warn">${ICON.doc} ${d.done}/${d.total}</span>`;
   return `<button class="item" data-open="${c.id}"><span class="av">${esc(initials(c.name))}</span><span class="mid"><div class="nm">${esc(c.name)}</div><div class="ds"><span class="dot" style="background:${STATUS_COLOR[st.k]}"></span>${L(st)}${c.model ? " · " + esc(carLabel(c)) : ""}</div></span>${right}${ICON.chev}</button>`;
 }
 function viewCustomers() {
@@ -365,7 +366,8 @@ function openDetail(id) {
     <div class="steps">${[1, 2, 3, 4, 5].map(i => `<i class="${st.step >= i ? "on" : ""}"></i>`).join("")}</div>
     <div class="sbtns">${STATUS.filter(x => !x.extra).map(x => `<button class="chip ${x.k === c.status ? "on" : ""}" data-status="${x.k}">${L(x)}</button>`).join("")}</div>
     <div class="mut" style="margin:10px 0 7px">${t("ifRelevant")}</div>
-    <div class="sbtns">${STATUS.filter(x => x.extra).map(x => `<button class="chip ${x.k === c.status ? "on" : ""}" data-status="${x.k}">${L(x)}</button>`).join("")}</div></div>
+    <div class="sbtns">${STATUS.filter(x => x.extra).map(x => `<button class="chip ${x.k === c.status ? "on" : ""}" data-status="${x.k}">${L(x)}</button>`).join("")}</div>
+    ${isClosed(c) ? `<div class="ok" style="margin-top:12px">✓ ${t("allDoneD")}</div>` : ""}</div>
   <div class="sec">${t("docs")}</div>
   <div class="card">${c.job ? `<div class="row"><span><b>${L(jobOf(c.job))}</b> · <button class="link" style="min-width:0" data-edit="${c.id}">${t("change")}</button></span>${d.done === d.total ? `<span class="pill" style="color:var(--green)">${t("docsDone")}</span>` : `<span class="mut">${d.done}/${d.total}</span>`}</div>
     <div class="steps"><i class="on" style="flex:none;width:${d.total ? d.done / d.total * 100 : 0}%;background:var(--green)"></i></div>
@@ -471,10 +473,10 @@ function saveForm() {
   const now = new Date().toISOString();
   if (SHEET.id) {
     const i = DB.customers.findIndex(x => x.id === SHEET.id), old = DB.customers[i];
-    if (old.status !== c.status) log(c, t("logStatus", { s: L(stat(c.status)) }));
+    if (old.status !== c.status) { log(c, t("logStatus", { s: L(stat(c.status)) })); markDelivered(c); }
     c.updatedAt = now; DB.customers[i] = c;
   } else {
-    c.id = uid(); c.createdAt = now; c.updatedAt = now; log(c, t("logCreated")); DB.customers.push(c);
+    markDelivered(c); c.id = uid(); c.createdAt = now; c.updatedAt = now; log(c, t("logCreated")); DB.customers.push(c);
   }
   saveDB(); toast(t("saved")); openDetail(c.id);
 }
@@ -559,7 +561,7 @@ document.addEventListener("click", e => {
   if (d.done) { markFollowed(d.done); if (SHEET && SHEET.mode === "detail") openDetail(SHEET.id); else render(); return; }
   if (d.edit) return openForm(d.edit);
   if (d.status && SHEET && SHEET.mode === "detail") {
-    const c = DB.customers.find(x => x.id === SHEET.id); if (c.status !== d.status) { c.status = d.status; log(c, t("logStatus", { s: L(stat(c.status)) })); touch(c); saveDB(); }
+    const c = DB.customers.find(x => x.id === SHEET.id); if (c.status !== d.status) { c.status = d.status; log(c, t("logStatus", { s: L(stat(c.status)) })); markDelivered(c); touch(c); saveDB(); }
     return openDetail(c.id);
   }
   if (d.doc && SHEET && SHEET.mode === "detail") {
