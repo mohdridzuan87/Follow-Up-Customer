@@ -851,7 +851,7 @@ function openDetail(id) {
   <div class="card">${kv(t("fSource"), srcName(c.source))}${kv(t("followUp"), fmtDate(c.followUp))}${kv(t("fPay"), c.payment === "cash" ? t("cash") : c.payment === "loan" ? t("loan") : "")}
     ${c.payment !== "cash" ? kv(t("fBanks"), banks) + kv(t("fApproved"), c.bankApproved) + kv(t("fBanker"), c.banker) + kv(t("fSubmit"), fmtDate(c.submitDate)) : ""}${kv(t("fRegister"), fmtDate(c.registerDate))}${c.renewDate ? kv(t("fRenew"), fmtDate(c.renewDate)) : ""}</div>
   <div class="sec">${t("personal")}</div>
-  <div class="card">${kv(t("fEmail"), c.email)}${kv(t("fIc"), c.ic || (c.icLast4 ? "•••• " + c.icLast4 : ""))}${kv(t("birthday"), bday)}${kv(t("created"), fmtDate((c.createdAt || "").slice(0, 10)))}${kv(t("fNotes"), c.notes)}</div>
+  <div class="card">${kv(t("fEmail"), c.email)}${kv(t("fIc"), c.ic ? maskIc(c.ic) : c.icLast4 ? "••••••-••-****" : "")}${kv(t("birthday"), bday)}${kv(t("created"), fmtDate((c.createdAt || "").slice(0, 10)))}${kv(t("fNotes"), c.notes)}</div>
   ${isActive(c) ? `<button class="btn" data-done="${c.id}">✓ ${t("doneFollow")}</button>` : ""}
   ${c.icDob || c.registerDate || c.renewDate ? `<button class="btn" data-calone="${c.id}">📅 ${t("calOne")}</button>` : ""}
   ${(c.logs || []).length ? `<div class="sec">${t("history")}</div><div class="card">${c.logs.slice(0, 15).map(l => `<div class="log">${fmtDate(l.t.slice(0, 10))} · ${esc(l.text)}</div>`).join("")}</div>` : ""}`;
@@ -1003,7 +1003,7 @@ function openVso() {
     ${list.length ? "" : `<div class="vso-none mut">${esc(t("vsoNone"))}</div>`}
     ${list.map((o, i) => {
       const d = o.data, sub = [d.model_desc, d.orderno, d.date ? fmtDate(d.date) : ""].filter(Boolean).join(" · ");
-      return `<button type="button" class="pick-i" data-vsoi="${i}"><span><b>${esc(properCase(d.name) || d.ic || d.tel_mobile)}</b>${sub ? `<br><small class="mut">${esc(sub)}</small>` : ""}</span></button>`;
+      return `<button type="button" class="pick-i" data-vsoi="${i}"><span><b>${esc(properCase(d.name) || maskIc(d.ic) || d.tel_mobile)}</b>${sub ? `<br><small class="mut">${esc(sub)}</small>` : ""}</span></button>`;
     }).join("")}</div></div>`;
   const man = ov.querySelector(".vso-man"), ta = man.querySelector("textarea");
   const use = txt => { const d = parseVso(txt); if (!d) return false; closePicker(); applyVso({ data: d }); return true; };
@@ -1036,7 +1036,7 @@ function formHTML(c) {
   <div class="fg">
     <label class="f"><span>${t("fName")}</span><input name="name" placeholder="Wan Jasni" value="${esc(c.name || "")}" autocomplete="off"></label>
     <div class="f2"><label class="f"><span>${t("fPhone")}</span><input name="phone" type="tel" inputmode="tel" placeholder="012-345 6789" value="${esc(c.phone || "")}"></label>
-      <label class="f"><span>${t("fIc")}</span><input name="ic" autocapitalize="characters" autocomplete="off" placeholder="${c.icLast4 && !c.ic ? "•••• " + esc(c.icLast4) : t("ic12")}" value="${esc(c.ic || "")}" maxlength="30"></label></div>
+      <label class="f"><span>${t("fIc")}</span><input name="ic" autocapitalize="characters" autocomplete="off" placeholder="${c.icLast4 && !c.ic ? "••••••-••-****" : t("ic12")}" value="${esc(c.ic ? maskIc(c.ic) : "")}" data-full="${esc(c.ic || "")}" maxlength="30"></label></div>
     <label class="f"><span>${t("fEmail")}</span><input name="email" type="email" inputmode="email" autocapitalize="none" autocomplete="off" placeholder="nama@email.com" value="${esc(c.email || "")}"></label>
     <label class="f sel"><span>${t("fJob")}</span><select name="job">${opt("", t("notChosen"), c.job || "")}${JOBS.map(j => opt(j.k, L(j), c.job)).join("")}</select></label>
   </div><p class="note">${t("icNote")}</p>
@@ -1070,6 +1070,13 @@ function formHTML(c) {
   ${SHEET.id ? `<button class="btn danger" data-delete="${SHEET.id}">${t("del")}</button>` : ""}`;
 }
 // Wan 4 Dec: simpan & papar penuh; IC Malaysia (12 digit) atau passport warga asing (apa-apa format)
+// Papar IC bertopeng (Wan 5 Dec 2026): 8 digit depan sahaja, 4 digit akhir ****. Passport: semua kecuali 4 aksara akhir.
+function maskIc(ic) {
+  const v = String(ic || "").trim(); if (!v) return "";
+  const d = v.replace(/\D/g, "");
+  if (/^[\d\s-]+$/.test(v) && d.length === 12) return `${d.slice(0, 6)}-${d.slice(6, 8)}-****`;
+  return v.length > 4 ? v.slice(0, -4) + "****" : "****";
+}
 function applyIc(c, raw) {
   const v = String(raw || "").trim().toUpperCase().replace(/\s+/g, " ");
   if (!v) { if (c.ic) { c.ic = ""; c.icDob = ""; c.icLast4 = ""; } return; } // kosong: rekod lama (4 digit sahaja) tidak diusik
@@ -1085,7 +1092,7 @@ function readForm() {
   f.querySelectorAll("input[name],select[name],textarea[name]").forEach(el => {
     const n = el.name;
     if (n === "brand") { const v = el.value.trim().replace(/\s+/g, " "); c.brand = !v || /^toyota$/i.test(v) ? "Toyota" : v; return; }
-    if (n === "ic") { applyIc(c, el.value); return; }
+    if (n === "ic") { if (el.dataset.full && el.value === maskIc(el.dataset.full)) return; applyIc(c, el.value); return; } // nilai bertopeng (belum disentuh): jangan ubah IC
     if (n === "bankerId") { const b = DB.bankers.find(x => x.id === el.value); const had = c.bankerId; c.bankerId = el.value; if (b) c.banker = b.name; else if (!el.value && had) c.banker = ""; return; }
     c[n] = n === "name" ? properCase(el.value) : el.value.trim();
   });
@@ -1293,6 +1300,9 @@ document.addEventListener("click", e => {
   if (d.json !== undefined) return exportJSON();
   if (d.cars !== undefined) return refreshCars(true);
 });
+// Medan IC dalam borang: bertopeng secara lalai; nilai penuh dipaparkan hanya semasa disunting.
+document.addEventListener("focusin", e => { const el = e.target; if (el && el.name === "ic" && el.dataset && el.dataset.full && el.value === maskIc(el.dataset.full)) el.value = el.dataset.full; });
+document.addEventListener("focusout", e => { const el = e.target; if (el && el.name === "ic" && el.dataset && el.dataset.full && el.value === el.dataset.full) el.value = maskIc(el.dataset.full); });
 document.addEventListener("change", e => {
   const el = e.target;
   if (el.id === "imp" && el.files[0]) return importJSON(el.files[0]);
