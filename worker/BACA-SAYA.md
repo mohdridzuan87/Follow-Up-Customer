@@ -58,3 +58,10 @@ menyimpan data customer atau token; ia hanya meneruskan permintaan ke Google.
   1. Buang akses app di https://myaccount.google.com/permissions. Semua kunci kekal untuk akaun itu terbatal.
   2. Di phone baharu, sambung semula.
 - **Kos?** Pelan percuma Cloudflare membenarkan 100,000 permintaan sehari. App guna beberapa permintaan sehari sahaja.
+
+## Nota sekatan DNS (Wan 4 Dec 2026)
+
+Router rumah Wan (DNS 192.168.1.1) menukar `workers.dev` ke 127.0.0.1, jadi laptop dan mungkin phone di Wi-Fi itu tidak dapat capai Worker. DNS awam (1.1.1.1, 8.8.8.8) beri alamat betul.
+- App tidak rosak: ia guna cara lama (token 1 jam) selama 10 minit, kemudian cuba Worker semula.
+- Penyelesaian: tetapkan Private DNS phone kepada `one.one.one.one` (Android: Settings > Network > Private DNS), atau letak Worker pada domain sendiri.
+- Uji Worker dari laptop tanpa DNS router: `curl.exe --resolve fuc-token.mohdridzuanjasni.workers.dev:443:104.21.27.107 https://fuc-token.mohdridzuanjasni.workers.dev/`

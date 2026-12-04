@@ -8,5 +8,5 @@ window.FUC_CONFIG = {
   // Data model & warna diambil terus dari toyota-loan-calculator (cars.js = salinan sandaran).
   carsSource: "https://mohdridzuan87.github.io/toyota-loan-calculator/",
   // Kunci kekal Google Drive: URL Cloudflare Worker (worker/BACA-SAYA.md). Kosong = cara lama (sambung semula selepas 1 jam).
-  tokenServer: ""
+  tokenServer: "https://fuc-token.mohdridzuanjasni.workers.dev"
 };
