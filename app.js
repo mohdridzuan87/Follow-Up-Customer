@@ -789,11 +789,48 @@ function openForm(id) {
   SHEET = { mode: "form", id, c };
   openSheet(ex ? t("editCust") : t("newCust"), formHTML(c), { label: t("cancel"), fn: () => ex ? openDetail(ex.id) : closeSheet() }, { label: t("save"), fn: saveForm });
 }
+// Senarai pilihan untuk medan kereta (jenama, model, variant, warna) ikut keadaan semasa borang.
+function carLists(c) {
+  const { m, g } = carOpts(c);
+  const isT = /^toyota$/i.test((c.brand || "Toyota").trim());
+  const short = n => (m && n.startsWith(m.name + " ") ? n.slice(m.name.length + 1) : n);
+  return {
+    brand: CAR_BRANDS.map(b => [b, b]),
+    model: isT ? CARS.map(x => [x.name, x.name]) : [],
+    variant: m ? m.grades.map(x => [x.name, short(x.name)]) : [],
+    colour: g && g.colours.length ? g.colours.map(x => [x[0], x[0], x[1]]) : []
+  };
+}
+// Papar senarai pilihan penuh (lembaran dari bawah). Pilihan diisi ke medan dan laluan 'change' biasa dijalankan.
+function openPicker(name) {
+  if (!SHEET || SHEET.mode !== "form") return;
+  readForm();
+  const list = carLists(SHEET.c)[name] || [];
+  const input = $("#sheetBody").querySelector(`[name=${name}]`);
+  if (!input || !list.length) return;
+  const title = { brand: t("fBrand"), model: t("fModel"), variant: t("fVariant"), colour: t("fColour") }[name];
+  const cur = input.value.trim().toLowerCase();
+  closePicker();
+  const ov = document.createElement("div"); ov.id = "pick"; ov.className = "pick-ov";
+  ov.innerHTML = `<div class="pick-box" role="listbox"><div class="pick-h"><b>${esc(title)}</b><button type="button" class="pick-x" data-pickx aria-label="${t("cancel")}">${t("cancel")}</button></div><div class="pick-l">${list.map(([v, l, sw]) =>
+    `<button type="button" class="pick-i ${v.toLowerCase() === cur ? "on" : ""}" data-pickv="${esc(v)}">${sw ? `<span class="sw" style="background:${esc(sw)}"></span>` : ""}<span>${esc(l)}</span>${v.toLowerCase() === cur ? "<i>✓</i>" : ""}</button>`).join("")}</div></div>`;
+  ov.addEventListener("click", e => {
+    if (e.target === ov || e.target.closest("[data-pickx]")) return closePicker();
+    const it = e.target.closest("[data-pickv]"); if (!it) return;
+    input.value = it.dataset.pickv; closePicker();
+    input.dispatchEvent(new Event("change", { bubbles: true }));
+  });
+  document.body.appendChild(ov);
+  const on = ov.querySelector(".pick-i.on"); if (on) on.scrollIntoView({ block: "center" });
+}
+function closePicker() { const o = $("#pick"); if (o) o.remove(); }
 function formHTML(c) {
   // Wan 4 Dec: jenama, model, variant, warna boleh ditaip sendiri; senarai loan calculator jadi cadangan sahaja.
   const { m, g } = carOpts(c);
   const opt = (v, l, cur) => `<option value="${esc(v)}" ${v === cur ? "selected" : ""}>${esc(l)}</option>`;
-  const dl = (id, list) => `<datalist id="${id}">${list.map(([v, l]) => `<option value="${esc(v)}">${l && l !== v ? esc(l) : ""}</option>`).join("")}</datalist>`;
+  // Wan 4 Dec: menu pilihan (anak panah) dipulihkan; senarai penuh sentiasa keluar, dan taip sendiri masih boleh.
+  const lists = carLists(c);
+  const cb = (name, label, val, ph) => `<label class="f cb"><span>${label}</span><input name="${name}" value="${esc(val || "")}" placeholder="${esc(ph)}" autocomplete="off">${lists[name].length ? `<button type="button" class="cbb" data-pick="${name}" aria-label="${esc(label)}"></button>` : ""}</label>`;
   const isT = /^toyota$/i.test((c.brand || "Toyota").trim());
   const short = n => (m && n.startsWith(m.name + " ") ? n.slice(m.name.length + 1) : n);
   const colours = g && g.colours.length ? g.colours : [];
@@ -808,12 +845,10 @@ function formHTML(c) {
   </div><p class="note">${t("icNote")}</p>
   <div class="sec">${t("secCar")}</div>
   <div class="fg">
-    <div class="f2"><label class="f"><span>${t("fBrand")}</span><input name="brand" list="dlBrand" value="${esc(c.brand || "")}" placeholder="Toyota" autocomplete="off"></label>
-      <label class="f"><span>${t("fModel")}</span><input name="model" list="dlModel" value="${esc(c.model || "")}" placeholder="${typeHint}" autocomplete="off"></label></div>
-    <label class="f"><span>${t("fVariant")}</span><input name="variant" list="dlVar" value="${esc(c.variant || "")}" placeholder="${typeHint}" autocomplete="off"></label>
-    <label class="f"><span>${t("fColour")}</span><input name="colour" list="dlCol" value="${esc(c.colour || "")}" placeholder="${typeHint}" autocomplete="off"></label>
+    <div class="f2">${cb("brand", t("fBrand"), c.brand, "Toyota")}${cb("model", t("fModel"), c.model, typeHint)}</div>
+    ${cb("variant", t("fVariant"), c.variant, typeHint)}
+    ${cb("colour", t("fColour"), c.colour, typeHint)}
     ${colours.length ? `<div class="cchips">${colours.map(x => `<button type="button" class="cchip ${x[0] === c.colour ? "on" : ""}" data-colour="${esc(x[0])}"><span class="sw" style="background:${esc(x[1])}"></span>${esc(x[0])}</button>`).join("")}</div>` : ""}
-    ${dl("dlBrand", CAR_BRANDS.map(b => [b]))}${dl("dlModel", isT ? CARS.map(x => [x.name]) : [])}${dl("dlVar", m ? m.grades.map(x => [x.name, short(x.name)]) : [])}${dl("dlCol", colours.map(x => [x[0]]))}
     <label class="f"><span>${t("fPlate")}</span><input name="plate" placeholder="${t("optional")}" value="${esc(c.plate || "")}" autocapitalize="characters"></label>
   </div>
   <div class="sec">${t("secSale")}</div>
@@ -1016,6 +1051,7 @@ document.addEventListener("click", e => {
   if (d.set) { SET[d.set] = d.val; saveSet(); return render(); }
   if (d.signin !== undefined) return signIn();
   if (d.sync !== undefined || d.reconnect !== undefined) return syncNow(true);
+  if (d.pick !== undefined) return openPicker(d.pick);
   if (d.keyon !== undefined) return Drive.grantKey(SET.driveEmail).then(() => { toast(Drive.canRefresh() ? t("keyOk") : t("keyNone")); syncNow(false); }).catch(e => toast(t("syncErr") + e.message));
   if (d.signout !== undefined) { Drive.signOut(); SET.driveOn = false; SET.driveFileId = ""; SET.driveEmail = ""; SET.lastSync = ""; saveSet(); return render(); }
   if (d.csv !== undefined) return exportCSV();
@@ -1052,6 +1088,8 @@ document.addEventListener("change", e => {
     // dan variant/warna dari senarai lama dikosongkan bila tidak sepadan lagi.
     const knownGrade = v => CARS.some(x => x.grades.some(gr => gr.name === v));
     const knownColour = v => CARS.some(x => x.grades.some(gr => gr.colours.some(k => k[0] === v)));
+    // Tukar ke jenama bukan Toyota: buang model/variant/warna Toyota lama (yang ditaip sendiri kekal).
+    if (el.name === "brand" && !/^toyota$/i.test(c.brand) && CARS.some(x => x.name === c.model)) { c.model = ""; c.variant = ""; c.colour = ""; }
     const { m, g } = carOpts(c);
     if (el.name === "model" && m) { c.model = m.name; if (!c.variant || (knownGrade(c.variant) && !m.grades.some(x => x.name === c.variant))) c.variant = m.grades[0].name; }
     if (el.name === "variant" && g) c.variant = g.name;
