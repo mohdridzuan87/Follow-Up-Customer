@@ -168,9 +168,10 @@ const STATUS = [
   { k: "allocate", ms: "Allocate", en: "Allocate", step: 4, extra: true },
   { k: "disburse", ms: "Disburse", en: "Disburse", step: 4, extra: true },
   { k: "deliver", ms: "Delivered", en: "Delivered", step: 5 },
+  { k: "rejected", ms: "Loan Rejected", en: "Loan Rejected", step: 0, extra: true },
   { k: "lost", ms: "Lost", en: "Lost", step: 0, extra: true }
 ];
-const STATUS_COLOR = { prospect: "#a1a1aa", pdoc: "#fbbf24", pproc: "#f97316", lou: "#a78bfa", allocate: "#60a5fa", deliver: "#4ade80", disburse: "#2dd4bf", lost: "#f87171" };
+const STATUS_COLOR = { prospect: "#a1a1aa", pdoc: "#fbbf24", pproc: "#f97316", lou: "#a78bfa", allocate: "#60a5fa", deliver: "#4ade80", disburse: "#2dd4bf", rejected: "#fb7185", lost: "#f87171" };
 const JOBS = [
   { k: "salary", ms: "Makan gaji", en: "Salaried" },
   { k: "business", ms: "Berniaga", en: "Self-employed" },
@@ -218,7 +219,9 @@ const LOWER_WORDS = []; // Wan 4 Dec: semua perkataan proper case, termasuk Bin/
 const properCase = v => String(v || "").trim().replace(/\s+/g, " ").toLowerCase().split(" ").map((w, i) => i && LOWER_WORDS.includes(w) ? w : w.replace(/(^|[-(\/.])(\p{L})/gu, (m, p, ch) => p + ch.toUpperCase())).join(" ");
 const isClosed = c => c.status === "deliver"; // Delivered = semua selesai
 const markDelivered = c => { if (c.status !== "deliver") return; c.docs = c.docs || {}; docList(c).forEach(d => c.docs[d.k] = true); };
-const isActive = c => c.status !== "lost" && !isClosed(c);
+// Kes mati: Lost atau Loan Rejected (Wan 4 Dec: tiada reminder/wish, tidak dikira dalam pipeline aktif)
+const isDead = c => c.status === "lost" || c.status === "rejected";
+const isActive = c => !isDead(c) && !isClosed(c);
 
 /* ---------- Data model & warna dari loan calculator ---------- */
 function loadScript(src) {
@@ -275,13 +278,13 @@ const ICON = {
 
 /* ---------- Utama ---------- */
 function scoreData() {
-  const all = live(), act = all.filter(c => c.status !== "lost"), today = todayISO(), ym = today.slice(0, 7);
+  const all = live(), act = all.filter(c => !isDead(c)), today = todayISO(), ym = today.slice(0, 7);
   const filled = c => c.name && c.phone && c.model && c.source && (isActive(c) ? c.followUp : true);
   const dataPct = act.length ? act.filter(filled).length / act.length : 1;
   const fu = all.filter(isActive);
   const followPct = fu.length ? fu.filter(c => c.followUp && c.followUp >= today).length / fu.length : 1;
   const closeRate = all.length ? all.filter(isClosed).length / all.length : 0;
-  const reg = all.filter(c => c.status !== "lost" && (c.registerDate || "").slice(0, 7) === ym).length;
+  const reg = all.filter(c => !isDead(c) && (c.registerDate || "").slice(0, 7) === ym).length;
   const target = Math.max(1, +SET.target || 6);
   const p = [Math.round(dataPct * 25), Math.round(followPct * 25), Math.round(Math.min(1, closeRate / 0.4) * 25), Math.round(Math.min(1, reg / target) * 25)];
   return { p, total: p.reduce((a, b) => a + b, 0), dataPct, followPct, closeRate, reg, target };
@@ -295,7 +298,7 @@ function viewHome() {
   const lm = new Date(now.getFullYear(), now.getMonth() - 1, 1), lym = `${lm.getFullYear()}-${String(lm.getMonth() + 1).padStart(2, "0")}`;
   const newM = all.filter(c => (c.createdAt || "").slice(0, 7) === ym).length, newL = all.filter(c => (c.createdAt || "").slice(0, 7) === lym).length;
   const need = all.filter(c => isActive(c) && c.followUp && c.followUp <= today).length;
-  const pend = all.filter(c => c.status !== "lost" && !isClosed(c) && c.job && docCount(c).done < docCount(c).total);
+  const pend = all.filter(c => !isDead(c) && !isClosed(c) && c.job && docCount(c).done < docCount(c).total);
   const h = now.getHours(), greet = h < 12 ? t("morning") : h < 15 ? t("noon") : h < 19 ? t("evening") : t("night");
   const s = scoreData(), lvl = s.total >= 80 ? t("sExcellent") : s.total >= 60 ? t("sGood") : s.total >= 40 ? t("sAvg") : t("sWeak");
   const crit = [[t("cData"), s.p[0], Math.round(s.dataPct * 100) + t("cDataD")], [t("cFollow"), s.p[1], Math.round(s.followPct * 100) + t("cFollowD")], [t("cClose"), s.p[2], Math.round(s.closeRate * 100) + t("cCloseD")], [t("cTarget"), s.p[3], s.reg + " " + t("cTargetD", { n: s.target })]];
@@ -432,7 +435,7 @@ const carTxt = c => [c.model ? carLabel(c) : "", c.plate].filter(Boolean).join("
 function renewList() {
   const today = todayISO(), y0 = +today.slice(0, 4), out = [];
   live().forEach(c => {
-    if (c.status === "lost") return;
+    if (isDead(c)) return;
     const base = c.renewDate || c.registerDate; if (!base) return;
     const md = base.slice(5, 10);
     let cycle = "";
@@ -464,7 +467,7 @@ function viewRenewal() {
 function bdayList() {
   const today = todayISO(), y0 = +today.slice(0, 4), out = [];
   live().forEach(c => {
-    if (c.status === "lost" || !c.icDob) return;
+    if (isDead(c) || !c.icDob) return;
     const md = c.icDob.slice(5, 10);
     let d = isoOf(y0, md); if (dayDiff(today, d) < 0) d = isoOf(y0 + 1, md);
     const year = d.slice(0, 4); if (c.bdayWished === year) return;
@@ -492,7 +495,7 @@ function viewBirthdays() {
 // Keputusan bank bagi satu kes: lulus / tolak / menunggu.
 function bankOutcome(c, bank) {
   if (c.bankApproved) return !bank || c.bankApproved === bank ? "ok" : "no";
-  return c.status === "lost" ? "no" : "wait";
+  return isDead(c) ? "no" : "wait";
 }
 const rateTxt = (ok, no) => ok + no ? `${ok}/${ok + no} · ${Math.round(ok / (ok + no) * 100)}%` : "—";
 function bankerStats(b) {
@@ -622,7 +625,7 @@ function nextBday(c, today) {
 function buildReminders() {
   const today = todayISO(), items = [];
   live().forEach(c => {
-    if (c.status === "lost") return;
+    if (isDead(c)) return;
     const cyc = nextRenew(c, today);
     if (cyc && c.renewDone !== cyc) [30, 7, 0].forEach(lead => {
       const on = addDays(cyc, -lead); if (on < today) return;
@@ -695,7 +698,7 @@ function exportICS(list) {
   const alarm = (trig, desc) => ["BEGIN:VALARM", "ACTION:DISPLAY", "TRIGGER:" + trig, "DESCRIPTION:" + tx(desc), "END:VALARM"];
   const ev = [];
   list.forEach(c => {
-    if (c.status === "lost") return;
+    if (isDead(c)) return;
     const bd = nextBday(c, today);
     if (bd) {
       const msg = bdayText(c);
