@@ -118,7 +118,13 @@ const DOCS = {
   gov: [["ic", "IC", "IC"], ["lic", "Lesen memandu", "Driving licence"], ["slip", "Slip gaji 3 bulan", "3 months payslip"], ["conf", "Surat pengesahan majikan", "Employer confirmation letter"], ["bank3", "Penyata bank 3 bulan", "3 months bank statement"]]
 };
 const SOURCES = [["fb", "Facebook Ads", "Facebook Ads"], ["tiktok", "TikTok Ads", "TikTok Ads"], ["ig", "Instagram", "Instagram"], ["wa", "WhatsApp", "WhatsApp"], ["google", "Google", "Google"], ["walkin", "Walk in", "Walk in"], ["ref", "Referral", "Referral"], ["repeat", "Repeat Customer", "Repeat Customer"], ["other", "Lain lain", "Others"]];
-const BANKS = ["Maybank", "CIMB Bank", "Public Bank", "Bank Islam", "Bank Rakyat", "Bank Muamalat", "AmBank", "Hong Leong Bank", "RHB Bank", "Affin Bank", "BSN", "Toyota Capital"];
+// Bank & pembiaya sewa beli kereta di Malaysia, ikut kumpulan (konvensional, Islamik, pembiaya kereta).
+const BANK_GROUPS = [
+  { ms: "Bank konvensional", en: "Conventional banks", list: ["Maybank", "CIMB Bank", "Public Bank", "RHB Bank", "Hong Leong Bank", "AmBank", "Affin Bank", "Alliance Bank", "UOB Malaysia", "OCBC Bank", "HSBC Bank", "Standard Chartered", "BSN"] },
+  { ms: "Bank Islam / perbankan Islamik", en: "Islamic banks", list: ["Maybank Islamic", "CIMB Islamic", "Public Islamic Bank", "RHB Islamic", "Hong Leong Islamic", "AmBank Islamic", "Affin Islamic", "Alliance Islamic", "Bank Islam", "Bank Rakyat", "Bank Muamalat", "MBSB Bank", "Agrobank", "Kuwait Finance House", "Al Rajhi Bank", "OCBC Al-Amin", "HSBC Amanah", "Standard Chartered Saadiq", "BSN Islamic"] },
+  { ms: "Pembiaya kereta", en: "Car financing", list: ["Toyota Capital", "Toyota Capital Islamic"] }
+];
+const BANKS = BANK_GROUPS.flatMap(g => g.list);
 
 /* ---------- Simpanan ---------- */
 const LS = { data: "fuc.data", set: "fuc.settings", cars: "fuc.cars" };
@@ -425,8 +431,8 @@ function formHTML(c) {
   <div class="fg">
     <div class="cchips"><button type="button" class="cchip ${c.payment !== "cash" ? "on" : ""}" data-pay="loan">${t("loan")}</button><button type="button" class="cchip ${c.payment === "cash" ? "on" : ""}" data-pay="cash">${t("cash")}</button></div>
     ${c.payment !== "cash" ? `<div class="f" style="padding-bottom:0"><span>${t("fBanks")}</span></div>
-    <div class="cchips" style="padding-top:4px">${BANKS.map(b => `<button type="button" class="cchip ${(c.banks || []).includes(b) ? "on" : ""}" data-bank="${esc(b)}">${esc(b)}</button>`).join("")}</div>
-    <div class="f2"><label class="f sel"><span>${t("fApproved")}</span><select name="bankApproved">${opt("", t("notFilled"), c.bankApproved || "")}${BANKS.map(b => opt(b, b, c.bankApproved)).join("")}</select></label>
+    ${BANK_GROUPS.map(g => `<div class="mut" style="padding:8px 14px 0;font-size:12px">${L(g)}</div><div class="cchips" style="padding-top:6px">${g.list.map(b => `<button type="button" class="cchip ${(c.banks || []).includes(b) ? "on" : ""}" data-bank="${esc(b)}">${esc(b)}</button>`).join("")}</div>`).join("")}
+    <div class="f2"><label class="f sel"><span>${t("fApproved")}</span><select name="bankApproved">${opt("", t("notFilled"), c.bankApproved || "")}${BANK_GROUPS.map(g => `<optgroup label="${esc(L(g))}">${g.list.map(b => opt(b, b, c.bankApproved)).join("")}</optgroup>`).join("")}${c.bankApproved && !BANKS.includes(c.bankApproved) ? opt(c.bankApproved, c.bankApproved, c.bankApproved) : ""}</select></label>
       <label class="f"><span>${t("fBanker")}</span><input name="banker" placeholder="${t("optional")}" value="${esc(c.banker || "")}"></label></div>
     <label class="f"><span>${t("fSubmit")}</span><input name="submitDate" type="date" value="${esc(c.submitDate || "")}"></label>` : ""}
     <label class="f"><span>${t("fRegister")}</span><input name="registerDate" type="date" value="${esc(c.registerDate || "")}"></label>
