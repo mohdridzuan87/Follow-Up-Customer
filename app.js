@@ -444,9 +444,33 @@ function shortName(full) {
   const keep = w.filter(x => !NAME_SKIP.has(clean(x)));
   return (keep[0] || w[0] || "").trim();
 }
-const renewText = (c, date) => msgT(styleKey("renewMsg"), { name: shortName(c.name), car: carTxt(c) || msgT("carFallback"), date: fmtDate(date) });
+// Wan 5 Dec: gelaran di depan nama ringkas. Muslim (bin/binti atau nama Melayu biasa) = "Cik Ahmad"; bukan Muslim = "Mr. Lim" / "Ms. Wei".
+// Jantina dari digit akhir IC (ganjil lelaki, genap perempuan; 4 digit akhir pun cukup). Bukan Muslim tanpa IC: tiada gelaran (nama sahaja).
+// Cina: nama keluarga dahulu ("Lim Wei Jie" -> "Mr. Lim"); India: a/l, s/o = Mr., a/p, d/o = Ms. Nama tidak dikenali: "Cik" (gelaran neutral Bahasa Melayu).
+const MUSLIM_NAMES = new Set(["muhammad", "mohammad", "mohamad", "mohamed", "mohd", "muhd", "md", "ahmad", "abdul", "abd", "abdullah", "nur", "nurul", "nor", "noor", "siti", "nik", "wan", "syed", "sayed", "sharifah", "syarifah", "tengku", "tunku", "megat", "che", "nurin", "nurfarah", "norazlina", "mohamed"]);
+const CN_SURNAMES = new Set(["lim", "lee", "tan", "wong", "ng", "chan", "chong", "chin", "teo", "yap", "ong", "goh", "low", "loh", "lau", "liew", "lai", "leong", "leow", "koh", "khoo", "kok", "kwan", "tay", "tang", "teh", "toh", "yeo", "yeoh", "yeow", "yong", "yoong", "wee", "woo", "wu", "chen", "chia", "chew", "cheah", "cheong", "choo", "foo", "fong", "ho", "hoo", "hew", "heng", "kam", "kang", "kho", "kong", "lam", "lian", "lin", "liu", "loke", "long", "lye", "mah", "moey", "mok", "ooi", "pang", "phang", "poh", "pua", "quek", "saw", "see", "seow", "sia", "sim", "sin", "soh", "soo", "sow", "tai", "tham", "thong", "ting", "tong", "voon", "yau", "yee", "yip", "yuen", "zhang", "zhou", "wang", "li", "lu", "ma", "xu", "yang", "zhao", "huang", "hong", "hung", "hon", "chua", "gan", "ang", "ding", "eng", "kuan", "lok", "lo", "shum", "siew"]);
+// Pulangkan {name, non}: non = bukan Muslim (guna ucapan "Hai", bukan "Assalamualaikum", walaupun gaya Islamik dipilih).
+function greetInfo(c) {
+  const clean = w => w.toLowerCase().replace(/[^a-z/']/g, "").replace(/'$/, "");
+  const toks = String(c.name || "").trim().split(/\s+/).filter(Boolean).map(clean);
+  const short = shortName(c.name);
+  if (!short) return { name: "", non: false };
+  const has = (...a) => a.some(x => toks.includes(x));
+  const digits = String(c.ic || "").replace(/\D/g, "") || String(c.icLast4 || "").replace(/\D/g, "");
+  const male = digits ? +digits.slice(-1) % 2 === 1 : null;
+  const mr = "Mr. " + short, ms = "Ms. " + short;
+  if (has("a/l", "s/o")) return { name: mr, non: true };
+  if (has("a/p", "d/o")) return { name: ms, non: true };
+  if (has("bin", "binti", "bt")) return { name: "Cik " + short, non: false };
+  const chinese = toks[0] && CN_SURNAMES.has(toks[0]) && toks[1] !== "sri" && !toks.some(x => MUSLIM_NAMES.has(x));
+  if (chinese) { const sn = String(c.name).trim().split(/\s+/)[0]; return { name: male === null ? sn : (male ? "Mr. " : "Ms. ") + sn, non: true }; }
+  return { name: "Cik " + short, non: false }; // Muslim (nama Melayu) dan nama tidak dikenali
+}
+const greetName = c => greetInfo(c).name;
+const msgKey = (k, c) => greetInfo(c).non ? k + "_g" : styleKey(k);
+const renewText = (c, date) => msgT(msgKey("renewMsg", c), { name: greetName(c), car: carTxt(c) || msgT("carFallback"), date: fmtDate(date) });
 // Wan 5 Dec: tiada "Daripada {nama SA}" di hujung ucapan (customer sudah tahu mesej dari siapa).
-const bdayText = c => msgT(styleKey("bdayMsg"), { name: shortName(c.name), sa: "" });
+const bdayText = c => msgT(msgKey("bdayMsg", c), { name: greetName(c), sa: "" });
 const msgSeg = kind => { const seg = (key, opts, cur) => `<div class="seg">${opts.map(([v, l]) => `<button class="${cur === v ? "on" : ""}" data-set="${key}" data-val="${v}">${l}</button>`).join("")}</div>`;
   const sample = { name: "Ahmad Bin Ali", model: "Vios", plate: "ABC 1234", brand: "Toyota" };
   const text = kind === "renew" ? renewText(sample, addDays(todayISO(), 30)) : bdayText(sample);
