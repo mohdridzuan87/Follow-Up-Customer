@@ -191,8 +191,8 @@ const docCount = c => { const l = docList(c); return { done: l.filter(d => c.doc
 const initials = n => (n || "?").trim().split(/\s+/).slice(0, 2).map(w => w[0]).join("").toUpperCase();
 const carLabel = c => [c.brand && c.brand !== "Toyota" ? c.brand : "Toyota", c.model].filter(Boolean).join(" ");
 const waNum = p => { let d = String(p || "").replace(/\D/g, ""); if (d.startsWith("0")) d = "6" + d; return d; };
-// Proper case nama: "AHMAD BIN ALI" -> "Ahmad bin Ali"
-const LOWER_WORDS = ["bin", "binti", "bt", "bte", "a/l", "a/p", "@", "van", "de"];
+// Proper case nama: "AHMAD BIN ALI" -> "Ahmad Bin Ali"
+const LOWER_WORDS = []; // Wan 4 Dec: semua perkataan proper case, termasuk Bin/Binti
 const properCase = v => String(v || "").trim().replace(/\s+/g, " ").toLowerCase().split(" ").map((w, i) => i && LOWER_WORDS.includes(w) ? w : w.replace(/(^|[-(\/.])(\p{L})/gu, (m, p, ch) => p + ch.toUpperCase())).join(" ");
 const isClosed = c => c.status === "deliver"; // Delivered = semua selesai
 const markDelivered = c => { if (c.status !== "deliver") return; c.docs = c.docs || {}; docList(c).forEach(d => c.docs[d.k] = true); };
