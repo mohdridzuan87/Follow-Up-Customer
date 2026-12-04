@@ -29,7 +29,7 @@ const T = {
     complete: "Dokumen", allDone: "Selesai", allDoneD: "Delivered: semua langkah dan dokumen selesai.", followUp: "Follow up", followHint: "Tekan ✓ bila dah hubungi. Peringatan seterusnya diset 3 hari lagi.",
     late: "Lewat", today: "Hari ini", next7: "7 hari", next7t: "7 hari akan datang", nothingFollow: "Tiada follow up dalam 7 hari.",
     more: "Lagi", newCust: "Customer baru", editCust: "Edit customer", cancel: "Batal", save: "Simpan", close: "Tutup", edit: "Edit",
-    secCust: "Maklumat customer", fName: "Nama penuh", required: "Wajib", fPhone: "No. telefon", fIc: "No. IC / Passport", ic12: "900101-14-5678",
+    secCust: "Maklumat customer", fEmail: "Email", vsoBtn: "Add Data From VSO", vsoTitle: "Pilih order VSO", vsoNone: "Tiada data VSO dalam browser ini. Buka VSO Order dalam browser yang sama dan simpan order dahulu.", vsoDone: "Data VSO dimasukkan", fName: "Nama penuh", required: "Wajib", fPhone: "No. telefon", fIc: "No. IC / Passport", ic12: "900101-14-5678",
     fJob: "Jenis pekerjaan", notChosen: "Belum pilih", icNote: "IC Malaysia: tarikh lahir diambil automatik untuk birthday. Warga asing: isi no. passport.",
     secCar: "Kereta", fBrand: "Jenama", typeOrPick: "Taip atau pilih", otherBrand: "Jenama lain…", fModel: "Model", fVariant: "Variant", fColour: "Warna", optional: "Pilihan",
     fPlate: "No. plat", secSale: "Jualan", fStatus: "Status", fSource: "Sumber lead", choose: "Pilih", fNext: "Follow up seterusnya",
@@ -102,7 +102,7 @@ secTools: "Alat", tRenew: "Renewal roadtax & insurance", tRenewD: "Peringatan ta
     complete: "Documents", allDone: "All complete", allDoneD: "Delivered: all steps and documents complete.", followUp: "Follow up", followHint: "Tap ✓ once contacted. Next reminder is set 3 days later.",
     late: "Overdue", today: "Today", next7: "7 days", next7t: "Next 7 days", nothingFollow: "No follow ups in the next 7 days.",
     more: "More", newCust: "New customer", editCust: "Edit customer", cancel: "Cancel", save: "Save", close: "Close", edit: "Edit",
-    secCust: "Customer details", fName: "Full name", required: "Required", fPhone: "Phone no.", fIc: "IC / Passport no.", ic12: "900101-14-5678",
+    secCust: "Customer details", fEmail: "Email", vsoBtn: "Add Data From VSO", vsoTitle: "Choose a VSO order", vsoNone: "No VSO data found in this browser. Open VSO Order in the same browser and save an order first.", vsoDone: "VSO data added", fName: "Full name", required: "Required", fPhone: "Phone no.", fIc: "IC / Passport no.", ic12: "900101-14-5678",
     fJob: "Employment type", notChosen: "Not chosen", icNote: "Malaysian IC: date of birth is taken automatically for birthdays. Foreigners: enter the passport no.",
     secCar: "Car", fBrand: "Brand", typeOrPick: "Type or pick", otherBrand: "Other brand…", fModel: "Model", fVariant: "Variant", fColour: "Colour", optional: "Optional",
     fPlate: "Plate no.", secSale: "Sale", fStatus: "Status", fSource: "Lead source", choose: "Choose", fNext: "Next follow up",
@@ -768,7 +768,7 @@ function openDetail(id) {
   <div class="card">${kv(t("fSource"), srcName(c.source))}${kv(t("followUp"), fmtDate(c.followUp))}${kv(t("fPay"), c.payment === "cash" ? t("cash") : c.payment === "loan" ? t("loan") : "")}
     ${c.payment !== "cash" ? kv(t("fBanks"), banks) + kv(t("fApproved"), c.bankApproved) + kv(t("fBanker"), c.banker) + kv(t("fSubmit"), fmtDate(c.submitDate)) : ""}${kv(t("fRegister"), fmtDate(c.registerDate))}${c.renewDate ? kv(t("fRenew"), fmtDate(c.renewDate)) : ""}</div>
   <div class="sec">${t("personal")}</div>
-  <div class="card">${kv(t("fIc"), c.ic || (c.icLast4 ? "•••• " + c.icLast4 : ""))}${kv(t("birthday"), bday)}${kv(t("created"), fmtDate((c.createdAt || "").slice(0, 10)))}${kv(t("fNotes"), c.notes)}</div>
+  <div class="card">${kv(t("fEmail"), c.email)}${kv(t("fIc"), c.ic || (c.icLast4 ? "•••• " + c.icLast4 : ""))}${kv(t("birthday"), bday)}${kv(t("created"), fmtDate((c.createdAt || "").slice(0, 10)))}${kv(t("fNotes"), c.notes)}</div>
   ${isActive(c) ? `<button class="btn" data-done="${c.id}">✓ ${t("doneFollow")}</button>` : ""}
   ${c.icDob || c.registerDate || c.renewDate ? `<button class="btn" data-calone="${c.id}">📅 ${t("calOne")}</button>` : ""}
   ${(c.logs || []).length ? `<div class="sec">${t("history")}</div><div class="card">${c.logs.slice(0, 15).map(l => `<div class="log">${fmtDate(l.t.slice(0, 10))} · ${esc(l.text)}</div>`).join("")}</div>` : ""}`;
@@ -824,6 +824,82 @@ function openPicker(name) {
   const on = ov.querySelector(".pick-i.on"); if (on) on.scrollIntoView({ block: "center" });
 }
 function closePicker() { const o = $("#pick"); if (o) o.remove(); }
+
+// ---- Add Data From VSO (Wan 5 Dec 2026) ----
+// App VSO Order simpan order dalam localStorage "vso.orders.v1" = [{id, updated, data:{name, ic, email, tel_mobile, model_desc, colour_desc, ...}}].
+// Kedua-dua app di mohdridzuan87.github.io (asal sama), jadi browser yang sama boleh baca terus. Tiada data dihantar ke mana-mana.
+const VSO_KEY = "vso.orders.v1";
+function vsoOrders() {
+  try {
+    const a = JSON.parse(localStorage.getItem(VSO_KEY) || "[]");
+    return (Array.isArray(a) ? a : []).filter(o => o && o.data && (o.data.name || o.data.ic || o.data.tel_mobile))
+      .sort((x, y) => (y.updated || 0) - (x.updated || 0));
+  } catch (e) { return []; }
+}
+// "HILUX D/CAB 2.4V AT 4X4" dan "Hilux Double Cab 2.4V AT 4WD" jadi senarai perkataan yang sama untuk dipadankan.
+const vsoNorm = s => String(s || "").toUpperCase()
+  .replace(/\bD\/CAB\b/g, "DOUBLE CAB").replace(/\bS\/CAB\b/g, "SINGLE CAB")
+  .replace(/\bA\/T\b/g, "AT").replace(/\bM\/T\b/g, "MT").replace(/\b4X4\b/g, "4WD")
+  .replace(/\bGR[- ]?S\b/g, "GR SPORT").replace(/(\d)GR\b/g, "$1 GR")
+  .replace(/[^A-Z0-9.]+/g, " ").trim().split(" ").map(w => w.replace(/\.+$/, "")).filter(Boolean);
+const VSO_FLAGS = new Set(["HEV", "BEV", "GR", "SPORT", "ROGUE", "SRZ", "VRZ", "EXECUTIVE", "SINGLE"]);
+const VSO_UP = new Set(["AT", "MT", "HEV", "BEV", "GR", "SLWB", "SRZ", "VRZ", "SUV", "CVT", "MC", "SE", "4WD"]);
+const vsoTok = w => /\d/.test(w) || VSO_UP.has(w) ? w : w.charAt(0) + w.slice(1).toLowerCase();
+const vsoOverlap = (a, b) => a.filter(w => b.includes(w)).length / (new Set([...a, ...b]).size || 1);
+// model_desc + colour_desc VSO -> model, variant, warna dalam senarai loan calculator (jika tiada padanan, guna teks VSO supaya tidak hilang).
+function vsoCar(d) {
+  const out = { model: "", variant: "", colour: "" }, dt = vsoNorm(d.model_desc);
+  let m = null, mt = [], g = null;
+  CARS.forEach(x => { const n = vsoNorm(x.name); if (n.length <= dt.length && n.every((w, i) => w === dt[i]) && n.length > mt.length) { m = x; mt = n; } });
+  if (m) {
+    const rest = dt.slice(mt.length), fl = a => a.filter(w => VSO_FLAGS.has(w)).sort().join();
+    let best = 0;
+    m.grades.forEach(x => { const gt = vsoNorm(x.name).slice(mt.length); if (fl(gt) !== fl(rest)) return; const sc = vsoOverlap(gt, rest); if (sc > best) { best = sc; g = x; } });
+    out.model = m.name;
+    out.variant = g ? g.name : (m.name + " " + rest.map(vsoTok).join(" ")).trim();
+  } else if (dt.length) {
+    let n = dt.findIndex(w => /\d/.test(w)); if (n < 1) n = n === 0 ? 1 : dt.length;
+    out.model = dt.slice(0, n).map(vsoTok).join(" "); out.variant = (out.model + " " + dt.slice(n).map(vsoTok).join(" ")).trim();
+  }
+  const ct = vsoNorm(d.colour_desc);
+  if (ct.length) {
+    const pool = g ? g.colours : m ? m.grades.flatMap(x => x.colours) : [];
+    let hit = null, hs = 0.5;
+    pool.forEach(([n]) => { const sc = vsoOverlap(vsoNorm(n), ct); if (sc >= hs && (!hit || sc > hs)) { hit = n; hs = sc; } });
+    out.colour = hit || String(d.colour_desc).trim().split(/([\s-]+)/).map(w => /\d/.test(w) || VSO_UP.has(w.toUpperCase()) ? w.toUpperCase() : w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()).join("");
+  }
+  return out;
+}
+function applyVso(o) {
+  readForm();
+  const d = o.data || {}, c = SHEET.c, car = vsoCar(d), s = v => String(v === undefined || v === null ? "" : v).trim();
+  // Order VSO yang dipilih menggantikan nama, telefon, IC dan email (medan kosong dalam VSO dikosongkan, supaya tidak bercampur dengan customer lain).
+  if (s(d.name)) c.name = properCase(d.name);
+  c.phone = s(d.tel_mobile) || s(d.tel_home) || s(d.tel_office);
+  applyIc(c, d.ic);
+  c.email = s(d.email);
+  if (car.model) { c.brand = "Toyota"; c.model = car.model; c.variant = car.variant; }
+  if (car.colour) c.colour = car.colour;
+  rerenderForm(); toast(t("vsoDone"));
+}
+function openVso() {
+  if (!SHEET || SHEET.mode !== "form") return;
+  readForm();
+  const list = vsoOrders();
+  if (!list.length) return toast(t("vsoNone"));
+  closePicker();
+  const ov = document.createElement("div"); ov.id = "pick"; ov.className = "pick-ov";
+  ov.innerHTML = `<div class="pick-box" role="listbox"><div class="pick-h"><b>${esc(t("vsoTitle"))}</b><button type="button" class="pick-x" data-pickx aria-label="${t("cancel")}">${t("cancel")}</button></div><div class="pick-l">${list.map((o, i) => {
+    const d = o.data, sub = [d.model_desc, d.orderno, d.date ? fmtDate(d.date) : ""].filter(Boolean).join(" · ");
+    return `<button type="button" class="pick-i" data-vsoi="${i}"><span><b>${esc(properCase(d.name) || d.ic || d.tel_mobile)}</b>${sub ? `<br><small class="mut">${esc(sub)}</small>` : ""}</span></button>`;
+  }).join("")}</div></div>`;
+  ov.addEventListener("click", e => {
+    if (e.target === ov || e.target.closest("[data-pickx]")) return closePicker();
+    const it = e.target.closest("[data-vsoi]"); if (!it) return;
+    closePicker(); applyVso(list[+it.dataset.vsoi]);
+  });
+  document.body.appendChild(ov);
+}
 function formHTML(c) {
   // Wan 4 Dec: jenama, model, variant, warna boleh ditaip sendiri; senarai loan calculator jadi cadangan sahaja.
   const { m, g } = carOpts(c);
@@ -836,11 +912,12 @@ function formHTML(c) {
   const colours = g && g.colours.length ? g.colours : [];
   const typeHint = t("typeOrPick");
   return `
-  <div class="sec">${t("secCust")}</div>
+  <div class="sec secrow"><span>${t("secCust")}</span><button type="button" class="vsob" data-vso>${t("vsoBtn")}</button></div>
   <div class="fg">
     <label class="f"><span>${t("fName")}</span><input name="name" placeholder="Wan Jasni" value="${esc(c.name || "")}" autocomplete="off"></label>
     <div class="f2"><label class="f"><span>${t("fPhone")}</span><input name="phone" type="tel" inputmode="tel" placeholder="012-345 6789" value="${esc(c.phone || "")}"></label>
       <label class="f"><span>${t("fIc")}</span><input name="ic" autocapitalize="characters" autocomplete="off" placeholder="${c.icLast4 && !c.ic ? "•••• " + esc(c.icLast4) : t("ic12")}" value="${esc(c.ic || "")}" maxlength="30"></label></div>
+    <label class="f"><span>${t("fEmail")}</span><input name="email" type="email" inputmode="email" autocapitalize="none" autocomplete="off" placeholder="nama@email.com" value="${esc(c.email || "")}"></label>
     <label class="f sel"><span>${t("fJob")}</span><select name="job">${opt("", t("notChosen"), c.job || "")}${JOBS.map(j => opt(j.k, L(j), c.job)).join("")}</select></label>
   </div><p class="note">${t("icNote")}</p>
   <div class="sec">${t("secCar")}</div>
@@ -872,23 +949,23 @@ function formHTML(c) {
   <button class="btn" data-saveform>${t("save")}</button>
   ${SHEET.id ? `<button class="btn danger" data-delete="${SHEET.id}">${t("del")}</button>` : ""}`;
 }
+// Wan 4 Dec: simpan & papar penuh; IC Malaysia (12 digit) atau passport warga asing (apa-apa format)
+function applyIc(c, raw) {
+  const v = String(raw || "").trim().toUpperCase().replace(/\s+/g, " ");
+  if (!v) { if (c.ic) { c.ic = ""; c.icDob = ""; c.icLast4 = ""; } return; } // kosong: rekod lama (4 digit sahaja) tidak diusik
+  const d = v.replace(/\D/g, "");
+  if (/^[\d\s-]+$/.test(v) && d.length === 12) {
+    const yy = +d.slice(0, 2), cy = new Date().getFullYear() % 100, y = (yy > cy ? 1900 : 2000) + yy;
+    c.ic = `${d.slice(0, 6)}-${d.slice(6, 8)}-${d.slice(8)}`;
+    c.icDob = `${y}-${d.slice(2, 4)}-${d.slice(4, 6)}`; c.icLast4 = d.slice(8);
+  } else { c.ic = v; c.icDob = ""; c.icLast4 = ""; } // passport: tiada tarikh lahir dari nombor
+}
 function readForm() {
   const c = SHEET.c, f = $("#sheetBody");
   f.querySelectorAll("input[name],select[name],textarea[name]").forEach(el => {
     const n = el.name;
     if (n === "brand") { const v = el.value.trim().replace(/\s+/g, " "); c.brand = !v || /^toyota$/i.test(v) ? "Toyota" : v; return; }
-    if (n === "ic") {
-      // Wan 4 Dec: simpan & papar penuh; IC Malaysia (12 digit) atau passport warga asing (apa-apa format)
-      const v = el.value.trim().toUpperCase().replace(/\s+/g, " ");
-      if (!v) { if (c.ic) { c.ic = ""; c.icDob = ""; c.icLast4 = ""; } return; } // kosong: rekod lama (4 digit sahaja) tidak diusik
-      const d = v.replace(/\D/g, "");
-      if (/^[\d\s-]+$/.test(v) && d.length === 12) {
-        const yy = +d.slice(0, 2), cy = new Date().getFullYear() % 100, y = (yy > cy ? 1900 : 2000) + yy;
-        c.ic = `${d.slice(0, 6)}-${d.slice(6, 8)}-${d.slice(8)}`;
-        c.icDob = `${y}-${d.slice(2, 4)}-${d.slice(4, 6)}`; c.icLast4 = d.slice(8);
-      } else { c.ic = v; c.icDob = ""; c.icLast4 = ""; } // passport: tiada tarikh lahir dari nombor
-      return;
-    }
+    if (n === "ic") { applyIc(c, el.value); return; }
     if (n === "bankerId") { const b = DB.bankers.find(x => x.id === el.value); const had = c.bankerId; c.bankerId = el.value; if (b) c.banker = b.name; else if (!el.value && had) c.banker = ""; return; }
     c[n] = n === "name" ? properCase(el.value) : el.value.trim();
   });
@@ -1052,6 +1129,7 @@ document.addEventListener("click", e => {
   if (d.signin !== undefined) return signIn();
   if (d.sync !== undefined || d.reconnect !== undefined) return syncNow(true);
   if (d.pick !== undefined) return openPicker(d.pick);
+  if (d.vso !== undefined) return openVso();
   if (d.keyon !== undefined) return Drive.grantKey(SET.driveEmail).then(() => { toast(Drive.canRefresh() ? t("keyOk") : t("keyNone")); syncNow(false); }).catch(e => toast(t("syncErr") + e.message));
   if (d.signout !== undefined) { Drive.signOut(); SET.driveOn = false; SET.driveFileId = ""; SET.driveEmail = ""; SET.lastSync = ""; saveSet(); return render(); }
   if (d.csv !== undefined) return exportCSV();
