@@ -431,8 +431,22 @@ const isoOf = (y, md) => { if (md === "02-29" && !(y % 4 === 0 && (y % 100 !== 0
 const waLink = (phone, msg) => `https://wa.me/${waNum(phone)}?text=${encodeURIComponent(msg)}`;
 const msgT = (k, v) => { let s = (T[SET.msgLang || SET.lang] || T.ms)[k] || T.ms[k]; if (v) for (const x in v) s = s.replace("{" + x + "}", v[x]); return s; };
 const styleKey = k => k + ((SET.msgStyle || "i") === "g" ? "_g" : "_i");
-const renewText = (c, date) => msgT(styleKey("renewMsg"), { name: c.name, car: carTxt(c) || msgT("carFallback"), date: fmtDate(date) });
-const bdayText = c => msgT(styleKey("bdayMsg"), { name: c.name.split(" ")[0], sa: SET.name ? msgT("bdayFrom", { sa: SET.name }) : "" });
+// Wan 5 Dec: mesej WhatsApp (birthday, renewal) guna nama ringkas, bukan nama penuh.
+// "Muhammad Ridzuan bin Jasni" -> "Ridzuan"; "Nur Aisyah binti Ali" -> "Aisyah"; "Ahmad bin Ali" -> "Ahmad"; "Wan Jasni" -> "Wan".
+// Nama pertama yang hanya awalan (Muhammad, Nur, Siti...) dan gelaran (Dato', Dr, Hj) dilangkau; bin/binti/a/l/a/p dan selepasnya dibuang.
+const NAME_SKIP = new Set(["muhammad", "mohammad", "mohamad", "mohamed", "mohd", "muhd", "md", "nur", "nurul", "nor", "noor", "siti", "dato", "datuk", "datin", "dr", "hj", "hjh", "haji", "hajjah", "tan", "sri", "seri", "encik", "en", "puan", "pn", "cik", "tuan"]);
+const NAME_STOP = new Set(["bin", "binti", "bt", "b", "a/l", "a/p", "al", "ap", "s/o", "d/o"]);
+function shortName(full) {
+  const clean = w => w.toLowerCase().replace(/[^a-z/']/g, "").replace(/'$/, "");
+  let w = String(full || "").trim().split(/\s+/).filter(Boolean);
+  const stop = w.findIndex((x, i) => i > 0 && NAME_STOP.has(clean(x)));
+  if (stop > 0) w = w.slice(0, stop);
+  const keep = w.filter(x => !NAME_SKIP.has(clean(x)));
+  return (keep[0] || w[0] || "").trim();
+}
+const renewText = (c, date) => msgT(styleKey("renewMsg"), { name: shortName(c.name), car: carTxt(c) || msgT("carFallback"), date: fmtDate(date) });
+// Wan 5 Dec: tiada "Daripada {nama SA}" di hujung ucapan (customer sudah tahu mesej dari siapa).
+const bdayText = c => msgT(styleKey("bdayMsg"), { name: shortName(c.name), sa: "" });
 const msgSeg = kind => { const seg = (key, opts, cur) => `<div class="seg">${opts.map(([v, l]) => `<button class="${cur === v ? "on" : ""}" data-set="${key}" data-val="${v}">${l}</button>`).join("")}</div>`;
   const sample = { name: "Ahmad Bin Ali", model: "Vios", plate: "ABC 1234", brand: "Toyota" };
   const text = kind === "renew" ? renewText(sample, addDays(todayISO(), 30)) : bdayText(sample);
