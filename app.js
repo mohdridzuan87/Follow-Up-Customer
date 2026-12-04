@@ -190,6 +190,15 @@ const BANK_GROUPS = [
   { ms: "Pembiaya kereta", en: "Car financing", list: ["Toyota Capital", "Toyota Capital Islamic"] }
 ];
 const BANKS = BANK_GROUPS.flatMap(g => g.list);
+// Wan 5 Dec: senarai bank disusun A-Z (satu senarai), bank yang ditaip sendiri turut masuk. Nama yang sama dengan senarai dibetulkan ejaannya.
+const bankCmp = (a, b) => a.localeCompare(b, "en", { sensitivity: "base" });
+const bankList = c => [...new Set([...BANKS, ...(c.banks || []), ...(c.bankApproved ? [c.bankApproved] : [])])].sort(bankCmp);
+const bankName = v => { const x = String(v || "").trim().replace(/\s+/g, " "); return BANKS.find(b => b.toLowerCase() === x.toLowerCase()) || x; };
+function addBank(c, v) {
+  v = bankName(v); if (!v) return;
+  const b = c.banks = c.banks || [];
+  if (!b.some(x => x.toLowerCase() === v.toLowerCase())) b.push(v);
+}
 const CAR_BRANDS = ["Toyota", "Lexus", "Perodua", "Proton", "Honda", "Nissan", "Mazda", "Mitsubishi", "Isuzu", "Hyundai", "Kia", "BYD", "Chery", "Geely", "Ford", "Subaru", "Suzuki", "Volkswagen", "Mercedes-Benz", "BMW", "Audi", "Volvo", "Tesla"];
 
 /* ---------- Simpanan ---------- */
@@ -870,12 +879,30 @@ function vsoCar(d) {
   }
   return out;
 }
+// Nombor telefon Malaysia (sama seperti VSO): 0123456789 -> 012-345 6789, 01112345678 -> 011-1234 5678, 0312345678 -> 03-1234 5678, +60 12... -> 012...
+// Selain itu (sambungan, huruf, panjang pelik) kekal seperti ditaip.
+function fmtTel(v) {
+  const s = String(v === undefined || v === null ? "" : v).trim();
+  if (!s || !/^[0-9\s\-+().]+$/.test(s)) return s;
+  let d = s.replace(/\D/g, "");
+  if (/^\+?\s*\(?60/.test(s) && d.indexOf("60") === 0) d = "0" + d.slice(2);
+  if (d.charAt(0) !== "0") return s;
+  if (/^01/.test(d)) {
+    if (d.length === 10) return d.slice(0, 3) + "-" + d.slice(3, 6) + " " + d.slice(6);
+    if (d.length === 11) return d.slice(0, 3) + "-" + d.slice(3, 7) + " " + d.slice(7);
+    return s;
+  }
+  if (/^08[2-9]/.test(d) && d.length === 9) return d.slice(0, 3) + "-" + d.slice(3, 6) + " " + d.slice(6);
+  if (d.length === 10) return d.slice(0, 2) + "-" + d.slice(2, 6) + " " + d.slice(6);
+  if (d.length === 9) return d.slice(0, 2) + "-" + d.slice(2, 5) + " " + d.slice(5);
+  return s;
+}
 function applyVso(o) {
   readForm();
   const d = o.data || {}, c = SHEET.c, car = vsoCar(d), s = v => String(v === undefined || v === null ? "" : v).trim();
   // Order VSO yang dipilih menggantikan nama, telefon, IC dan email (medan kosong dalam VSO dikosongkan, supaya tidak bercampur dengan customer lain).
   if (s(d.name)) c.name = properCase(d.name);
-  c.phone = s(d.tel_mobile) || s(d.tel_home) || s(d.tel_office);
+  c.phone = fmtTel(s(d.tel_mobile) || s(d.tel_home) || s(d.tel_office));
   applyIc(c, d.ic);
   c.email = s(d.email);
   // Wan 5 Dec: "Submitted to bank" diisi automatik dengan tarikh order VSO (jika ada).
@@ -956,9 +983,9 @@ function formHTML(c) {
   <div class="sec">${t("fPay")}</div>
   <div class="fg">
     <div class="cchips"><button type="button" class="cchip ${c.payment !== "cash" ? "on" : ""}" data-pay="loan">${t("loan")}</button><button type="button" class="cchip ${c.payment === "cash" ? "on" : ""}" data-pay="cash">${t("cash")}</button></div>
-    ${c.payment !== "cash" ? `<div class="f" style="padding-bottom:0"><span>${t("fBanks")}</span></div>
-    ${BANK_GROUPS.map(g => `<div class="mut" style="padding:8px 14px 0;font-size:12px">${L(g)}</div><div class="cchips" style="padding-top:6px">${g.list.map(b => `<button type="button" class="cchip ${(c.banks || []).includes(b) ? "on" : ""}" data-bank="${esc(b)}">${esc(b)}</button>`).join("")}</div>`).join("")}
-    <div class="f2"><label class="f sel"><span>${t("fApproved")}</span><select name="bankApproved">${opt("", t("notFilled"), c.bankApproved || "")}${BANK_GROUPS.map(g => `<optgroup label="${esc(L(g))}">${g.list.map(b => opt(b, b, c.bankApproved)).join("")}</optgroup>`).join("")}${c.bankApproved && !BANKS.includes(c.bankApproved) ? opt(c.bankApproved, c.bankApproved, c.bankApproved) : ""}</select></label>
+    ${c.payment !== "cash" ? `<label class="f cb"><span>${t("fBanks")}</span><input data-bankadd placeholder="${esc(t("typeOrPick"))}" autocomplete="off" enterkeyhint="done"><button type="button" class="cbb" data-pickbank aria-label="${esc(t("fBanks"))}"></button></label>
+    ${(c.banks || []).length ? `<div class="cchips">${[...c.banks].sort(bankCmp).map(b => `<button type="button" class="cchip on" data-bank="${esc(b)}">${esc(b)} ✕</button>`).join("")}</div>` : ""}
+    <div class="f2"><label class="f sel"><span>${t("fApproved")}</span><select name="bankApproved">${opt("", t("notFilled"), c.bankApproved || "")}${bankList(c).map(b => opt(b, b, c.bankApproved)).join("")}</select></label>
       ${bankerField(c)}</div>
     <label class="f"><span>${t("fSubmit")}</span><input name="submitDate" type="date" value="${esc(c.submitDate || "")}"></label>` : ""}
     <div class="f2"><label class="f"><span>${t("fRegister")}</span><input name="registerDate" type="date" value="${esc(c.registerDate || "")}"></label>
@@ -988,6 +1015,28 @@ function readForm() {
     if (n === "bankerId") { const b = DB.bankers.find(x => x.id === el.value); const had = c.bankerId; c.bankerId = el.value; if (b) c.banker = b.name; else if (!el.value && had) c.banker = ""; return; }
     c[n] = n === "name" ? properCase(el.value) : el.value.trim();
   });
+  // Bank submit yang baru ditaip (belum ditekan Enter) turut dimasukkan sebelum simpan/render semula.
+  const ba = f.querySelector("[data-bankadd]"); if (ba && ba.value.trim()) { addBank(c, ba.value); ba.value = ""; }
+}
+// Pemilih bank submit (pilih banyak, A-Z): ketik untuk tanda/buang; "Tutup" kembali ke borang.
+function openBankPicker() {
+  if (!SHEET || SHEET.mode !== "form") return;
+  readForm();
+  const c = SHEET.c, sel = () => (c.banks || []).map(x => x.toLowerCase());
+  closePicker();
+  const ov = document.createElement("div"); ov.id = "pick"; ov.className = "pick-ov";
+  const row = b => { const on = sel().includes(b.toLowerCase()); return `<button type="button" class="pick-i ${on ? "on" : ""}" data-bkv="${esc(b)}"><span>${esc(b)}</span>${on ? "<i>✓</i>" : ""}</button>`; };
+  ov.innerHTML = `<div class="pick-box" role="listbox"><div class="pick-h"><b>${esc(t("fBanks"))}</b><button type="button" class="pick-x" data-pickx>${t("close")}</button></div><div class="pick-l">${bankList(c).map(row).join("")}</div></div>`;
+  const done = () => { closePicker(); rerenderForm(); };
+  ov.addEventListener("click", e => {
+    if (e.target === ov || e.target.closest("[data-pickx]")) return done();
+    const it = e.target.closest("[data-bkv]"); if (!it) return;
+    const b = c.banks = c.banks || [], v = it.dataset.bkv, i = b.findIndex(x => x.toLowerCase() === v.toLowerCase());
+    i < 0 ? b.push(v) : b.splice(i, 1);
+    const on = i < 0; it.classList.toggle("on", on);
+    const mark = it.querySelector("i"); if (on && !mark) it.insertAdjacentHTML("beforeend", "<i>✓</i>"); else if (!on && mark) mark.remove();
+  });
+  document.body.appendChild(ov);
 }
 function rerenderForm() {
   const top = $("#sheetBody").scrollTop;
@@ -1148,6 +1197,7 @@ document.addEventListener("click", e => {
   if (d.signin !== undefined) return signIn();
   if (d.sync !== undefined || d.reconnect !== undefined) return syncNow(true);
   if (d.pick !== undefined) return openPicker(d.pick);
+  if (d.pickbank !== undefined) return openBankPicker();
   if (d.vso !== undefined) return openVso();
   if (d.keyon !== undefined) return Drive.grantKey(SET.driveEmail).then(() => { toast(Drive.canRefresh() ? t("keyOk") : t("keyNone")); syncNow(false); }).catch(e => toast(t("syncErr") + e.message));
   if (d.signout !== undefined) { Drive.signOut(); SET.driveOn = false; SET.driveFileId = ""; SET.driveEmail = ""; SET.lastSync = ""; saveSet(); return render(); }
@@ -1178,6 +1228,7 @@ document.addEventListener("change", e => {
   if (el.dataset.rf) { RF[el.dataset.rf] = el.value; return render(); }
   if (el.id === "notifHour") { SET.notifHour = +el.value; saveSet(); writeReminders(); return; }
   if (SHEET && SHEET.mode === "form" && el.name === "bankerId") { readForm(); return rerenderForm(); }
+  if (SHEET && SHEET.mode === "form" && el.dataset.bankadd !== undefined) { readForm(); return rerenderForm(); }
   if (SHEET && SHEET.mode === "form" && ["brand", "model", "variant", "payment", "colour"].includes(el.name)) {
     readForm();
     const c = SHEET.c;
@@ -1199,7 +1250,10 @@ document.addEventListener("change", e => {
 document.addEventListener("input", e => {
   if (e.target.id === "q") { QUERY = e.target.value; const pos = e.target.selectionStart; render(); const q = $("#q"); q.focus(); q.setSelectionRange(pos, pos); }
 });
-document.addEventListener("keydown", e => { if (e.key === "Escape" && SHEET) closeSheet(); });
+document.addEventListener("keydown", e => {
+  if (e.key === "Enter" && e.target.dataset && e.target.dataset.bankadd !== undefined) { e.preventDefault(); if (SHEET && SHEET.mode === "form") { readForm(); rerenderForm(); } return; }
+  if (e.key === "Escape" && SHEET) closeSheet();
+});
 matchMedia("(prefers-color-scheme: light)").addEventListener("change", () => SET.theme === "auto" && applyTheme());
 // Sync antara phone/tablet: tarik data terkini dari Drive bila app dibuka semula dan setiap minit.
 // Wan 4 Dec: token tamat bila app ditutup lama. Sentuhan pertama pada app menyambung semula secara senyap
