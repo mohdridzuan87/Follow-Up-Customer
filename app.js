@@ -648,7 +648,7 @@ async function writeReminders(checkNow) {
 function notifyInPage(p) {
   const today = todayISO(); if (new Date().getHours() < p.hour) return;
   const sent = load("fuc.sent", {});
-  p.items.filter(it => it.notifyOn === today && !sent[it.key]).forEach(it => { try { new Notification(it.title, { body: it.body, tag: it.key, icon: "icon-192.png" }); sent[it.key] = today; } catch (e) {} });
+  p.items.filter(it => it.notifyOn === today && !sent[it.key]).forEach(it => { try { new Notification(it.title, { body: it.body, tag: it.key, icon: "app-icon-192.png" }); sent[it.key] = today; } catch (e) {} });
   localStorage.setItem("fuc.sent", JSON.stringify(sent));
 }
 async function enableNotif() {
@@ -668,7 +668,7 @@ async function enableNotif() {
 async function testNotif() {
   if (!notifSupported || Notification.permission !== "granted") return enableNotif();
   const reg = navigator.serviceWorker && await navigator.serviceWorker.getRegistration();
-  const opt = { body: t("nTestB"), icon: "icon-192.png", tag: "fuc-test" };
+  const opt = { body: t("nTestB"), icon: "app-icon-192.png", tag: "fuc-test" };
   if (reg) reg.showNotification(t("nTestT"), opt); else new Notification(t("nTestT"), opt);
 }
 function notifCard() {

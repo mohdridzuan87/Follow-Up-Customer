@@ -1,8 +1,8 @@
 // Cache ringkas supaya app boleh dibuka tanpa internet. Network dahulu untuk fail app.
 // Juga: notifikasi renewal roadtax & insurans + birthday (Periodic Background Sync, Android Chrome bila app dipasang).
-const C = "fuc-v16";
+const C = "fuc-v17";
 const REM = "fuc-rem"; // senarai peringatan yang ditulis oleh app (bukan fail app, jangan dipadam)
-const FILES = ["./", "index.html", "icon.png", "icon-192.png", "apple-touch-icon.png", "manifest.json"];
+const FILES = ["./", "index.html", "app-logo.png", "app-icon-192.png", "app-icon-180.png", "manifest.json"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(C).then(c => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== C && x !== REM).map(x => caches.delete(x))))); self.clients.claim(); });
 self.addEventListener("fetch", e => {
@@ -23,7 +23,7 @@ async function notifyDue() {
   const sent = (await readJSON("__sent.json")) || {};
   for (const it of data.items || []) {
     if (it.notifyOn !== today || sent[it.key]) continue;
-    await self.registration.showNotification(it.title, { body: it.body, tag: it.key, icon: "icon-192.png", badge: "icon-192.png", data: { url: it.url } });
+    await self.registration.showNotification(it.title, { body: it.body, tag: it.key, icon: "app-icon-192.png", badge: "app-icon-192.png", data: { url: it.url } });
     sent[it.key] = today;
   }
   for (const k in sent) if (sent[k] < today.slice(0, 4) + "-01-01" && sent[k] !== today) delete sent[k];
