@@ -29,7 +29,7 @@ const T = {
     complete: "Dokumen", allDone: "Selesai", allDoneD: "Delivered: semua langkah dan dokumen selesai.", followUp: "Follow up", followHint: "Tekan ✓ bila dah hubungi. Peringatan seterusnya diset 3 hari lagi.",
     late: "Lewat", today: "Hari ini", next7: "7 hari", next7t: "7 hari akan datang", nothingFollow: "Tiada follow up dalam 7 hari.",
     more: "Lagi", newCust: "Customer baru", editCust: "Edit customer", cancel: "Batal", save: "Simpan", close: "Tutup", edit: "Edit",
-    secCust: "Maklumat customer", fEmail: "Email", vsoBtn: "Add Data From VSO", vsoTitle: "Pilih order VSO", vsoNone: "Tiada data VSO dalam browser ini. Buka VSO Order dalam browser yang sama dan simpan order dahulu.", vsoDone: "Data VSO dimasukkan", fName: "Nama penuh", required: "Wajib", fPhone: "No. telefon", fIc: "No. IC / Passport", ic12: "900101-14-5678",
+    secCust: "Maklumat customer", fEmail: "Email", vsoBtn: "Add Data From VSO", vsoTitle: "Pilih order VSO", vsoNone: "Tiada order VSO dalam browser ini. Dalam VSO tekan Follow Up pada order, kemudian Paste di sini.", vsoPaste: "Paste dari VSO", vsoPasteHere: "Tampal di sini", vsoNoClip: "Clipboard tiada data VSO. Dalam VSO tekan Follow Up pada order dahulu.", vsoDone: "Data VSO dimasukkan", fName: "Nama penuh", required: "Wajib", fPhone: "No. telefon", fIc: "No. IC / Passport", ic12: "900101-14-5678",
     fJob: "Jenis pekerjaan", notChosen: "Belum pilih", icNote: "IC Malaysia: tarikh lahir diambil automatik untuk birthday. Warga asing: isi no. passport.",
     secCar: "Kereta", fBrand: "Jenama", typeOrPick: "Taip atau pilih", otherBrand: "Jenama lain…", fModel: "Model", fVariant: "Variant", fColour: "Warna", optional: "Pilihan",
     fPlate: "No. plat", secSale: "Jualan", fStatus: "Status", fSource: "Sumber lead", choose: "Pilih", fNext: "Follow up seterusnya",
@@ -102,7 +102,7 @@ secTools: "Alat", tRenew: "Renewal roadtax & insurance", tRenewD: "Peringatan ta
     complete: "Documents", allDone: "All complete", allDoneD: "Delivered: all steps and documents complete.", followUp: "Follow up", followHint: "Tap ✓ once contacted. Next reminder is set 3 days later.",
     late: "Overdue", today: "Today", next7: "7 days", next7t: "Next 7 days", nothingFollow: "No follow ups in the next 7 days.",
     more: "More", newCust: "New customer", editCust: "Edit customer", cancel: "Cancel", save: "Save", close: "Close", edit: "Edit",
-    secCust: "Customer details", fEmail: "Email", vsoBtn: "Add Data From VSO", vsoTitle: "Choose a VSO order", vsoNone: "No VSO data found in this browser. Open VSO Order in the same browser and save an order first.", vsoDone: "VSO data added", fName: "Full name", required: "Required", fPhone: "Phone no.", fIc: "IC / Passport no.", ic12: "900101-14-5678",
+    secCust: "Customer details", fEmail: "Email", vsoBtn: "Add Data From VSO", vsoTitle: "Choose a VSO order", vsoNone: "No VSO orders in this browser. In VSO tap Follow Up on an order, then Paste here.", vsoPaste: "Paste from VSO", vsoPasteHere: "Paste here", vsoNoClip: "Clipboard has no VSO data. In VSO tap Follow Up on an order first.", vsoDone: "VSO data added", fName: "Full name", required: "Required", fPhone: "Phone no.", fIc: "IC / Passport no.", ic12: "900101-14-5678",
     fJob: "Employment type", notChosen: "Not chosen", icNote: "Malaysian IC: date of birth is taken automatically for birthdays. Foreigners: enter the passport no.",
     secCar: "Car", fBrand: "Brand", typeOrPick: "Type or pick", otherBrand: "Other brand…", fModel: "Model", fVariant: "Variant", fColour: "Colour", optional: "Optional",
     fPlate: "Plate no.", secSale: "Sale", fStatus: "Status", fSource: "Lead source", choose: "Choose", fNext: "Next follow up",
@@ -878,23 +878,42 @@ function applyVso(o) {
   c.phone = s(d.tel_mobile) || s(d.tel_home) || s(d.tel_office);
   applyIc(c, d.ic);
   c.email = s(d.email);
+  // Wan 5 Dec: "Submitted to bank" diisi automatik dengan tarikh order VSO (jika ada).
+  if (/^\d{4}-\d{2}-\d{2}$/.test(s(d.date))) c.submitDate = s(d.date);
   if (car.model) { c.brand = "Toyota"; c.model = car.model; c.variant = car.variant; }
   if (car.colour) c.colour = car.colour;
   rerenderForm(); toast(t("vsoDone"));
+}
+// Salinan dari VSO: butang "Follow Up" dalam VSO salin "VSO1:" + JSON ke clipboard. Berfungsi walaupun storan dua app berasingan (cth dua app Home Screen iPhone).
+function parseVso(txt) {
+  const m = String(txt || "").trim().match(/^VSO1:\s*(\{[\s\S]*\})$/);
+  if (!m) return null;
+  try { const d = JSON.parse(m[1]); return d && typeof d === "object" && !Array.isArray(d) ? d : null; } catch (e) { return null; }
 }
 function openVso() {
   if (!SHEET || SHEET.mode !== "form") return;
   readForm();
   const list = vsoOrders();
-  if (!list.length) return toast(t("vsoNone"));
   closePicker();
   const ov = document.createElement("div"); ov.id = "pick"; ov.className = "pick-ov";
-  ov.innerHTML = `<div class="pick-box" role="listbox"><div class="pick-h"><b>${esc(t("vsoTitle"))}</b><button type="button" class="pick-x" data-pickx aria-label="${t("cancel")}">${t("cancel")}</button></div><div class="pick-l">${list.map((o, i) => {
-    const d = o.data, sub = [d.model_desc, d.orderno, d.date ? fmtDate(d.date) : ""].filter(Boolean).join(" · ");
-    return `<button type="button" class="pick-i" data-vsoi="${i}"><span><b>${esc(properCase(d.name) || d.ic || d.tel_mobile)}</b>${sub ? `<br><small class="mut">${esc(sub)}</small>` : ""}</span></button>`;
-  }).join("")}</div></div>`;
+  ov.innerHTML = `<div class="pick-box" role="listbox"><div class="pick-h"><b>${esc(t("vsoTitle"))}</b><button type="button" class="pick-x" data-pickx aria-label="${t("cancel")}">${t("cancel")}</button></div><div class="pick-l">
+    <button type="button" class="pick-i vso-paste" data-vsopaste><span><b>📋 ${esc(t("vsoPaste"))}</b></span></button>
+    <div class="vso-man" hidden><textarea rows="3" placeholder="${esc(t("vsoPasteHere"))}"></textarea></div>
+    ${list.length ? "" : `<div class="vso-none mut">${esc(t("vsoNone"))}</div>`}
+    ${list.map((o, i) => {
+      const d = o.data, sub = [d.model_desc, d.orderno, d.date ? fmtDate(d.date) : ""].filter(Boolean).join(" · ");
+      return `<button type="button" class="pick-i" data-vsoi="${i}"><span><b>${esc(properCase(d.name) || d.ic || d.tel_mobile)}</b>${sub ? `<br><small class="mut">${esc(sub)}</small>` : ""}</span></button>`;
+    }).join("")}</div></div>`;
+  const man = ov.querySelector(".vso-man"), ta = man.querySelector("textarea");
+  const use = txt => { const d = parseVso(txt); if (!d) return false; closePicker(); applyVso({ data: d }); return true; };
+  ta.addEventListener("input", () => { use(ta.value); });
   ov.addEventListener("click", e => {
     if (e.target === ov || e.target.closest("[data-pickx]")) return closePicker();
+    if (e.target.closest("[data-vsopaste]")) {
+      const manual = () => { man.hidden = false; ta.focus(); toast(t("vsoNoClip")); };
+      if (!navigator.clipboard || !navigator.clipboard.readText) return manual();
+      return navigator.clipboard.readText().then(txt => { if (!use(txt)) manual(); }).catch(manual);
+    }
     const it = e.target.closest("[data-vsoi]"); if (!it) return;
     closePicker(); applyVso(list[+it.dataset.vsoi]);
   });
