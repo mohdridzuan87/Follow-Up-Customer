@@ -46,7 +46,7 @@ const T = {
     secDrive: "Google Drive", driveD: "Simpan data dalam Google Drive anda sendiri. Fail: ", driveOff: "Belum disambung",
     driveOn: "Disambung", signIn: "Sign in dengan Google", syncNow: "Sync sekarang", signOut: "Putuskan Google Drive",
     lastSync: "Sync terakhir", syncing: "Sedang sync…", syncOk: "Data disimpan ke Google Drive", syncErr: "Sync gagal: ",
-    reconnect: "Sambung semula Google Drive untuk sync", clientId: "Google OAuth Client ID", clientIdPh: "xxxx.apps.googleusercontent.com",
+    reconnect: "Sambung semula Google Drive untuk sync", driveRestore: "Phone hilang atau tukar phone/tablet? Sign in dengan akaun Google yang sama, semua data dimuat semula dan terus sync antara peranti.", clientId: "Google OAuth Client ID", clientIdPh: "xxxx.apps.googleusercontent.com",
     noClientId: "Client ID belum diisi. Ikut langkah di bawah (sekali sahaja).",
     setup: ["Buka console.cloud.google.com, cipta projek baharu.", "APIs & Services > Library: aktifkan Google Drive API.", "OAuth consent screen: External, isi nama app, tambah email anda sebagai Test user.", "Credentials > Create credentials > OAuth client ID > Web application.", "Authorized JavaScript origins: {o}", "Salin Client ID dan tampal di atas, tekan Simpan."],
     secData: "Data", exportCsv: "Salin ke Excel (CSV)", exportJson: "Backup fail (JSON)", importJson: "Import backup (JSON)",
@@ -87,7 +87,7 @@ const T = {
     secDrive: "Google Drive", driveD: "Save your data in your own Google Drive. File: ", driveOff: "Not connected",
     driveOn: "Connected", signIn: "Sign in with Google", syncNow: "Sync now", signOut: "Disconnect Google Drive",
     lastSync: "Last sync", syncing: "Syncing…", syncOk: "Data saved to Google Drive", syncErr: "Sync failed: ",
-    reconnect: "Reconnect Google Drive to sync", clientId: "Google OAuth Client ID", clientIdPh: "xxxx.apps.googleusercontent.com",
+    reconnect: "Reconnect Google Drive to sync", driveRestore: "Lost or changed phone/tablet? Sign in with the same Google account, all data is loaded back and kept in sync across devices.", clientId: "Google OAuth Client ID", clientIdPh: "xxxx.apps.googleusercontent.com",
     noClientId: "Client ID not set. Follow the steps below (one time only).",
     setup: ["Open console.cloud.google.com and create a new project.", "APIs & Services > Library: enable Google Drive API.", "OAuth consent screen: External, enter the app name, add your email as a Test user.", "Credentials > Create credentials > OAuth client ID > Web application.", "Authorized JavaScript origins: {o}", "Copy the Client ID, paste it above and tap Save."],
     secData: "Data", exportCsv: "Copy to Excel (CSV)", exportJson: "Backup file (JSON)", importJson: "Import backup (JSON)",
@@ -313,6 +313,7 @@ function viewMore() {
   <div class="card">
     <div class="row"><div class="lbl">☁ ${t("secDrive")}</div><span class="pill" style="${SET.driveOn ? "color:var(--green)" : ""}">${SET.driveOn ? t("driveOn") : t("driveOff")}</span></div>
     <p class="mut" style="margin:6px 0 0">${t("driveD")}<b>${esc(Drive.fileName())}</b></p>
+    <p class="mut" style="margin:6px 0 0">${t("driveRestore")}</p>
     ${SET.driveOn ? `<p class="mut" style="margin:6px 0 0">${esc(SET.driveEmail)}${SET.lastSync ? " · " + t("lastSync") + ": " + new Date(SET.lastSync).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : ""}</p>` : ""}
     ${SET.driveOn ? `<button class="btn" data-sync>${connected ? t("syncNow") : t("reconnect")}</button><button class="btn danger" data-signout>${t("signOut")}</button>`
       : `<button class="btn" data-signin>${t("signIn")}</button>`}
@@ -605,6 +606,10 @@ document.addEventListener("input", e => {
 });
 document.addEventListener("keydown", e => { if (e.key === "Escape" && SHEET) closeSheet(); });
 matchMedia("(prefers-color-scheme: light)").addEventListener("change", () => SET.theme === "auto" && applyTheme());
+// Sync antara phone/tablet: tarik data terkini dari Drive bila app dibuka semula dan setiap minit.
+const autoPull = () => { if (SET.driveOn && Drive.hasToken() && !document.hidden && !syncing) syncNow(false); };
+document.addEventListener("visibilitychange", autoPull);
+setInterval(autoPull, 60000);
 
 /* ---------- Mula ---------- */
 const h = location.hash.slice(1);
