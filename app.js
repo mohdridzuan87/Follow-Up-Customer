@@ -387,7 +387,7 @@ function viewMore() {
   const connected = SET.driveOn && Drive.connected();
   const tools = [["renewal", "tRenew", "tRenewD", renewList().filter(x => x.days <= 30).length], ["birthdays", "tBday", "tBdayD", bdayList().filter(x => x.days <= 7).length], ["bankers", "tBanker", "tBankerD", liveBankers().length], ["reports", "tReport", "tReportD", 0], ["sources", "tSource", "tSourceD", 0]];
   return `<h1>${t("more")}</h1><div style="height:8px"></div>
-  <div class="list menu">${tools.map(([k, a, b, n]) => `<button class="item" data-go="${k}"><span class="mid"><div>${t(a)}</div><div class="ds">${t(b)}</div></span>${n ? `<b class="badge">${n}</b>` : ""}${ICON.chev}</button>`).join("")}</div>
+  <div class="list menu">${tools.map(([k, a, b, n]) => `<button class="item" data-go="${k}"><span class="mid"><div>${t(a)}</div><div class="ds">${t(b)}</div></span>${n ? `<b class="badge${k === "bankers" ? " ok" : ""}">${n}</b>` : ""}${ICON.chev}</button>`).join("")}</div>
   ${notifCard()}
   ${cid ? `  <div class="sec">${t("secDrive")}</div>
   <div class="card">

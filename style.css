@@ -170,7 +170,8 @@ ol.steps-txt{padding-left:20px;margin:6px 0;color:var(--mut);font-size:14px;line
 
 /* Alat: Renewal, Birthday, Banker, Laporan, Sumber lead */
 .back{background:none;border:0;color:var(--acc);font-size:17px;padding:12px 0 0;cursor:pointer;letter-spacing:-.022em}
-.badge{background:var(--red);color:#fff;border-radius:980px;padding:1px 8px;font-size:13px;font-weight:600;margin-right:6px}
+.badge{background:var(--red);color:#fff;border-radius:980px;min-width:26px;padding:2px 9px;font-size:14px;font-weight:700;line-height:1.35;text-align:center;margin-right:6px}
+.badge.ok{background:#25d366;color:#fff;text-shadow:0 1px 1px rgba(0,0,0,.28)}
 .wbtn{flex:none;display:flex;align-items:center;gap:5px;height:34px;padding:0 14px;border-radius:980px;background:#25d366;color:#fff;font-size:14px;font-weight:600;white-space:nowrap}
 .wbtn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2}
 .srow{padding:11px 0;border-bottom:.5px solid var(--line)}
