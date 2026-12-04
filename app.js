@@ -73,6 +73,17 @@ secTools: "Alat", tRenew: "Renewal roadtax & insurance", tRenewD: "Peringatan ta
     msgLang: "Bahasa mesej", msgLangD: "Ayat WhatsApp siap ditulis", remindBtn: "Ingatkan", wishBtn: "Wish", pickContact: "Pilih dari kenalan phone",
     srcHint: "Sumber yang bawa customer, dan yang betul betul close.", srcLow: "Data belum cukup", srcLowD: "{n} lead · peratus dipaparkan selepas 5 lead",
     srcRate: "{c} close daripada {n} lead", srcNote: "Close bermaksud Delivered. Lost dikira dalam jumlah lead. Peratus closing perlu sekurang-kurangnya 5 lead supaya tidak mengelirukan.", noSource: "Pilih sumber lead dalam borang customer untuk lihat analisis ini.",
+    secNotif: "Notifikasi phone", notifD: "Peringatan renewal roadtax & insurans (30 hari, 7 hari dan pada hari tamat) dan birthday customer (pada hari jadi).",
+    notifOnBtn: "Hidupkan notifikasi", notifOffBtn: "Matikan notifikasi", notifTest: "Uji notifikasi", notifHour: "Masa peringatan",
+    notifOn: "Aktif", notifOff: "Tidak aktif", notifDenied: "Notifikasi disekat. Benarkan notifikasi untuk app ini dalam tetapan browser atau phone.",
+    notifNoSupport: "Browser ini tidak menyokong notifikasi. Guna kalendar phone di bawah.", notifBg: "Notifikasi automatik walaupun app ditutup: aktif.",
+    notifFg: "Notifikasi muncul bila app dibuka. Untuk peringatan pasti walaupun app tidak dibuka, tambah ke kalendar phone di bawah.",
+    notifIos: "iPhone: pasang app ke home screen dahulu (Share > Add to Home Screen), buka dari situ, kemudian hidupkan notifikasi.",
+    calAll: "Tambah semua ke kalendar phone", calD: "Fail kalendar (.ics): birthday dan renewal setiap tahun, dengan peringatan. Tambah sekali; untuk customer baru, tekan Kalendar dalam butiran customer.",
+    calOne: "Kalendar", calNone: "Tiada birthday atau tarikh register untuk ditambah.", calDone: "{n} acara kalendar disediakan",
+    nRenewT: "Renewal roadtax & insurans", nRenewB: "{name} · {car} · tamat {date} ({when})", nBdayT: "Birthday customer", nBdayB: "{name} · umur {n} hari ini · tekan untuk wish",
+    nTestT: "Follow Up Cust", nTestB: "Notifikasi berfungsi. Peringatan renewal dan birthday akan muncul di sini.",
+    calRenew: "Renewal roadtax & insurans: {name}", calBday: "Birthday: {name}", calWa: "WhatsApp: {link}",
     about: "Follow Up Cust · data anda, dalam phone dan Google Drive anda sendiri."
   },
   en: {
@@ -135,6 +146,17 @@ secTools: "Tools", tRenew: "Roadtax & insurance renewal", tRenewD: "Yearly remin
     msgLang: "Message language", msgLangD: "WhatsApp text ready to send", remindBtn: "Remind", wishBtn: "Wish", pickContact: "Pick from phone contacts",
     srcHint: "Sources that bring customers, and the ones that actually close.", srcLow: "Not enough data", srcLowD: "{n} leads · percentage shown after 5 leads",
     srcRate: "{c} closed of {n} leads", srcNote: "Closed means Delivered. Lost is counted in total leads. Closing rate needs at least 5 leads so it is not misleading.", noSource: "Choose a lead source in the customer form to see this analysis.",
+    secNotif: "Phone notifications", notifD: "Reminders for roadtax & insurance renewal (30 days, 7 days and on the expiry day) and customer birthdays (on the day).",
+    notifOnBtn: "Turn on notifications", notifOffBtn: "Turn off notifications", notifTest: "Test notification", notifHour: "Reminder time",
+    notifOn: "On", notifOff: "Off", notifDenied: "Notifications are blocked. Allow notifications for this app in your browser or phone settings.",
+    notifNoSupport: "This browser does not support notifications. Use the phone calendar below.", notifBg: "Automatic notifications even when the app is closed: on.",
+    notifFg: "Notifications show when the app is opened. For reminders even when the app is not opened, add them to your phone calendar below.",
+    notifIos: "iPhone: install the app to the home screen first (Share > Add to Home Screen), open it from there, then turn on notifications.",
+    calAll: "Add all to phone calendar", calD: "Calendar file (.ics): birthdays and yearly renewals, with reminders. Add once; for new customers, tap Calendar in the customer details.",
+    calOne: "Calendar", calNone: "No birthdays or registration dates to add.", calDone: "{n} calendar events ready",
+    nRenewT: "Roadtax & insurance renewal", nRenewB: "{name} · {car} · expires {date} ({when})", nBdayT: "Customer birthday", nBdayB: "{name} · turns {n} today · tap to wish",
+    nTestT: "Follow Up Cust", nTestB: "Notifications work. Renewal and birthday reminders will show here.",
+    calRenew: "Roadtax & insurance renewal: {name}", calBday: "Birthday: {name}", calWa: "WhatsApp: {link}",
     about: "Follow Up Cust · your data, on your phone and in your own Google Drive."
   }
 };
@@ -173,11 +195,11 @@ const LS = { data: "fuc.data", set: "fuc.settings", cars: "fuc.cars" };
 const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch { return d; } };
 let DB = load(LS.data, { customers: [] });
 if (!Array.isArray(DB.bankers)) DB.bankers = [];
-let SET = Object.assign({ lang: "ms", theme: "auto", name: "", target: 6, driveOn: false, driveFileId: "", lastSync: "", driveEmail: "" }, load(LS.set, {}));
+let SET = Object.assign({ lang: "ms", theme: "auto", name: "", target: 6, driveOn: false, driveFileId: "", lastSync: "", driveEmail: "", notifOn: false, notifHour: 9, notifBg: false }, load(LS.set, {}));
 let CARS = (load(LS.cars, null) || {}).cars || window.CARS_FALLBACK || [];
 let CARS_META = (load(LS.cars, null) || {}).at || "";
 const saveSet = () => localStorage.setItem(LS.set, JSON.stringify(SET));
-const saveDB = (sync = true) => { DB.updatedAt = new Date().toISOString(); localStorage.setItem(LS.data, JSON.stringify(DB)); if (sync) scheduleSync(); };
+const saveDB = (sync = true) => { DB.updatedAt = new Date().toISOString(); localStorage.setItem(LS.data, JSON.stringify(DB)); if (sync) scheduleSync(); queueReminders(); };
 const live = () => DB.customers.filter(c => !c.deleted);
 const liveBankers = () => DB.bankers.filter(b => !b.deleted).sort((a, b) => (a.name || "").localeCompare(b.name || ""));
 
@@ -361,6 +383,7 @@ function viewMore() {
   const tools = [["renewal", "tRenew", "tRenewD", renewList().filter(x => x.days <= 30).length], ["birthdays", "tBday", "tBdayD", bdayList().filter(x => x.days <= 7).length], ["bankers", "tBanker", "tBankerD", liveBankers().length], ["reports", "tReport", "tReportD", 0], ["sources", "tSource", "tSourceD", 0]];
   return `<h1>${t("more")}</h1><div style="height:8px"></div>
   <div class="list menu">${tools.map(([k, a, b, n]) => `<button class="item" data-go="${k}"><span class="mid"><div>${t(a)}</div><div class="ds">${t(b)}</div></span>${n ? `<b class="badge">${n}</b>` : ""}${ICON.chev}</button>`).join("")}</div>
+  ${notifCard()}
   ${cid ? `  <div class="sec">${t("secDrive")}</div>
   <div class="card">
     <div class="row"><div class="lbl">☁ ${t("secDrive")}</div><span class="pill" style="${SET.driveOn ? "color:var(--green)" : ""}">${SET.driveOn ? t("driveOn") : t("driveOff")}</span></div>
@@ -571,6 +594,123 @@ function viewSources() {
   <p class="hint">${t("srcNote")}</p>`;
 }
 
+/* ---------- Notifikasi phone + kalendar (.ics) ---------- */
+const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+const notifSupported = "Notification" in window;
+// Tarikh renewal seterusnya (hari ini atau selepas): ulang tahun tarikh register, atau tarikh renew yang diisi.
+function nextRenew(c, today) {
+  const base = c.renewDate || c.registerDate; if (!base) return "";
+  const md = base.slice(5, 10), y0 = +today.slice(0, 4);
+  for (let y = y0 - 1; y <= y0 + 2; y++) { const d = isoOf(y, md); if ((c.renewDate ? d >= c.renewDate : d > c.registerDate) && d >= today) return d; }
+  return "";
+}
+function nextBday(c, today) {
+  if (!c.icDob) return "";
+  const md = c.icDob.slice(5, 10), y0 = +today.slice(0, 4);
+  let d = isoOf(y0, md); if (d < today) d = isoOf(y0 + 1, md); return d;
+}
+// Senarai peringatan setahun ke depan untuk service worker.
+function buildReminders() {
+  const today = todayISO(), items = [];
+  live().forEach(c => {
+    if (c.status === "lost") return;
+    const cyc = nextRenew(c, today);
+    if (cyc && c.renewDone !== cyc) [30, 7, 0].forEach(lead => {
+      const on = addDays(cyc, -lead); if (on < today) return;
+      items.push({ key: `r:${c.id}:${cyc}:${lead}`, notifyOn: on, url: "./#renewal", title: t("nRenewT"),
+        body: t("nRenewB", { name: c.name, car: carTxt(c) || "", date: fmtDate(cyc), when: lead ? t("daysLeft", { n: lead }) : t("todayW") }).replace(" ·  · ", " · ") });
+    });
+    const bd = nextBday(c, today);
+    if (bd && c.bdayWished !== bd.slice(0, 4)) items.push({ key: `b:${c.id}:${bd}`, notifyOn: bd, url: "./#birthdays", title: "🎂 " + t("nBdayT"), body: t("nBdayB", { name: c.name, n: +bd.slice(0, 4) - +c.icDob.slice(0, 4) }) });
+  });
+  return items.sort((a, b) => a.notifyOn.localeCompare(b.notifyOn));
+}
+let remTimer = null;
+function queueReminders() { if (!SET.notifOn) return; clearTimeout(remTimer); remTimer = setTimeout(() => writeReminders(false), 1000); }
+async function writeReminders(checkNow) {
+  const on = SET.notifOn && notifSupported && Notification.permission === "granted";
+  const payload = { on, hour: SET.notifHour || 9, items: on ? buildReminders() : [] };
+  try { if ("caches" in window) await (await caches.open("fuc-rem")).put("__reminders.json", new Response(JSON.stringify(payload), { headers: { "Content-Type": "application/json" } })); } catch (e) {}
+  if (!checkNow || !on) return;
+  const ctl = navigator.serviceWorker && navigator.serviceWorker.controller;
+  if (ctl) ctl.postMessage("fuc-check"); else notifyInPage(payload);
+}
+// Tanpa service worker (contoh: http tempatan): tunjuk notifikasi terus dari halaman.
+function notifyInPage(p) {
+  const today = todayISO(); if (new Date().getHours() < p.hour) return;
+  const sent = load("fuc.sent", {});
+  p.items.filter(it => it.notifyOn === today && !sent[it.key]).forEach(it => { try { new Notification(it.title, { body: it.body, tag: it.key, icon: "icon-192.png" }); sent[it.key] = today; } catch (e) {} });
+  localStorage.setItem("fuc.sent", JSON.stringify(sent));
+}
+async function enableNotif() {
+  if (!notifSupported) return toast(t("notifNoSupport"));
+  const perm = await Notification.requestPermission();
+  if (perm !== "granted") { toast(t("notifDenied")); return render(); }
+  SET.notifOn = true; SET.notifBg = false;
+  try {
+    const reg = navigator.serviceWorker && await navigator.serviceWorker.getRegistration();
+    if (reg && "periodicSync" in reg) {
+      const st = await navigator.permissions.query({ name: "periodic-background-sync" }).catch(() => ({ state: "denied" }));
+      if (st.state === "granted") { await reg.periodicSync.register("fuc-reminders", { minInterval: 6 * 60 * 60 * 1000 }); SET.notifBg = true; }
+    }
+  } catch (e) {}
+  saveSet(); await writeReminders(true); toast(t("notifOn")); render();
+}
+async function testNotif() {
+  if (!notifSupported || Notification.permission !== "granted") return enableNotif();
+  const reg = navigator.serviceWorker && await navigator.serviceWorker.getRegistration();
+  const opt = { body: t("nTestB"), icon: "icon-192.png", tag: "fuc-test" };
+  if (reg) reg.showNotification(t("nTestT"), opt); else new Notification(t("nTestT"), opt);
+}
+function notifCard() {
+  const perm = notifSupported ? Notification.permission : "unsupported", on = SET.notifOn && perm === "granted";
+  const hours = [7, 8, 9, 10, 12, 14, 18, 20, 21];
+  return `<div class="sec">${t("secNotif")}</div>
+  <div class="card">
+    <div class="row"><div class="lbl">🔔 ${t("secNotif")}</div><span class="pill" style="${on ? "color:var(--green)" : ""}">${on ? t("notifOn") : t("notifOff")}</span></div>
+    <p class="mut" style="margin:6px 0 0">${t("notifD")}</p>
+    ${isIOS && !standalone ? `<p class="mut" style="margin:6px 0 0;color:var(--amber)">${t("notifIos")}</p>` : ""}
+    ${perm === "unsupported" ? `<p class="mut" style="margin:6px 0 0">${t("notifNoSupport")}</p>` : perm === "denied" ? `<p class="mut" style="margin:6px 0 0;color:var(--red)">${t("notifDenied")}</p>` : ""}
+    ${on ? `<p class="mut" style="margin:6px 0 0">${SET.notifBg ? t("notifBg") : t("notifFg")}</p>
+      <div class="fg" style="margin-top:10px"><label class="f sel"><span>${t("notifHour")}</span><select id="notifHour">${hours.map(h => `<option value="${h}" ${h === (SET.notifHour || 9) ? "selected" : ""}>${String(h).padStart(2, "0")}:00</option>`).join("")}</select></label></div>
+      <div class="grid2"><button class="btn" style="margin:0" data-notiftest>${t("notifTest")}</button><button class="btn danger" style="margin:0" data-notifoff>${t("notifOffBtn")}</button></div>`
+    : perm !== "unsupported" && perm !== "denied" ? `<button class="btn" data-notifon>${t("notifOnBtn")}</button>` : ""}
+  </div>
+  <div class="card"><button class="btn" style="margin-top:0" data-calall>📅 ${t("calAll")}</button><p class="mut" style="margin:6px 0 0">${t("calD")}</p></div>`;
+}
+// Fail kalendar: acara tahunan + peringatan (iPhone & kebanyakan app kalendar Android ikut VALARM).
+function exportICS(list) {
+  const today = todayISO(), ymd = d => d.replace(/-/g, ""), stamp = new Date().toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z";
+  const tx = v => String(v || "").replace(/\\/g, "\\\\").replace(/([,;])/g, "\\$1").replace(/\r?\n/g, "\\n");
+  const fold = line => { const out = []; let l = line; while (l.length > 73) { out.push(l.slice(0, 73)); l = " " + l.slice(73); } out.push(l); return out.join("\r\n"); };
+  const alarm = (trig, desc) => ["BEGIN:VALARM", "ACTION:DISPLAY", "TRIGGER:" + trig, "DESCRIPTION:" + tx(desc), "END:VALARM"];
+  const ev = [];
+  list.forEach(c => {
+    if (c.status === "lost") return;
+    const bd = nextBday(c, today);
+    if (bd) {
+      const msg = msgT("bdayMsg", { name: c.name.split(" ")[0], sa: SET.name ? msgT("bdayFrom", { sa: SET.name }) : "" });
+      const sum = t("calBday", { name: c.name });
+      ev.push(["BEGIN:VEVENT", `UID:fuc-b-${c.id}@follow-up-cust`, "DTSTAMP:" + stamp, "DTSTART;VALUE=DATE:" + ymd(bd), "DTEND;VALUE=DATE:" + ymd(addDays(bd, 1)), "RRULE:FREQ=YEARLY",
+        "SUMMARY:" + tx(sum), "DESCRIPTION:" + tx((c.phone ? t("calWa", { link: waLink(c.phone, msg) }) + "\n\n" : "") + msg), "TRANSP:TRANSPARENT", ...alarm("PT" + (SET.notifHour || 9) + "H", sum), "END:VEVENT"]);
+    }
+    const cyc = nextRenew(c, today);
+    if (cyc) {
+      const msg = msgT("renewMsg", { name: c.name, car: carTxt(c) || "", date: fmtDate(cyc) }).replace("  ", " ");
+      const sum = t("calRenew", { name: c.name }) + (carTxt(c) ? " (" + carTxt(c) + ")" : "");
+      const h = SET.notifHour || 9;
+      ev.push(["BEGIN:VEVENT", `UID:fuc-r-${c.id}@follow-up-cust`, "DTSTAMP:" + stamp, "DTSTART;VALUE=DATE:" + ymd(cyc), "DTEND;VALUE=DATE:" + ymd(addDays(cyc, 1)), "RRULE:FREQ=YEARLY",
+        "SUMMARY:" + tx(sum), "DESCRIPTION:" + tx((c.phone ? t("calWa", { link: waLink(c.phone, msg) }) + "\n\n" : "") + msg), "TRANSP:TRANSPARENT",
+        ...alarm(`-P29DT${24 - h}H`, sum), ...alarm(`-P6DT${24 - h}H`, sum), ...alarm("PT" + h + "H", sum), "END:VEVENT"]);
+    }
+  });
+  if (!ev.length) return toast(t("calNone"));
+  const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Follow Up Cust//MS", "CALSCALE:GREGORIAN", "METHOD:PUBLISH", "X-WR-CALNAME:Follow Up Cust", ...ev.flat(), "END:VCALENDAR"].map(fold).join("\r\n") + "\r\n";
+  download(list.length === 1 ? `Follow Up Cust ${list[0].name}.ics` : `Follow Up Cust kalendar ${todayISO()}.ics`, ics, "text/calendar");
+  toast(t("calDone", { n: ev.length }));
+}
+
 /* ---------- Sheet: butiran & borang ---------- */
 let SHEET = null;
 function openSheet(title, body, left, right) {
@@ -616,6 +756,7 @@ function openDetail(id) {
   <div class="sec">${t("personal")}</div>
   <div class="card">${kv(t("fIc"), c.icLast4 ? "•••• " + c.icLast4 : "")}${kv(t("birthday"), bday)}${kv(t("created"), fmtDate((c.createdAt || "").slice(0, 10)))}${kv(t("fNotes"), c.notes)}</div>
   ${isActive(c) ? `<button class="btn" data-done="${c.id}">✓ ${t("doneFollow")}</button>` : ""}
+  ${c.icDob || c.registerDate || c.renewDate ? `<button class="btn" data-calone="${c.id}">📅 ${t("calOne")}</button>` : ""}
   ${(c.logs || []).length ? `<div class="sec">${t("history")}</div><div class="card">${c.logs.slice(0, 15).map(l => `<div class="log">${fmtDate(l.t.slice(0, 10))} · ${esc(l.text)}</div>`).join("")}</div>` : ""}`;
   openSheet(t("customers").replace(/s$/, ""), body, { label: t("close"), fn: closeSheet }, { label: t("edit"), fn: () => openForm(c.id) });
 }
@@ -829,6 +970,11 @@ document.addEventListener("click", e => {
   if (d.renewdone) { const c = DB.customers.find(x => x.id === d.renewdone); c.renewDone = d.cycle; log(c, t("renewDoneT")); touch(c); saveDB(); toast(t("renewDoneT")); return render(); }
   if (d.bdaydone) { const c = DB.customers.find(x => x.id === d.bdaydone); c.bdayWished = d.year; log(c, t("bdayDoneT")); touch(c); saveDB(); toast(t("bdayDoneT")); return render(); }
   if (d.addbanker !== undefined) return openBankerForm(null);
+  if (d.notifon !== undefined) return enableNotif();
+  if (d.notifoff !== undefined) { SET.notifOn = false; saveSet(); writeReminders(); return render(); }
+  if (d.notiftest !== undefined) return testNotif();
+  if (d.calall !== undefined) return exportICS(live());
+  if (d.calone) return exportICS(live().filter(c => c.id === d.calone));
   if (d.banker) return openBankerForm(d.banker);
   if (d.savebanker !== undefined) return saveBanker();
   if (d.pickcontact !== undefined) { navigator.contacts.select(["name", "tel"], { multiple: false }).then(([p]) => { if (!p) return; const f = $("#sheetBody"); if (p.name && p.name[0]) f.querySelector("[name=b_name]").value = properCase(p.name[0]); if (p.tel && p.tel[0]) f.querySelector("[name=b_phone]").value = p.tel[0].replace(/\s/g, "").replace(/^\+?60/, "0"); }).catch(() => {}); return; }
@@ -843,6 +989,7 @@ document.addEventListener("change", e => {
   if (SHEET && SHEET.mode === "form" && el.name === "name") { el.value = properCase(el.value); return; }
   if (el.id === "saTarget") { SET.target = Math.max(1, +el.value || 6); saveSet(); return; }
   if (el.dataset.rf) { RF[el.dataset.rf] = el.value; return render(); }
+  if (el.id === "notifHour") { SET.notifHour = +el.value; saveSet(); writeReminders(); return; }
   if (SHEET && SHEET.mode === "form" && el.name === "bankerId") { readForm(); return rerenderForm(); }
   if (SHEET && SHEET.mode === "form" && ["brandSel", "model", "variant", "payment", "colour"].includes(el.name)) {
     readForm();
@@ -869,6 +1016,7 @@ const h = location.hash.slice(1);
 if (["home", "customers", "followup", "more", ...SUBS].includes(h)) TAB = h;
 if (!SET._langSet) { SET.lang = (navigator.language || "").toLowerCase().startsWith("ms") ? "ms" : SET.lang; SET._langSet = true; saveSet(); }
 render();
+if (SET.notifOn) writeReminders(true);
 if (!CARS_META || CARS_META < todayISO()) refreshCars(false).then(() => { if (!SHEET) render(); });
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
 })();
