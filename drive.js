@@ -72,6 +72,12 @@
     return r.json();
   }
 
+  // Status fail: dalam Trash atau tidak (fail dalam Trash masih boleh dibaca ikut id, jadi kena semak).
+  async function meta(id) {
+    const r = await api(`${API}/${id}?fields=id,trashed`);
+    return r.json();
+  }
+
   async function read(id) {
     const r = await api(`${API}/${id}?alt=media`);
     const txt = await r.text();
@@ -107,6 +113,6 @@
     token = null; expiry = 0;
   }
 
-  window.Drive = { clientId, fileName, getToken, findFile, findFiles, copy, read, create, update, email, signOut,
+  window.Drive = { clientId, fileName, getToken, findFile, findFiles, copy, meta, read, create, update, email, signOut,
     hasToken: () => !!token && Date.now() < expiry - 60000 };
 })();

@@ -896,7 +896,8 @@ async function syncNow(interactive, quiet) {
     // fail yang tak boleh dibaca tidak ditulis, dan sambungan pertama buat salinan sandaran dahulu.
     let fileId = SET.driveFileId, remote = null, firstLink = false;
     const valid = d => d && Array.isArray(d.customers);
-    if (fileId) { try { remote = await Drive.read(fileId); } catch (e) { if (/404/.test(e.message)) fileId = ""; else throw e; } }
+    // Fail dipadam (404) atau dalam Trash: cari fail lain, jika tiada cipta fail baru dari data dalam phone (Wan 4 Dec).
+    if (fileId) { try { const m = await Drive.meta(fileId); if (m.trashed) fileId = ""; else remote = await Drive.read(fileId); } catch (e) { if (/404/.test(e.message)) fileId = ""; else throw e; } }
     if (!fileId) {
       firstLink = true;
       const files = await Drive.findFiles(); let best = null, bestN = -1;
