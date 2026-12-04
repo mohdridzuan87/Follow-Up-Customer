@@ -1,0 +1,99 @@
+// Simpan data ke Google Drive pengguna sendiri (skop drive.file: app hanya nampak fail yang ia cipta).
+// Fail: "Data Follow Up Customer" (JSON). Token disimpan dalam memori sahaja, tidak dalam localStorage.
+(function () {
+  const SCOPE = "https://www.googleapis.com/auth/drive.file https://www.googleapis.com/auth/userinfo.email";
+  const API = "https://www.googleapis.com/drive/v3/files";
+  const UP = "https://www.googleapis.com/upload/drive/v3/files";
+  let token = null, expiry = 0, client = null, clientFor = "", pending = null;
+
+  const clientId = () => (localStorage.getItem("fuc.clientId") || (window.FUC_CONFIG || {}).googleClientId || "").trim();
+  const fileName = () => (window.FUC_CONFIG || {}).driveFileName || "Data Follow Up Customer";
+
+  function gisReady() {
+    return new Promise((res, rej) => {
+      let n = 0;
+      (function wait() {
+        if (window.google && google.accounts && google.accounts.oauth2) return res();
+        if (++n > 100) return rej(new Error("Google sign-in tidak dapat dimuat"));
+        setTimeout(wait, 100);
+      })();
+    });
+  }
+
+  async function getToken(interactive) {
+    if (token && Date.now() < expiry - 60000) return token;
+    const id = clientId();
+    if (!id) throw new Error("NO_CLIENT_ID");
+    await gisReady();
+    if (!client || clientFor !== id) {
+      client = google.accounts.oauth2.initTokenClient({
+        client_id: id, scope: SCOPE,
+        callback: r => {
+          const p = pending; pending = null;
+          if (!p) return;
+          if (r.error) return p.rej(new Error(r.error));
+          token = r.access_token; expiry = Date.now() + (r.expires_in || 3600) * 1000; p.res(token);
+        },
+        error_callback: e => { const p = pending; pending = null; if (p) p.rej(new Error(e.type || "popup_failed")); }
+      });
+      clientFor = id;
+    }
+    return new Promise((res, rej) => {
+      pending = { res, rej };
+      client.requestAccessToken({ prompt: interactive ? "select_account" : "" });
+    });
+  }
+
+  async function api(url, opt = {}) {
+    const t = await getToken(false);
+    const r = await fetch(url, { ...opt, headers: { Authorization: "Bearer " + t, ...(opt.headers || {}) } });
+    if (r.status === 401) { token = null; throw new Error("AUTH_EXPIRED"); }
+    if (!r.ok) throw new Error("Drive " + r.status + ": " + (await r.text()).slice(0, 200));
+    return r;
+  }
+
+  async function findFile() {
+    const q = encodeURIComponent(`name='${fileName().replace(/'/g, "\\'")}' and trashed=false`);
+    const r = await api(`${API}?q=${q}&spaces=drive&fields=files(id,name,modifiedTime)&orderBy=modifiedTime desc`);
+    const j = await r.json();
+    return j.files && j.files[0];
+  }
+
+  async function read(id) {
+    const r = await api(`${API}/${id}?alt=media`);
+    const txt = await r.text();
+    try { return JSON.parse(txt); } catch { return null; }
+  }
+
+  async function create(data) {
+    const meta = { name: fileName(), mimeType: "application/json", description: "Data Follow Up Cust app" };
+    const b = "fucb" + Math.random().toString(36).slice(2);
+    const body = `--${b}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify(meta)}\r\n--${b}\r\nContent-Type: application/json\r\n\r\n${JSON.stringify(data)}\r\n--${b}--`;
+    const r = await api(`${UP}?uploadType=multipart&fields=id,modifiedTime`, {
+      method: "POST", headers: { "Content-Type": "multipart/related; boundary=" + b }, body
+    });
+    return r.json();
+  }
+
+  async function update(id, data) {
+    const r = await api(`${UP}/${id}?uploadType=media&fields=id,modifiedTime`, {
+      method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data)
+    });
+    return r.json();
+  }
+
+  async function email() {
+    try {
+      const r = await api("https://www.googleapis.com/oauth2/v3/userinfo");
+      return (await r.json()).email || "";
+    } catch { return ""; }
+  }
+
+  function signOut() {
+    if (token && window.google && google.accounts) google.accounts.oauth2.revoke(token, () => {});
+    token = null; expiry = 0;
+  }
+
+  window.Drive = { clientId, fileName, getToken, findFile, read, create, update, email, signOut,
+    hasToken: () => !!token && Date.now() < expiry - 60000 };
+})();
