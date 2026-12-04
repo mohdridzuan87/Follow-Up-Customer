@@ -52,6 +52,27 @@ const T = {
     secData: "Data", exportCsv: "Salin ke Excel (CSV)", exportJson: "Backup fail (JSON)", importJson: "Import backup (JSON)",
     imported: "{n} customer diimport", carData: "Data model & warna", carSrc: "Dari Toyota loan calculator", refresh: "Kemas kini",
     carsUpdated: "Data model dikemas kini", models: "model", variants: "varian", localOnly: "Data disimpan dalam phone ini sahaja sehingga Google Drive disambung.",
+secTools: "Alat", tRenew: "Renewal roadtax & insurance", tRenewD: "Peringatan tahunan ikut tarikh register",
+    tBday: "Birthday", tBdayD: "Wish customer ikut No. IC", tBanker: "Banker", tBankerD: "Kenalan banker dan kadar lulus",
+    tReport: "Laporan", tReportD: "Tapis dan salin ke Excel", tSource: "Sumber lead", tSourceD: "Kadar closing ikut sumber",
+    back: "Lagi", renewHint: "Roadtax dan insurans diperbaharui setiap tahun pada tarikh register (atau tarikh renew yang diisi). Tekan ✓ bila dah ingatkan customer.",
+    renewLate: "Dah lepas tarikh", renew30: "Dalam 30 hari", renew60: "31 hingga 60 hari", renewNone: "Tiada renewal dalam 60 hari akan datang.",
+    renewNeed: "Isi tarikh register customer (atau tarikh renew) untuk peringatan renewal.", daysLeft: "{n} hari lagi", daysAgo: "{n} hari lepas", todayW: "Hari ini",
+    renewMsg: "Salam {name}, roadtax dan insurans {car} anda akan tamat pada {date}. Saya boleh bantu renew, nak saya sediakan sebut harga?",
+    renewDoneT: "Ditanda dah diingatkan", fRenew: "Tarikh renew roadtax & insurans", fRenewPh: "Kosong = ikut tarikh register",
+    bdayHint: "Birthday dikira dari No. IC. Tekan WhatsApp untuk hantar ucapan, kemudian ✓.", bdayToday: "Hari ini", bdayWeek: "7 hari akan datang",
+    bdayMonth: "Bulan ini", bdayNext: "Bulan depan", bdayNone: "Tiada birthday dalam masa terdekat.", bdayNeed: "Isi No. IC customer untuk paparan birthday.",
+    bdayMsg: "Selamat hari jadi {name}! Semoga sihat, bahagia dan dimurahkan rezeki selalu.{sa}", bdayFrom: " Daripada {sa}.", bdayDoneT: "Ditanda dah wish", turns: "umur {n}",
+    bankers: "{n} banker · senarai peribadi anda", addBanker: "Tambah banker", newBanker: "Banker baru", editBanker: "Edit banker",
+    bName: "Nama", bBank: "Bank", bBranch: "Cawangan", bPhone: "No. telefon", bNote: "Catatan", bOnly: "Hanya anda boleh lihat banker ini.",
+    cases: "{n} kes", approvalRule: "Kadar lulus = lulus ÷ (lulus + tolak). Kes menunggu tidak dikira.", noBanker: "Belum ada banker. Tambah banker untuk pilih dalam borang customer.",
+    approved: "lulus", rejected: "tolak", pendingW: "menunggu", delBankerAsk: "Padam banker ini?", chooseBanker: "Pilih banker", typeBanker: "Nama banker (taip)",
+    rRecords: "{a} daripada {b} rekod", rMonth: "Bulan dicipta", allMonths: "Semua bulan", rModel: "Model", allModels: "Semua model", rStatus: "Status", allStatus: "Semua status",
+    rSource: "Sumber lead", allSource: "Semua sumber", rBank: "Bank submit", rApproved: "Bank lulus", allBanks: "Semua bank", rClear: "Kosongkan", copyCsv: "Salin CSV",
+    rateByBank: "Kadar lulus ikut bank", rateNote: "Kadar lulus dikira dari semua rekod anda.", submitN: "Submit {n} bank", approvedAt: "Lulus {b}",
+    msgLang: "Bahasa mesej", msgLangD: "Ayat WhatsApp siap ditulis", remindBtn: "Ingatkan", wishBtn: "Wish", pickContact: "Pilih dari kenalan phone",
+    srcHint: "Sumber yang bawa customer, dan yang betul betul close.", srcLow: "Data belum cukup", srcLowD: "{n} lead · peratus dipaparkan selepas 5 lead",
+    srcRate: "{c} close daripada {n} lead", srcNote: "Close bermaksud Delivered. Lost dikira dalam jumlah lead. Peratus closing perlu sekurang-kurangnya 5 lead supaya tidak mengelirukan.", noSource: "Pilih sumber lead dalam borang customer untuk lihat analisis ini.",
     about: "Follow Up Cust · data anda, dalam phone dan Google Drive anda sendiri."
   },
   en: {
@@ -93,6 +114,27 @@ const T = {
     secData: "Data", exportCsv: "Copy to Excel (CSV)", exportJson: "Backup file (JSON)", importJson: "Import backup (JSON)",
     imported: "{n} customers imported", carData: "Model & colour data", carSrc: "From Toyota loan calculator", refresh: "Update",
     carsUpdated: "Model data updated", models: "models", variants: "variants", localOnly: "Data is stored on this phone only until Google Drive is connected.",
+secTools: "Tools", tRenew: "Roadtax & insurance renewal", tRenewD: "Yearly reminder by registration date",
+    tBday: "Birthday", tBdayD: "Wish customers by IC number", tBanker: "Banker", tBankerD: "Banker contacts and approval rate",
+    tReport: "Reports", tReportD: "Filter and copy to Excel", tSource: "Lead source", tSourceD: "Closing rate by source",
+    back: "More", renewHint: "Roadtax and insurance renew every year on the registration date (or the renewal date entered). Tap ✓ once the customer is reminded.",
+    renewLate: "Past due", renew30: "Within 30 days", renew60: "31 to 60 days", renewNone: "No renewals in the next 60 days.",
+    renewNeed: "Enter the customer's registration date (or renewal date) for renewal reminders.", daysLeft: "in {n} days", daysAgo: "{n} days ago", todayW: "Today",
+    renewMsg: "Hi {name}, the roadtax and insurance for your {car} expire on {date}. I can help you renew, shall I prepare a quotation?",
+    renewDoneT: "Marked as reminded", fRenew: "Roadtax & insurance renewal date", fRenewPh: "Empty = registration date",
+    bdayHint: "Birthdays come from the IC number. Tap WhatsApp to send a wish, then ✓.", bdayToday: "Today", bdayWeek: "Next 7 days",
+    bdayMonth: "This month", bdayNext: "Next month", bdayNone: "No birthdays coming up.", bdayNeed: "Enter the customer's IC number to show birthdays.",
+    bdayMsg: "Happy birthday {name}! Wishing you good health, happiness and success always.{sa}", bdayFrom: " From {sa}.", bdayDoneT: "Marked as wished", turns: "turns {n}",
+    bankers: "{n} bankers · your private list", addBanker: "Add banker", newBanker: "New banker", editBanker: "Edit banker",
+    bName: "Name", bBank: "Bank", bBranch: "Branch", bPhone: "Phone no.", bNote: "Notes", bOnly: "Only you can see this banker.",
+    cases: "{n} cases", approvalRule: "Approval rate = approved ÷ (approved + rejected). Pending cases are not counted.", noBanker: "No bankers yet. Add a banker to pick them in the customer form.",
+    approved: "approved", rejected: "rejected", pendingW: "pending", delBankerAsk: "Delete this banker?", chooseBanker: "Choose banker", typeBanker: "Banker name (type)",
+    rRecords: "{a} of {b} records", rMonth: "Month created", allMonths: "All months", rModel: "Model", allModels: "All models", rStatus: "Status", allStatus: "All statuses",
+    rSource: "Lead source", allSource: "All sources", rBank: "Bank submitted", rApproved: "Bank approved", allBanks: "All banks", rClear: "Clear", copyCsv: "Copy CSV",
+    rateByBank: "Approval rate by bank", rateNote: "Approval rate is calculated from all your records.", submitN: "Submitted {n} banks", approvedAt: "Approved {b}",
+    msgLang: "Message language", msgLangD: "WhatsApp text ready to send", remindBtn: "Remind", wishBtn: "Wish", pickContact: "Pick from phone contacts",
+    srcHint: "Sources that bring customers, and the ones that actually close.", srcLow: "Not enough data", srcLowD: "{n} leads · percentage shown after 5 leads",
+    srcRate: "{c} closed of {n} leads", srcNote: "Closed means Delivered. Lost is counted in total leads. Closing rate needs at least 5 leads so it is not misleading.", noSource: "Choose a lead source in the customer form to see this analysis.",
     about: "Follow Up Cust · your data, on your phone and in your own Google Drive."
   }
 };
@@ -130,12 +172,14 @@ const BANKS = BANK_GROUPS.flatMap(g => g.list);
 const LS = { data: "fuc.data", set: "fuc.settings", cars: "fuc.cars" };
 const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch { return d; } };
 let DB = load(LS.data, { customers: [] });
+if (!Array.isArray(DB.bankers)) DB.bankers = [];
 let SET = Object.assign({ lang: "ms", theme: "auto", name: "", target: 6, driveOn: false, driveFileId: "", lastSync: "", driveEmail: "" }, load(LS.set, {}));
 let CARS = (load(LS.cars, null) || {}).cars || window.CARS_FALLBACK || [];
 let CARS_META = (load(LS.cars, null) || {}).at || "";
 const saveSet = () => localStorage.setItem(LS.set, JSON.stringify(SET));
 const saveDB = (sync = true) => { DB.updatedAt = new Date().toISOString(); localStorage.setItem(LS.data, JSON.stringify(DB)); if (sync) scheduleSync(); };
 const live = () => DB.customers.filter(c => !c.deleted);
+const liveBankers = () => DB.bankers.filter(b => !b.deleted).sort((a, b) => (a.name || "").localeCompare(b.name || ""));
 
 const t = (k, v) => { let s = (T[SET.lang] || T.ms)[k]; if (s == null) s = T.ms[k] || k; if (v && typeof s === "string") for (const x in v) s = s.replace("{" + x + "}", v[x]); return s; };
 const L = o => o ? (SET.lang === "en" ? o.en : o.ms) : "";
@@ -178,6 +222,8 @@ async function refreshCars(manual) {
 
 /* ---------- UI asas ---------- */
 let TAB = "home", FILTER = "all", QUERY = "";
+const SUBS = ["renewal", "birthdays", "bankers", "reports", "sources"];
+let RF = { month: "", model: "", status: "", source: "", bank: "", approved: "" };
 function applyTheme() {
   const th = SET.theme === "auto" ? (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark") : SET.theme;
   document.documentElement.dataset.theme = th;
@@ -189,10 +235,10 @@ function setTab(tab) { TAB = tab; location.hash = tab; render(); window.scrollTo
 function render() {
   applyTheme();
   document.querySelectorAll("[data-i]").forEach(e => e.textContent = t(e.dataset.i));
-  document.querySelectorAll(".tab[data-tab]").forEach(b => b.classList.toggle("on", b.dataset.tab === TAB));
+  document.querySelectorAll(".tab[data-tab]").forEach(b => b.classList.toggle("on", b.dataset.tab === (SUBS.includes(TAB) ? "more" : TAB)));
   $("#langBtn").textContent = SET.lang === "en" ? "BM" : "EN";
   const v = $("#view");
-  v.innerHTML = ({ home: viewHome, customers: viewCustomers, followup: viewFollow, more: viewMore }[TAB] || viewHome)();
+  v.innerHTML = ({ home: viewHome, customers: viewCustomers, followup: viewFollow, more: viewMore, renewal: viewRenewal, birthdays: viewBirthdays, bankers: viewBankers, reports: viewReports, sources: viewSources }[TAB] || viewHome)();
   updateSyncDot();
 }
 const ICON = {
@@ -312,7 +358,9 @@ function viewMore() {
   const nModels = CARS.length, nVar = CARS.reduce((a, c) => a + c.grades.length, 0);
   const seg = (name, opts, cur) => `<div class="seg">${opts.map(([v, l]) => `<button class="${cur === v ? "on" : ""}" data-set="${name}" data-val="${v}">${l}</button>`).join("")}</div>`;
   const connected = SET.driveOn && Drive.hasToken();
+  const tools = [["renewal", "tRenew", "tRenewD", renewList().filter(x => x.days <= 30).length], ["birthdays", "tBday", "tBdayD", bdayList().filter(x => x.days <= 7).length], ["bankers", "tBanker", "tBankerD", liveBankers().length], ["reports", "tReport", "tReportD", 0], ["sources", "tSource", "tSourceD", 0]];
   return `<h1>${t("more")}</h1><div style="height:8px"></div>
+  <div class="list menu">${tools.map(([k, a, b, n]) => `<button class="item" data-go="${k}"><span class="mid"><div>${t(a)}</div><div class="ds">${t(b)}</div></span>${n ? `<b class="badge">${n}</b>` : ""}${ICON.chev}</button>`).join("")}</div>
   ${cid ? `  <div class="sec">${t("secDrive")}</div>
   <div class="card">
     <div class="row"><div class="lbl">☁ ${t("secDrive")}</div><span class="pill" style="${SET.driveOn ? "color:var(--green)" : ""}">${SET.driveOn ? t("driveOn") : t("driveOff")}</span></div>
@@ -337,6 +385,190 @@ function viewMore() {
     <button class="item" data-cars><span class="mid"><div>${t("carData")}</div><div class="ds">${t("carSrc")} · ${nModels} ${t("models")}, ${nVar} ${t("variants")}${CARS_META ? " · " + fmtDate(CARS_META) : ""}</div></span><span class="pill">${t("refresh")}</span></button>
   </div>
   <p class="hint">${t("about")} · <a href="privacy.html" style="text-decoration:underline">Privacy</a></p>`;
+}
+
+/* ---------- Alat: Renewal, Birthday, Banker, Laporan, Sumber lead ---------- */
+const dayDiff = (a, b) => Math.round((new Date(b + "T00:00:00") - new Date(a + "T00:00:00")) / 864e5);
+const isoOf = (y, md) => { if (md === "02-29" && !(y % 4 === 0 && (y % 100 !== 0 || y % 400 === 0))) md = "02-28"; return `${y}-${md}`; };
+const waLink = (phone, msg) => `https://wa.me/${waNum(phone)}?text=${encodeURIComponent(msg)}`;
+const msgT = (k, v) => { let s = (T[SET.msgLang || SET.lang] || T.ms)[k] || T.ms[k]; if (v) for (const x in v) s = s.replace("{" + x + "}", v[x]); return s; };
+const msgSeg = () => `<div class="card"><div class="row"><span class="lbl">${t("msgLang")}</span><span class="mut">${t("msgLangD")}</span></div><div class="seg">${[["ms", "Bahasa Melayu"], ["en", "English"]].map(([v, l]) => `<button class="${(SET.msgLang || SET.lang) === v ? "on" : ""}" data-set="msgLang" data-val="${v}">${l}</button>`).join("")}</div></div>`;
+const subHead = (title, sub) => `<button class="back" data-go="more">‹ ${t("back")}</button><h1>${title}</h1>${sub ? `<p class="sub">${sub}</p>` : ""}`;
+const whenTxt = n => n === 0 ? t("todayW") : n > 0 ? t("daysLeft", { n }) : t("daysAgo", { n: -n });
+const carTxt = c => [c.model ? carLabel(c) : "", c.plate].filter(Boolean).join(" ");
+
+// Renewal tahunan: ulang tahun tarikh register (atau tarikh renew yang diisi), dari 30 hari lepas hingga 60 hari akan datang.
+function renewList() {
+  const today = todayISO(), y0 = +today.slice(0, 4), out = [];
+  live().forEach(c => {
+    if (c.status === "lost") return;
+    const base = c.renewDate || c.registerDate; if (!base) return;
+    const md = base.slice(5, 10);
+    let cycle = "";
+    for (let y = y0 - 1; y <= y0 + 1; y++) { const d = isoOf(y, md); if (d > base && dayDiff(today, d) >= -30) { cycle = d; break; } }
+    if (c.renewDate && !cycle && dayDiff(today, c.renewDate) >= -30) cycle = c.renewDate;
+    if (!cycle || c.renewDone === cycle) return;
+    const days = dayDiff(today, cycle);
+    if (days <= 60) out.push({ c, cycle, days });
+  });
+  return out.sort((a, b) => a.days - b.days);
+}
+function viewRenewal() {
+  const list = renewList(), hasDate = live().some(c => c.registerDate || c.renewDate);
+  const row = x => { const c = x.c, msg = msgT("renewMsg", { name: c.name, car: carTxt(c) || "", date: fmtDate(x.cycle) }).replace("  ", " ");
+    return `<div class="item"><button class="av" data-open="${c.id}">${esc(initials(c.name))}</button><button class="mid" style="text-align:left" data-open="${c.id}"><div class="nm">${esc(c.name)}</div><div class="ds ${x.days < 0 ? "late" : ""}">${fmtDate(x.cycle)} · ${whenTxt(x.days)}${carTxt(c) ? " · " + esc(carTxt(c)) : ""}</div></button>
+    ${c.phone ? `<a class="wbtn" href="${esc(waLink(c.phone, msg))}" target="_blank" rel="noopener">${ICON.chat}${t("remindBtn")}</a>` : ""}<button class="ibtn solid" data-renewdone="${c.id}" data-cycle="${x.cycle}" aria-label="✓">${ICON.check}</button></div>`; };
+  const sec = (title, arr) => arr.length ? `<div class="h2">${title} <span class="mut">${arr.length}</span></div><div class="list">${arr.map(row).join("")}</div>` : "";
+  const late = list.filter(x => x.days < 0), d30 = list.filter(x => x.days >= 0 && x.days <= 30), d60 = list.filter(x => x.days > 30);
+  return `${subHead(t("tRenew"), t("renewHint"))}
+  ${msgSeg()}
+  <div class="grid3"><div class="card"><div class="num" style="color:var(--red)">${late.length}</div><div class="mut">${t("renewLate")}</div></div>
+  <div class="card"><div class="num" style="color:var(--amber)">${d30.length}</div><div class="mut">${t("renew30")}</div></div>
+  <div class="card"><div class="num">${d60.length}</div><div class="mut">${t("renew60")}</div></div></div>
+  ${sec(t("renewLate"), late)}${sec(t("renew30"), d30)}${sec(t("renew60"), d60)}
+  ${!list.length ? `<div class="empty">${hasDate ? t("renewNone") : t("renewNeed")}</div>` : ""}`;
+}
+
+// Birthday dari No. IC (tarikh lahir sahaja disimpan).
+function bdayList() {
+  const today = todayISO(), y0 = +today.slice(0, 4), out = [];
+  live().forEach(c => {
+    if (c.status === "lost" || !c.icDob) return;
+    const md = c.icDob.slice(5, 10);
+    let d = isoOf(y0, md); if (dayDiff(today, d) < 0) d = isoOf(y0 + 1, md);
+    const year = d.slice(0, 4); if (c.bdayWished === year) return;
+    const days = dayDiff(today, d);
+    if (days <= 62) out.push({ c, date: d, days, age: +year - +c.icDob.slice(0, 4) });
+  });
+  return out.sort((a, b) => a.days - b.days);
+}
+function viewBirthdays() {
+  const list = bdayList(), today = todayISO(), ym = today.slice(0, 7);
+  const nm = new Date(+today.slice(0, 4), +today.slice(5, 7), 1), nym = `${nm.getFullYear()}-${String(nm.getMonth() + 1).padStart(2, "0")}`;
+  const row = x => { const c = x.c, msg = msgT("bdayMsg", { name: c.name.split(" ")[0], sa: SET.name ? msgT("bdayFrom", { sa: SET.name }) : "" });
+    return `<div class="item"><button class="av" data-open="${c.id}">${esc(initials(c.name))}</button><button class="mid" style="text-align:left" data-open="${c.id}"><div class="nm">${esc(c.name)}</div><div class="ds">${+x.date.slice(8, 10)} ${MONTHS_FULL[+x.date.slice(5, 7) - 1]} · ${whenTxt(x.days)} · ${t("turns", { n: x.age })}</div></button>
+    ${c.phone ? `<a class="wbtn" href="${esc(waLink(c.phone, msg))}" target="_blank" rel="noopener">${ICON.chat}${t("wishBtn")}</a>` : ""}<button class="ibtn solid" data-bdaydone="${c.id}" data-year="${x.date.slice(0, 4)}" aria-label="✓">${ICON.check}</button></div>`; };
+  const sec = (title, arr) => arr.length ? `<div class="h2">${title} <span class="mut">${arr.length}</span></div><div class="list">${arr.map(row).join("")}</div>` : "";
+  const td = list.filter(x => x.days === 0), wk = list.filter(x => x.days > 0 && x.days <= 7);
+  const mo = list.filter(x => x.days > 7 && x.date.slice(0, 7) === ym), nx = list.filter(x => x.days > 7 && x.date.slice(0, 7) === nym);
+  const hasIc = live().some(c => c.icDob);
+  return `${subHead(t("tBday"), t("bdayHint"))}
+  ${msgSeg()}
+  ${sec(t("bdayToday"), td)}${sec(t("bdayWeek"), wk)}${sec(t("bdayMonth"), mo)}${sec(t("bdayNext"), nx)}
+  ${!td.length && !wk.length && !mo.length && !nx.length ? `<div class="empty">${hasIc ? t("bdayNone") : t("bdayNeed")}</div>` : ""}`;
+}
+
+// Keputusan bank bagi satu kes: lulus / tolak / menunggu.
+function bankOutcome(c, bank) {
+  if (c.bankApproved) return !bank || c.bankApproved === bank ? "ok" : "no";
+  return c.status === "lost" ? "no" : "wait";
+}
+const rateTxt = (ok, no) => ok + no ? `${ok}/${ok + no} · ${Math.round(ok / (ok + no) * 100)}%` : "—";
+function bankerStats(b) {
+  const cs = live().filter(c => c.bankerId === b.id);
+  const o = cs.map(c => bankOutcome(c, b.bank));
+  return { n: cs.length, ok: o.filter(x => x === "ok").length, no: o.filter(x => x === "no").length, wait: o.filter(x => x === "wait").length };
+}
+function viewBankers() {
+  const list = liveBankers();
+  const row = b => { const s = bankerStats(b);
+    return `<div class="item"><button class="av" data-banker="${b.id}">${esc(initials(b.name))}</button><button class="mid" style="text-align:left" data-banker="${b.id}"><div class="nm">${esc(b.name)}</div><div class="ds">${esc(b.bank || "")}${b.branch ? " · " + esc(b.branch) : ""} · ${t("cases", { n: s.n })}</div><div class="ds">${s.ok + s.no ? `${t("approved")} ${rateTxt(s.ok, s.no)}` : ""}${s.wait ? ` · ${s.wait} ${t("pendingW")}` : ""}</div></button>
+    ${b.phone ? `<a class="ibtn" href="https://wa.me/${waNum(b.phone)}" target="_blank" rel="noopener" aria-label="WhatsApp">${ICON.chat}</a><a class="ibtn" href="tel:+${waNum(b.phone)}" aria-label="${t("call")}">${ICON.phone}</a>` : ""}</div>`; };
+  return `${subHead(t("tBanker"), t("bankers", { n: list.length }))}
+  <button class="btn" data-addbanker>+ ${t("addBanker")}</button>
+  ${list.length ? `<div class="list" style="margin-top:12px">${list.map(row).join("")}</div>` : `<div class="empty">${t("noBanker")}</div>`}
+  <p class="hint">${t("approvalRule")}</p>`;
+}
+function bankerField(c) {
+  const list = liveBankers();
+  const opt = (v, l, cur) => `<option value="${esc(v)}" ${v === cur ? "selected" : ""}>${esc(l)}</option>`;
+  if (!list.length) return `<label class="f"><span>${t("fBanker")}</span><input name="banker" placeholder="${t("optional")}" value="${esc(c.banker || "")}"></label>`;
+  const legacy = c.banker && !c.bankerId;
+  return `<label class="f sel"><span>${t("fBanker")}</span><select name="bankerId">${opt("", legacy ? c.banker : t("chooseBanker"), c.bankerId || "")}${list.map(b => opt(b.id, b.name + (b.bank ? " · " + b.bank : ""), c.bankerId)).join("")}</select></label>`;
+}
+function openBankerForm(id) {
+  const b = id ? DB.bankers.find(x => x.id === id) : {};
+  if (id && !b) return;
+  SHEET = { mode: "banker", id };
+  const opt = (v, l, cur) => `<option value="${esc(v)}" ${v === cur ? "selected" : ""}>${esc(l)}</option>`;
+  const s = id ? bankerStats(b) : null;
+  const body = `
+  <div class="sec">${t("tBanker")}</div>
+  <div class="fg">
+    ${"contacts" in navigator && "select" in (navigator.contacts || {}) ? `<button type="button" class="cchip" style="margin:10px 14px" data-pickcontact>👤 ${t("pickContact")}</button>` : ""}
+    <label class="f"><span>${t("bName")}</span><input name="b_name" placeholder="${t("required")}" value="${esc(b.name || "")}" autocomplete="off"></label>
+    <label class="f sel"><span>${t("bBank")}</span><select name="b_bank">${opt("", t("choose"), b.bank || "")}${BANK_GROUPS.map(g => `<optgroup label="${esc(L(g))}">${g.list.map(x => opt(x, x, b.bank)).join("")}</optgroup>`).join("")}</select></label>
+    <div class="f2"><label class="f"><span>${t("bBranch")}</span><input name="b_branch" placeholder="${t("optional")}" value="${esc(b.branch || "")}"></label>
+      <label class="f"><span>${t("bPhone")}</span><input name="b_phone" type="tel" inputmode="tel" placeholder="012-345 6789" value="${esc(b.phone || "")}"></label></div>
+    <label class="f"><span>${t("bNote")}</span><textarea name="b_note" placeholder="${t("optional")}">${esc(b.note || "")}</textarea></label>
+  </div><p class="note">${t("bOnly")}</p>
+  ${s && s.n ? `<div class="card"><div class="row"><span class="lbl">${t("cases", { n: s.n })}</span><span class="mut">${s.ok} ${t("approved")} · ${s.no} ${t("rejected")} · ${s.wait} ${t("pendingW")}</span></div>
+    <div class="list" style="margin-top:8px">${live().filter(c => c.bankerId === id).map(custRow).join("")}</div></div>` : ""}
+  <button class="btn" data-savebanker>${t("save")}</button>
+  ${id ? `<button class="btn danger" data-delbanker="${id}">${t("del")}</button>` : ""}`;
+  openSheet(id ? t("editBanker") : t("newBanker"), body, { label: t("cancel"), fn: closeSheet }, { label: t("save"), fn: saveBanker });
+}
+function saveBanker() {
+  if (!SHEET || SHEET.mode !== "banker") return;
+  const f = $("#sheetBody"), v = n => (f.querySelector(`[name=${n}]`) || {}).value || "";
+  const name = properCase(v("b_name")); if (!name) { toast(t("needName")); return; }
+  let b = SHEET.id ? DB.bankers.find(x => x.id === SHEET.id) : null;
+  if (!b) { b = { id: uid(), createdAt: new Date().toISOString() }; DB.bankers.push(b); }
+  Object.assign(b, { name, bank: v("b_bank"), branch: v("b_branch").trim(), phone: v("b_phone").trim(), note: v("b_note").trim(), updatedAt: new Date().toISOString() });
+  DB.customers.forEach(c => { if (c.bankerId === b.id && c.banker !== name) { c.banker = name; touch(c); } });
+  saveDB(); toast(t("saved")); closeSheet();
+}
+
+// Laporan: tapis + salin CSV + kadar lulus ikut bank.
+function reportRows() {
+  return live().filter(c => (!RF.month || (c.createdAt || "").slice(0, 7) === RF.month) && (!RF.model || c.model === RF.model) && (!RF.status || c.status === RF.status)
+    && (!RF.source || c.source === RF.source) && (!RF.bank || (c.banks || []).includes(RF.bank)) && (!RF.approved || c.bankApproved === RF.approved))
+    .sort((a, b) => (b.createdAt || "").localeCompare(a.createdAt || ""));
+}
+function bankRates() {
+  const m = {};
+  live().forEach(c => {
+    if (c.payment === "cash") return;
+    const banks = [...new Set([...(c.banks || []), ...(c.bankApproved ? [c.bankApproved] : [])])];
+    banks.forEach(b => { const o = bankOutcome(c, b), r = m[b] = m[b] || { ok: 0, no: 0, wait: 0 }; r[o === "ok" ? "ok" : o === "no" ? "no" : "wait"]++; });
+  });
+  return Object.entries(m).sort((a, b) => (b[1].ok + b[1].no + b[1].wait) - (a[1].ok + a[1].no + a[1].wait));
+}
+function viewReports() {
+  const all = live(), rows = reportRows();
+  const opt = (v, l, cur) => `<option value="${esc(v)}" ${v === cur ? "selected" : ""}>${esc(l)}</option>`;
+  const months = [...new Set(all.map(c => (c.createdAt || "").slice(0, 7)).filter(Boolean))].sort().reverse();
+  const models = [...new Set(all.map(c => c.model).filter(Boolean))].sort();
+  const usedBanks = [...new Set(all.flatMap(c => [...(c.banks || []), c.bankApproved || ""]).filter(Boolean))];
+  const bankOpts = cur => BANKS.filter(b => usedBanks.includes(b)).concat(usedBanks.filter(b => !BANKS.includes(b))).map(b => opt(b, b, cur)).join("");
+  const sel = (k, label, allLabel, opts) => `<label class="f sel"><span>${label}</span><select data-rf="${k}">${opt("", allLabel, RF[k])}${opts}</select></label>`;
+  const active = Object.values(RF).some(Boolean);
+  const sub = c => [L(stat(c.status)), c.model ? carLabel(c) : "", c.payment === "cash" ? t("cash") : c.bankApproved ? t("approvedAt", { b: c.bankApproved }) : (c.banks || []).length ? t("submitN", { n: c.banks.length }) : ""].filter(Boolean).join(" · ");
+  const rates = bankRates();
+  return `${subHead(t("tReport"), t("rRecords", { a: rows.length, b: all.length }))}
+  <div class="fg">
+    <div class="f2">${sel("month", t("rMonth"), t("allMonths"), months.map(m => opt(m, `${MONTHS_FULL[+m.slice(5, 7) - 1]} ${m.slice(0, 4)}`, RF.month)).join(""))}${sel("model", t("rModel"), t("allModels"), models.map(m => opt(m, m, RF.model)).join(""))}</div>
+    <div class="f2">${sel("status", t("rStatus"), t("allStatus"), STATUS.map(s => opt(s.k, L(s), RF.status)).join(""))}${sel("source", t("rSource"), t("allSource"), SOURCES.map(s => opt(s[0], SET.lang === "en" ? s[2] : s[1], RF.source)).join(""))}</div>
+    <div class="f2">${sel("bank", t("rBank"), t("allBanks"), bankOpts(RF.bank))}${sel("approved", t("rApproved"), t("allBanks"), bankOpts(RF.approved))}</div>
+  </div>
+  <div class="grid2"><button class="btn" style="margin:0" data-rcsv ${rows.length ? "" : "disabled"}>${t("copyCsv")}</button><button class="btn danger" style="margin:0" data-rclear ${active ? "" : "disabled"}>${t("rClear")}</button></div>
+  ${rows.length ? `<div class="list" style="margin-top:12px">${rows.map(c => `<button class="item" data-open="${c.id}"><span class="av">${esc(initials(c.name))}</span><span class="mid"><div class="nm">${esc(c.name)}</div><div class="ds"><span class="dot" style="background:${STATUS_COLOR[stat(c.status).k]}"></span>${esc(sub(c))}</div></span>${ICON.chev}</button>`).join("")}</div>` : `<div class="empty">${t("noCust")}</div>`}
+  <div class="h2">${t("rateByBank")}</div>
+  <div class="card">${rates.length ? rates.map(([b, r]) => `<div class="bar"><span class="t" style="font-size:14px">${esc(b)}<div class="mut">${rateTxt(r.ok, r.no)}${r.wait ? ` · ${r.wait} ${t("pendingW")}` : ""}</div></span><div class="track"><div class="fill" style="width:${r.ok + r.no ? r.ok / (r.ok + r.no) * 100 : 0}%;background:var(--green)"></div></div></div>`).join("") : `<span class="mut">${t("noData")}</span>`}</div>
+  <p class="hint">${t("rateNote")} ${t("approvalRule")}</p>`;
+}
+
+// Sumber lead: jumlah lead dan kadar closing (Delivered), peratus selepas 5 lead.
+function viewSources() {
+  const all = live(), m = {};
+  all.forEach(c => { if (!c.source) return; const r = m[c.source] = m[c.source] || { n: 0, c: 0 }; r.n++; if (isClosed(c)) r.c++; });
+  const list = Object.entries(m).sort((a, b) => b[1].n - a[1].n || b[1].c - a[1].c);
+  const max = Math.max(1, ...list.map(x => x[1].n));
+  return `${subHead(t("tSource"), t("srcHint"))}
+  ${list.length ? `<div class="card">${list.map(([k, r]) => `<div class="srow"><div class="row"><span class="lbl">${esc(srcName(k) || k)}</span>${r.n >= 5 ? `<b style="color:var(--green)">${Math.round(r.c / r.n * 100)}%</b>` : `<span class="mut">${t("srcLow")}</span>`}</div>
+    <div class="mut">${r.n >= 5 ? t("srcRate", { c: r.c, n: r.n }) : t("srcLowD", { n: r.n })}</div>
+    <div class="track" style="margin-top:6px"><div class="fill" style="width:${r.n / max * 100}%"></div></div></div>`).join("")}</div>` : `<div class="empty">${t("noSource")}</div>`}
+  <p class="hint">${t("srcNote")}</p>`;
 }
 
 /* ---------- Sheet: butiran & borang ---------- */
@@ -380,7 +612,7 @@ function openDetail(id) {
   <div class="card">${kv(t("fBrand"), c.brand || "Toyota")}${kv(t("fModel"), c.model)}${kv(t("fVariant"), c.variant)}${kv(t("fColour"), c.colour)}${kv(t("fPlate"), c.plate)}</div>
   <div class="sec">${t("sale")}</div>
   <div class="card">${kv(t("fSource"), srcName(c.source))}${kv(t("followUp"), fmtDate(c.followUp))}${kv(t("fPay"), c.payment === "cash" ? t("cash") : c.payment === "loan" ? t("loan") : "")}
-    ${c.payment !== "cash" ? kv(t("fBanks"), banks) + kv(t("fApproved"), c.bankApproved) + kv(t("fBanker"), c.banker) + kv(t("fSubmit"), fmtDate(c.submitDate)) : ""}${kv(t("fRegister"), fmtDate(c.registerDate))}</div>
+    ${c.payment !== "cash" ? kv(t("fBanks"), banks) + kv(t("fApproved"), c.bankApproved) + kv(t("fBanker"), c.banker) + kv(t("fSubmit"), fmtDate(c.submitDate)) : ""}${kv(t("fRegister"), fmtDate(c.registerDate))}${c.renewDate ? kv(t("fRenew"), fmtDate(c.renewDate)) : ""}</div>
   <div class="sec">${t("personal")}</div>
   <div class="card">${kv(t("fIc"), c.icLast4 ? "•••• " + c.icLast4 : "")}${kv(t("birthday"), bday)}${kv(t("created"), fmtDate((c.createdAt || "").slice(0, 10)))}${kv(t("fNotes"), c.notes)}</div>
   ${isActive(c) ? `<button class="btn" data-done="${c.id}">✓ ${t("doneFollow")}</button>` : ""}
@@ -439,9 +671,10 @@ function formHTML(c) {
     ${c.payment !== "cash" ? `<div class="f" style="padding-bottom:0"><span>${t("fBanks")}</span></div>
     ${BANK_GROUPS.map(g => `<div class="mut" style="padding:8px 14px 0;font-size:12px">${L(g)}</div><div class="cchips" style="padding-top:6px">${g.list.map(b => `<button type="button" class="cchip ${(c.banks || []).includes(b) ? "on" : ""}" data-bank="${esc(b)}">${esc(b)}</button>`).join("")}</div>`).join("")}
     <div class="f2"><label class="f sel"><span>${t("fApproved")}</span><select name="bankApproved">${opt("", t("notFilled"), c.bankApproved || "")}${BANK_GROUPS.map(g => `<optgroup label="${esc(L(g))}">${g.list.map(b => opt(b, b, c.bankApproved)).join("")}</optgroup>`).join("")}${c.bankApproved && !BANKS.includes(c.bankApproved) ? opt(c.bankApproved, c.bankApproved, c.bankApproved) : ""}</select></label>
-      <label class="f"><span>${t("fBanker")}</span><input name="banker" placeholder="${t("optional")}" value="${esc(c.banker || "")}"></label></div>
+      ${bankerField(c)}</div>
     <label class="f"><span>${t("fSubmit")}</span><input name="submitDate" type="date" value="${esc(c.submitDate || "")}"></label>` : ""}
-    <label class="f"><span>${t("fRegister")}</span><input name="registerDate" type="date" value="${esc(c.registerDate || "")}"></label>
+    <div class="f2"><label class="f"><span>${t("fRegister")}</span><input name="registerDate" type="date" value="${esc(c.registerDate || "")}"></label>
+      <label class="f"><span>${t("fRenew")}</span><input name="renewDate" type="date" value="${esc(c.renewDate || "")}" title="${t("fRenewPh")}"></label></div>
     <label class="f"><span>${t("fNotes")}</span><textarea name="notes" placeholder="${t("notesPh")}">${esc(c.notes || "")}</textarea></label>
   </div>
   <button class="btn" data-saveform>${t("save")}</button>
@@ -460,6 +693,7 @@ function readForm() {
       }
       return;
     }
+    if (n === "bankerId") { const b = DB.bankers.find(x => x.id === el.value); const had = c.bankerId; c.bankerId = el.value; if (b) c.banker = b.name; else if (!el.value && had) c.banker = ""; return; }
     c[n] = n === "name" ? properCase(el.value) : el.value.trim();
   });
 }
@@ -505,7 +739,8 @@ async function syncNow(interactive, quiet) {
     if (fileId) { try { remote = await Drive.read(fileId); } catch (e) { if (/404/.test(e.message)) fileId = ""; else throw e; } }
     if (!fileId) { const f = await Drive.findFile(); if (f) { fileId = f.id; remote = await Drive.read(fileId); } }
     if (remote && Array.isArray(remote.customers)) DB.customers = merge(DB.customers, remote.customers);
-    const payload = { app: "Follow Up Cust", version: 1, updatedAt: new Date().toISOString(), customers: DB.customers };
+    if (remote && Array.isArray(remote.bankers)) DB.bankers = merge(DB.bankers, remote.bankers);
+    const payload = { app: "Follow Up Cust", version: 2, updatedAt: new Date().toISOString(), customers: DB.customers, bankers: DB.bankers };
     if (fileId) await Drive.update(fileId, payload); else fileId = (await Drive.create(payload)).id;
     SET.driveFileId = fileId; SET.lastSync = new Date().toISOString();
     if (!SET.driveEmail) SET.driveEmail = await Drive.email();
@@ -528,21 +763,22 @@ function download(name, text, type) {
   const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 2000);
 }
-function exportCSV() {
-  const cols = [["name", t("fName")], ["phone", t("fPhone")], ["status", t("fStatus")], ["brand", t("fBrand")], ["model", t("fModel")], ["variant", t("fVariant")], ["colour", t("fColour")], ["plate", t("fPlate")], ["source", t("fSource")], ["followUp", t("fNext")], ["payment", t("fPay")], ["banks", t("fBanks")], ["bankApproved", t("fApproved")], ["banker", t("fBanker")], ["submitDate", t("fSubmit")], ["registerDate", t("fRegister")], ["job", t("fJob")], ["docs", t("docs")], ["notes", t("fNotes")], ["createdAt", t("created")]];
+function exportCSV(rows) {
+  const cols = [["name", t("fName")], ["phone", t("fPhone")], ["status", t("fStatus")], ["brand", t("fBrand")], ["model", t("fModel")], ["variant", t("fVariant")], ["colour", t("fColour")], ["plate", t("fPlate")], ["source", t("fSource")], ["followUp", t("fNext")], ["payment", t("fPay")], ["banks", t("fBanks")], ["bankApproved", t("fApproved")], ["banker", t("fBanker")], ["submitDate", t("fSubmit")], ["registerDate", t("fRegister")], ["renewDate", t("fRenew")], ["job", t("fJob")], ["docs", t("docs")], ["notes", t("fNotes")], ["createdAt", t("created")]];
   const val = (c, k) => k === "status" ? L(stat(c.status)) : k === "source" ? srcName(c.source) : k === "job" ? L(jobOf(c.job)) : k === "banks" ? (c.banks || []).join(" / ") : k === "payment" ? (c.payment === "cash" ? t("cash") : t("loan")) : k === "docs" ? (c.job ? docCount(c).done + "/" + docCount(c).total : "") : k === "createdAt" ? (c.createdAt || "").slice(0, 10) : k === "brand" ? (c.brand || "Toyota") : (c[k] || "");
   const q = s => `"${String(s).replace(/"/g, '""')}"`;
-  const csv = "﻿" + [cols.map(c => q(c[1])).join(","), ...live().map(c => cols.map(([k]) => q(val(c, k))).join(","))].join("\r\n");
-  download(`Data Follow Up Customer ${todayISO()}.csv`, csv, "text/csv");
+  const csv = "﻿" + [cols.map(c => q(c[1])).join(","), ...(rows || live()).map(c => cols.map(([k]) => q(val(c, k))).join(","))].join("\r\n");
+  download(`${rows ? "Laporan" : "Data"} Follow Up Customer ${todayISO()}.csv`, csv, "text/csv");
 }
-function exportJSON() { download(`Data Follow Up Customer ${todayISO()}.json`, JSON.stringify({ app: "Follow Up Cust", version: 1, customers: DB.customers }, null, 1), "application/json"); }
+function exportJSON() { download(`Data Follow Up Customer ${todayISO()}.json`, JSON.stringify({ app: "Follow Up Cust", version: 2, customers: DB.customers, bankers: DB.bankers }, null, 1), "application/json"); }
 function importJSON(file) {
   const r = new FileReader();
   r.onload = () => {
     try {
       const j = JSON.parse(r.result), arr = Array.isArray(j) ? j : j.customers;
       if (!Array.isArray(arr)) throw new Error("format");
-      const before = live().length; DB.customers = merge(DB.customers, arr.filter(c => c && c.id)); saveDB();
+      const before = live().length; DB.customers = merge(DB.customers, arr.filter(c => c && c.id));
+      if (Array.isArray(j.bankers)) DB.bankers = merge(DB.bankers, j.bankers.filter(b => b && b.id)); saveDB();
       toast(t("imported", { n: Math.max(0, live().length - before) || arr.length })); render();
     } catch (e) { toast("⚠ " + e.message); }
   };
@@ -588,6 +824,15 @@ document.addEventListener("click", e => {
   if (d.sync !== undefined || d.reconnect !== undefined) return syncNow(true);
   if (d.signout !== undefined) { Drive.signOut(); SET.driveOn = false; SET.driveFileId = ""; SET.driveEmail = ""; SET.lastSync = ""; saveSet(); return render(); }
   if (d.csv !== undefined) return exportCSV();
+  if (d.rcsv !== undefined) return exportCSV(reportRows());
+  if (d.rclear !== undefined) { RF = { month: "", model: "", status: "", source: "", bank: "", approved: "" }; return render(); }
+  if (d.renewdone) { const c = DB.customers.find(x => x.id === d.renewdone); c.renewDone = d.cycle; log(c, t("renewDoneT")); touch(c); saveDB(); toast(t("renewDoneT")); return render(); }
+  if (d.bdaydone) { const c = DB.customers.find(x => x.id === d.bdaydone); c.bdayWished = d.year; log(c, t("bdayDoneT")); touch(c); saveDB(); toast(t("bdayDoneT")); return render(); }
+  if (d.addbanker !== undefined) return openBankerForm(null);
+  if (d.banker) return openBankerForm(d.banker);
+  if (d.savebanker !== undefined) return saveBanker();
+  if (d.pickcontact !== undefined) { navigator.contacts.select(["name", "tel"], { multiple: false }).then(([p]) => { if (!p) return; const f = $("#sheetBody"); if (p.name && p.name[0]) f.querySelector("[name=b_name]").value = properCase(p.name[0]); if (p.tel && p.tel[0]) f.querySelector("[name=b_phone]").value = p.tel[0].replace(/\s/g, "").replace(/^\+?60/, "0"); }).catch(() => {}); return; }
+  if (d.delbanker) { if (!confirm(t("delBankerAsk"))) return; const b = DB.bankers.find(x => x.id === d.delbanker); Object.keys(b).forEach(k => { if (k !== "id") delete b[k]; }); b.deleted = true; b.updatedAt = new Date().toISOString(); saveDB(); toast(t("deleted")); return closeSheet(); }
   if (d.json !== undefined) return exportJSON();
   if (d.cars !== undefined) return refreshCars(true);
 });
@@ -597,6 +842,8 @@ document.addEventListener("change", e => {
   if (el.id === "saName") { SET.name = el.value.trim(); saveSet(); return; }
   if (SHEET && SHEET.mode === "form" && el.name === "name") { el.value = properCase(el.value); return; }
   if (el.id === "saTarget") { SET.target = Math.max(1, +el.value || 6); saveSet(); return; }
+  if (el.dataset.rf) { RF[el.dataset.rf] = el.value; return render(); }
+  if (SHEET && SHEET.mode === "form" && el.name === "bankerId") { readForm(); return rerenderForm(); }
   if (SHEET && SHEET.mode === "form" && ["brandSel", "model", "variant", "payment", "colour"].includes(el.name)) {
     readForm();
     const c = SHEET.c;
@@ -619,7 +866,7 @@ setInterval(autoPull, 60000);
 
 /* ---------- Mula ---------- */
 const h = location.hash.slice(1);
-if (["home", "customers", "followup", "more"].includes(h)) TAB = h;
+if (["home", "customers", "followup", "more", ...SUBS].includes(h)) TAB = h;
 if (!SET._langSet) { SET.lang = (navigator.language || "").toLowerCase().startsWith("ms") ? "ms" : SET.lang; SET._langSet = true; saveSet(); }
 render();
 if (!CARS_META || CARS_META < todayISO()) refreshCars(false).then(() => { if (!SHEET) render(); });
