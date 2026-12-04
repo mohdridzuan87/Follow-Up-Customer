@@ -31,7 +31,7 @@ const T = {
     more: "Lagi", newCust: "Customer baru", editCust: "Edit customer", cancel: "Batal", save: "Simpan", close: "Tutup", edit: "Edit",
     secCust: "Maklumat customer", fName: "Nama penuh", required: "Wajib", fPhone: "No. telefon", fIc: "No. IC / Passport", ic12: "900101-14-5678",
     fJob: "Jenis pekerjaan", notChosen: "Belum pilih", icNote: "IC Malaysia: tarikh lahir diambil automatik untuk birthday. Warga asing: isi no. passport.",
-    secCar: "Kereta", fBrand: "Jenama", otherBrand: "Jenama lain…", fModel: "Model", fVariant: "Variant", fColour: "Warna", optional: "Pilihan",
+    secCar: "Kereta", fBrand: "Jenama", typeOrPick: "Taip atau pilih", otherBrand: "Jenama lain…", fModel: "Model", fVariant: "Variant", fColour: "Warna", optional: "Pilihan",
     fPlate: "No. plat", secSale: "Jualan", fStatus: "Status", fSource: "Sumber lead", choose: "Pilih", fNext: "Follow up seterusnya",
     fPay: "Bayaran", loan: "Pinjaman bank", cash: "Tunai", fBanks: "Bank submit", fApproved: "Bank lulus", fBanker: "Banker",
     fSubmit: "Submit ke bank", fRegister: "Register", fNotes: "Catatan", notesPh: "Contoh: tunggu slip gaji", del: "Padam customer",
@@ -104,7 +104,7 @@ secTools: "Alat", tRenew: "Renewal roadtax & insurance", tRenewD: "Peringatan ta
     more: "More", newCust: "New customer", editCust: "Edit customer", cancel: "Cancel", save: "Save", close: "Close", edit: "Edit",
     secCust: "Customer details", fName: "Full name", required: "Required", fPhone: "Phone no.", fIc: "IC / Passport no.", ic12: "900101-14-5678",
     fJob: "Employment type", notChosen: "Not chosen", icNote: "Malaysian IC: date of birth is taken automatically for birthdays. Foreigners: enter the passport no.",
-    secCar: "Car", fBrand: "Brand", otherBrand: "Other brand…", fModel: "Model", fVariant: "Variant", fColour: "Colour", optional: "Optional",
+    secCar: "Car", fBrand: "Brand", typeOrPick: "Type or pick", otherBrand: "Other brand…", fModel: "Model", fVariant: "Variant", fColour: "Colour", optional: "Optional",
     fPlate: "Plate no.", secSale: "Sale", fStatus: "Status", fSource: "Lead source", choose: "Choose", fNext: "Next follow up",
     fPay: "Payment", loan: "Bank loan", cash: "Cash", fBanks: "Banks submitted", fApproved: "Bank approved", fBanker: "Banker",
     fSubmit: "Submitted to bank", fRegister: "Register", fNotes: "Notes", notesPh: "Example: waiting for payslip", del: "Delete customer",
@@ -190,6 +190,7 @@ const BANK_GROUPS = [
   { ms: "Pembiaya kereta", en: "Car financing", list: ["Toyota Capital", "Toyota Capital Islamic"] }
 ];
 const BANKS = BANK_GROUPS.flatMap(g => g.list);
+const CAR_BRANDS = ["Toyota", "Lexus", "Perodua", "Proton", "Honda", "Nissan", "Mazda", "Mitsubishi", "Isuzu", "Hyundai", "Kia", "BYD", "Chery", "Geely", "Ford", "Subaru", "Suzuki", "Volkswagen", "Mercedes-Benz", "BMW", "Audi", "Volvo", "Tesla"];
 
 /* ---------- Simpanan ---------- */
 const LS = { data: "fuc.data", set: "fuc.settings", cars: "fuc.cars" };
@@ -551,7 +552,7 @@ function saveBanker() {
   if (!b) { b = { id: uid(), createdAt: new Date().toISOString() }; DB.bankers.push(b); }
   Object.assign(b, { name, bank: v("b_bank"), branch: v("b_branch").trim(), phone: v("b_phone").trim(), note: v("b_note").trim(), updatedAt: new Date().toISOString() });
   DB.customers.forEach(c => { if (c.bankerId === b.id && c.banker !== name) { c.banker = name; touch(c); } });
-  saveDB(); toast(t("saved")); closeSheet();
+  saveDB(); syncAfterSave(); toast(t("saved")); closeSheet();
 }
 
 // Laporan: tapis + salin CSV + kadar lulus ikut bank.
@@ -774,8 +775,10 @@ function openDetail(id) {
 }
 
 function carOpts(c) {
-  const m = CARS.find(x => x.name === c.model) || null;
-  const g = m && m.grades.find(x => x.name === c.variant) || null;
+  const lc = s => String(s || "").trim().toLowerCase();
+  const isT = /^toyota$/i.test((c.brand || "Toyota").trim());
+  const m = isT && CARS.find(x => lc(x.name) === lc(c.model)) || null;
+  const g = m && m.grades.find(x => lc(x.name) === lc(c.variant) || lc(x.name) === lc(m.name + " " + c.variant)) || null;
   return { m, g };
 }
 function openForm(id) {
@@ -786,13 +789,14 @@ function openForm(id) {
   openSheet(ex ? t("editCust") : t("newCust"), formHTML(c), { label: t("cancel"), fn: () => ex ? openDetail(ex.id) : closeSheet() }, { label: t("save"), fn: saveForm });
 }
 function formHTML(c) {
-  const isT = (c.brand || "Toyota") === "Toyota";
+  // Wan 4 Dec: jenama, model, variant, warna boleh ditaip sendiri; senarai loan calculator jadi cadangan sahaja.
   const { m, g } = carOpts(c);
   const opt = (v, l, cur) => `<option value="${esc(v)}" ${v === cur ? "selected" : ""}>${esc(l)}</option>`;
-  const models = CARS.map(x => opt(x.name, x.name, c.model)).join("") + (c.model && !m && isT ? opt(c.model, c.model, c.model) : "");
+  const dl = (id, list) => `<datalist id="${id}">${list.map(([v, l]) => `<option value="${esc(v)}">${l && l !== v ? esc(l) : ""}</option>`).join("")}</datalist>`;
+  const isT = /^toyota$/i.test((c.brand || "Toyota").trim());
   const short = n => (m && n.startsWith(m.name + " ") ? n.slice(m.name.length + 1) : n);
-  const grades = (m ? m.grades.map(x => opt(x.name, short(x.name), c.variant)).join("") : "") + (c.variant && !g ? opt(c.variant, c.variant, c.variant) : "");
   const colours = g && g.colours.length ? g.colours : [];
+  const typeHint = t("typeOrPick");
   return `
   <div class="sec">${t("secCust")}</div>
   <div class="fg">
@@ -803,13 +807,12 @@ function formHTML(c) {
   </div><p class="note">${t("icNote")}</p>
   <div class="sec">${t("secCar")}</div>
   <div class="fg">
-    <div class="f2"><label class="f sel"><span>${t("fBrand")}</span><select name="brandSel">${opt("Toyota", "Toyota", isT ? "Toyota" : "")}${opt("__other", t("otherBrand"), isT ? "" : "__other")}</select></label>
-      ${isT ? `<label class="f sel"><span>${t("fModel")}</span><select name="model">${models}</select></label>` : `<label class="f"><span>${t("fBrand")}</span><input name="brand" value="${esc(c.brand || "")}" placeholder="Honda, Proton…"></label>`}</div>
-    ${isT ? `<label class="f sel"><span>${t("fVariant")}</span><select name="variant">${grades}</select></label>
-      <label class="f ${colours.length ? "sel" : ""}"><span>${t("fColour")}</span>${colours.length ? `<select name="colour">${opt("", t("optional"), c.colour || "")}${colours.map(x => opt(x[0], x[0], c.colour)).join("")}${c.colour && !colours.some(x => x[0] === c.colour) ? opt(c.colour, c.colour, c.colour) : ""}</select>` : `<input name="colour" placeholder="${t("optional")}" value="${esc(c.colour || "")}">`}</label>
-      ${colours.length ? `<div class="cchips">${colours.map(x => `<button type="button" class="cchip ${x[0] === c.colour ? "on" : ""}" data-colour="${esc(x[0])}"><span class="sw" style="background:${esc(x[1])}"></span>${esc(x[0])}</button>`).join("")}</div>` : ""}`
-    : `<div class="f2"><label class="f"><span>${t("fModel")}</span><input name="model" value="${esc(c.model || "")}"></label><label class="f"><span>${t("fVariant")}</span><input name="variant" value="${esc(c.variant || "")}" placeholder="${t("optional")}"></label></div>
-      <label class="f"><span>${t("fColour")}</span><input name="colour" placeholder="${t("optional")}" value="${esc(c.colour || "")}"></label>`}
+    <div class="f2"><label class="f"><span>${t("fBrand")}</span><input name="brand" list="dlBrand" value="${esc(c.brand || "")}" placeholder="Toyota" autocomplete="off"></label>
+      <label class="f"><span>${t("fModel")}</span><input name="model" list="dlModel" value="${esc(c.model || "")}" placeholder="${typeHint}" autocomplete="off"></label></div>
+    <label class="f"><span>${t("fVariant")}</span><input name="variant" list="dlVar" value="${esc(c.variant || "")}" placeholder="${typeHint}" autocomplete="off"></label>
+    <label class="f"><span>${t("fColour")}</span><input name="colour" list="dlCol" value="${esc(c.colour || "")}" placeholder="${typeHint}" autocomplete="off"></label>
+    ${colours.length ? `<div class="cchips">${colours.map(x => `<button type="button" class="cchip ${x[0] === c.colour ? "on" : ""}" data-colour="${esc(x[0])}"><span class="sw" style="background:${esc(x[1])}"></span>${esc(x[0])}</button>`).join("")}</div>` : ""}
+    ${dl("dlBrand", CAR_BRANDS.map(b => [b]))}${dl("dlModel", isT ? CARS.map(x => [x.name]) : [])}${dl("dlVar", m ? m.grades.map(x => [x.name, short(x.name)]) : [])}${dl("dlCol", colours.map(x => [x[0]]))}
     <label class="f"><span>${t("fPlate")}</span><input name="plate" placeholder="${t("optional")}" value="${esc(c.plate || "")}" autocapitalize="characters"></label>
   </div>
   <div class="sec">${t("secSale")}</div>
@@ -837,7 +840,7 @@ function readForm() {
   const c = SHEET.c, f = $("#sheetBody");
   f.querySelectorAll("input[name],select[name],textarea[name]").forEach(el => {
     const n = el.name;
-    if (n === "brandSel") { c.brand = el.value === "Toyota" ? "Toyota" : (c.brand && c.brand !== "Toyota" ? c.brand : ""); return; }
+    if (n === "brand") { const v = el.value.trim().replace(/\s+/g, " "); c.brand = !v || /^toyota$/i.test(v) ? "Toyota" : v; return; }
     if (n === "ic") {
       // Wan 4 Dec: simpan & papar penuh; IC Malaysia (12 digit) atau passport warga asing (apa-apa format)
       const v = el.value.trim().toUpperCase().replace(/\s+/g, " ");
@@ -872,12 +875,21 @@ function saveForm() {
   } else {
     markDelivered(c); c.id = uid(); c.createdAt = now; c.updatedAt = now; log(c, t("logCreated")); DB.customers.push(c);
   }
-  saveDB(); toast(t("saved")); openDetail(c.id);
+  saveDB(); syncAfterSave(); toast(t("saved")); openDetail(c.id);
 }
 
 /* ---------- Sync Google Drive ---------- */
 let syncTimer = null, syncing = false, syncState = "";
 function scheduleSync() { if (!SET.driveOn) return; clearTimeout(syncTimer); syncTimer = setTimeout(() => syncNow(false), 2500); }
+// Wan 4 Dec: sync terus selepas tekan Simpan dan selepas tukar status (tidak tunggu 2.5 s).
+// Jika sync sedang berjalan, sync sekali lagi sebaik ia selesai supaya perubahan terbaru tidak tertinggal.
+let syncAgain = false;
+function syncAfterSave() {
+  if (!SET.driveOn) return;
+  clearTimeout(syncTimer);
+  if (syncing) { syncAgain = true; return; }
+  syncNow(false);
+}
 function merge(a, b) {
   const m = new Map();
   [...(a || []), ...(b || [])].forEach(c => { const o = m.get(c.id); if (!o || (c.updatedAt || "") > (o.updatedAt || "")) m.set(c.id, c); });
@@ -926,7 +938,7 @@ async function syncNow(interactive, quiet) {
   } catch (e) {
     syncState = e.message === "NEED_SIGNIN" ? "" : "err";
     if (interactive) toast(e.message === "NO_CLIENT_ID" ? t("noClientId") : /REMOTE_UNREADABLE|MERGE_GUARD/.test(e.message) ? t("syncSafe") : t("syncErr") + e.message);
-  } finally { syncing = false; if (!SHEET) render(); else updateSyncDot(); }
+  } finally { syncing = false; if (!SHEET) render(); else updateSyncDot(); if (syncAgain) { syncAgain = false; setTimeout(() => syncNow(false), 200); } }
 }
 async function signIn() {
   SET.driveOn = true; saveSet();
@@ -977,7 +989,7 @@ document.addEventListener("click", e => {
   if (d.done) { markFollowed(d.done); if (SHEET && SHEET.mode === "detail") openDetail(SHEET.id); else render(); return; }
   if (d.edit) return openForm(d.edit);
   if (d.status && SHEET && SHEET.mode === "detail") {
-    const c = DB.customers.find(x => x.id === SHEET.id); if (c.status !== d.status) { c.status = d.status; log(c, t("logStatus", { s: L(stat(c.status)) })); markDelivered(c); touch(c); saveDB(); }
+    const c = DB.customers.find(x => x.id === SHEET.id); if (c.status !== d.status) { c.status = d.status; log(c, t("logStatus", { s: L(stat(c.status)) })); markDelivered(c); touch(c); saveDB(); syncAfterSave(); }
     return openDetail(c.id);
   }
   if (d.doc && SHEET && SHEET.mode === "detail") {
@@ -1027,13 +1039,19 @@ document.addEventListener("change", e => {
   if (el.dataset.rf) { RF[el.dataset.rf] = el.value; return render(); }
   if (el.id === "notifHour") { SET.notifHour = +el.value; saveSet(); writeReminders(); return; }
   if (SHEET && SHEET.mode === "form" && el.name === "bankerId") { readForm(); return rerenderForm(); }
-  if (SHEET && SHEET.mode === "form" && ["brandSel", "model", "variant", "payment", "colour"].includes(el.name)) {
+  if (SHEET && SHEET.mode === "form" && ["brand", "model", "variant", "payment", "colour"].includes(el.name)) {
     readForm();
     const c = SHEET.c;
-    if (el.name === "brandSel" && el.value === "Toyota") { c.brand = "Toyota"; if (!CARS.some(x => x.name === c.model) && CARS[0]) { c.model = CARS[0].name; c.variant = CARS[0].grades[0].name; c.colour = ""; } }
-    if (el.name === "brandSel" && el.value !== "Toyota") { c.brand = ""; c.model = ""; c.variant = ""; c.colour = ""; }
-    if (el.name === "model") { const m = CARS.find(x => x.name === c.model); c.variant = m ? m.grades[0].name : ""; c.colour = ""; }
-    if (el.name === "variant") { const { g } = carOpts(c); if (g && !g.colours.some(x => x[0] === c.colour)) c.colour = ""; }
+    // Senarai hanya cadangan: teks yang ditaip sendiri kekal. Padanan dengan senarai dibetulkan ejaannya,
+    // dan variant/warna dari senarai lama dikosongkan bila tidak sepadan lagi.
+    const knownGrade = v => CARS.some(x => x.grades.some(gr => gr.name === v));
+    const knownColour = v => CARS.some(x => x.grades.some(gr => gr.colours.some(k => k[0] === v)));
+    const { m, g } = carOpts(c);
+    if (el.name === "model" && m) { c.model = m.name; if (!c.variant || (knownGrade(c.variant) && !m.grades.some(x => x.name === c.variant))) c.variant = m.grades[0].name; }
+    if (el.name === "variant" && g) c.variant = g.name;
+    const g2 = carOpts(c).g;
+    if (["brand", "model", "variant"].includes(el.name) && c.colour && knownColour(c.colour) && !(g2 && g2.colours.some(x => x[0] === c.colour))) c.colour = "";
+    if (el.name === "colour" && g2) { const k = g2.colours.find(x => x[0].toLowerCase() === c.colour.toLowerCase()); if (k) c.colour = k[0]; }
     rerenderForm();
   }
 });
