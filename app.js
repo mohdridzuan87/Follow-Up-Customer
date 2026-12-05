@@ -181,7 +181,7 @@ const PIPE = [...STATUS.slice(0, 3), ALLOCING, ALLOC, ...STATUS.slice(3)];
 const carOn = c => c.status === "lou" || c.status === "agree";
 const carPill = c => !carOn(c) ? "" : c.allocated ? `<span class="pill alloc">${L(ALLOC)}</span>` : c.allocating ? `<span class="pill allocing">${L(ALLOCING)}</span>` : "";
 const inStat = (c, k) => k === "allocated" ? carOn(c) && !!c.allocated : k === "allocating" ? carOn(c) && !!c.allocating : c.status === k;
-const STATUS_COLOR = { prospect: "#8e8e93", pdoc: "#ffcc00", pproc: "#ff9500", lou: "#af52de", allocated: "#25d366", allocating: "#ff9f0a", agree: "#5856d6", deliver: "#34c759", disburse: "#30b0c7", rejected: "#ff2d55", lost: "#ff3b30" }; // warna sistem Apple
+const STATUS_COLOR = { prospect: "#8e8e93", pdoc: "#ffcc00", pproc: "#ff9500", lou: "#af52de", allocated: "#25d366", allocating: "#b3122a", agree: "#5856d6", deliver: "#34c759", disburse: "#30b0c7", rejected: "#ff2d55", lost: "#ff3b30" }; // warna sistem Apple
 const JOBS = [
   { k: "salary", ms: "Makan gaji", en: "Salaried" },
   { k: "business", ms: "Berniaga", en: "Self-employed" },
