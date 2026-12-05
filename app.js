@@ -235,7 +235,13 @@ let SET = Object.assign({ lang: "en", theme: "auto", name: "", target: 6, driveO
 // Masa notifikasi: minit sejak tengah malam, lalai 09:30. Pelayan semak sejam sekali pada minit :30, jadi hanya :30 ditawarkan. Tetapan lama (jam) dipindahkan ke jam:30.
 if (SET.notifMin == null) SET.notifMin = (SET.notifHour && SET.notifHour !== 9 ? SET.notifHour : 9) * 60 + 30;
 const NOTIF_GAP = 360, NOTIF_LAST = 1290; // kali kedua: 6 jam selepas kali pertama, tidak lewat 21:30
-let CARS = (load(LS.cars, null) || {}).cars || window.CARS_FALLBACK || [];
+// Hiace ada 2 model (Wan 5 Dis): P/Van dan SLWB. Senarai loan calculator hanya ada Panel Van, jadi SLWB ditambah di sini (kekal selepas muat semula senarai).
+const withExtras = list => {
+  const h = (list || []).find(m => m.id === "hiace" || m.name === "Hiace");
+  if (h && !h.grades.some(g => /SLWB/i.test(g.name))) { const pv = h.grades[0] || {}; h.grades.push({ name: "Hiace SLWB 2.8 Turbo Diesel", fuel: "Diesel", colours: pv.colours || [] }); }
+  return list;
+};
+let CARS = withExtras((load(LS.cars, null) || {}).cars || window.CARS_FALLBACK || []);
 let CARS_META = (load(LS.cars, null) || {}).at || "";
 const saveSet = () => localStorage.setItem(LS.set, JSON.stringify(SET));
 const saveDB = (sync = true) => { DB.updatedAt = new Date().toISOString(); localStorage.setItem(LS.data, JSON.stringify(DB)); if (sync) scheduleSync(); queueReminders(); };
@@ -276,7 +282,7 @@ async function refreshCars(manual) {
     window.CARS = saved;
     const col = (await (await fetch(base + "colours.json?v=" + Date.now())).json()).byGrade || {};
     if (!Array.isArray(src) || !src.length) throw new Error("no cars");
-    CARS = src.map(c => ({ id: c.id, name: c.name, type: c.type, grades: c.grades.map(([g, fuel]) => ({ name: g, fuel, colours: ((col[g] || col[alias[g]] || {}).colours || []).map(x => [x.name, x.hex]) })) }));
+    CARS = withExtras(src.map(c => ({ id: c.id, name: c.name, type: c.type, grades: c.grades.map(([g, fuel]) => ({ name: g, fuel, colours: ((col[g] || col[alias[g]] || {}).colours || []).map(x => [x.name, x.hex]) })) })));
     CARS_META = todayISO();
     localStorage.setItem(LS.cars, JSON.stringify({ at: CARS_META, cars: CARS }));
     if (manual) { toast(t("carsUpdated")); render(); }
@@ -376,7 +382,7 @@ function driveBanner() {
 /* ---------- Customer ---------- */
 // Nama variant ringkas untuk senarai (Wan 5 Dis): hanya bahagian yang membezakan variant dalam satu model (Vios: E, G, HEV, HEV GRS; Hilux: 2.4V, 2.4E AT, 2.4E MT, 2.8 Rogue, 2.8 GRS, 2.4 Single Cab).
 // Variant di luar jadual: buang Double Cab / Panel Van dan 1.5 pada Vios.
-const SHORT_VAR = {"Vios 1.5E AT":"Vios E","Vios 1.5G AT":"Vios G","Vios 1.5 HEV AT":"Vios HEV","Vios 1.5 HEV GR Sport":"Vios HEV GRS","Yaris 1.5E AT":"Yaris E","Yaris 1.5G AT":"Yaris G","Old Yaris 1.5E AT":"Old Yaris E","Old Yaris 1.5G AT":"Old Yaris G","Yaris Cross 1.5S":"Yaris Cross S","Yaris Cross 1.5S HEV":"Yaris Cross S HEV","Corolla 1.8G":"Corolla 1.8G","Corolla GR Sport":"Corolla GRS","Corolla Cross 1.8V AT":"Corolla Cross 1.8V","Corolla Cross HEV":"Corolla Cross HEV","Corolla Cross HEV GR Sport":"Corolla Cross HEV GRS","Camry 2.5V AT":"Camry 2.5V","Camry 2.5 HEV":"Camry HEV","Veloz 1.5 AT":"Veloz","Innova Zenix 2.0V":"Innova Zenix 2.0V","Innova Zenix 2.0 HEV":"Innova Zenix HEV","Fortuner 2.4 AT 4WD":"Fortuner 2.4","Fortuner 2.7 SRZ AT 4WD":"Fortuner 2.7 SRZ","Fortuner 2.8 VRZ AT 4WD":"Fortuner 2.8 VRZ","Hilux Single Cab 2.4 MT 4WD":"Hilux 2.4 Single Cab","Hilux Double Cab 2.4E MT 4WD":"Hilux 2.4E MT","Hilux Double Cab 2.4E AT 4WD":"Hilux 2.4E AT","Hilux Double Cab 2.4V AT 4WD":"Hilux 2.4V","Hilux Double Cab 2.8 Rogue AT 4WD":"Hilux 2.8 Rogue","Hilux GR Sport 2.8 AT 4WD":"Hilux 2.8 GRS","Hiace Panel Van 3.0 Turbo Diesel":"Hiace","Harrier 2.5 HEV":"Harrier","Alphard 2.4T Executive Lounge":"Alphard","Vellfire 2.5":"Vellfire","Vellfire 2.5 HEV Executive Lounge":"Vellfire HEV"};
+const SHORT_VAR = {"Vios 1.5E AT":"Vios E","Vios 1.5G AT":"Vios G","Vios 1.5 HEV AT":"Vios HEV","Vios 1.5 HEV GR Sport":"Vios HEV GRS","Yaris 1.5E AT":"Yaris E","Yaris 1.5G AT":"Yaris G","Old Yaris 1.5E AT":"Old Yaris E","Old Yaris 1.5G AT":"Old Yaris G","Yaris Cross 1.5S":"Yaris Cross S","Yaris Cross 1.5S HEV":"Yaris Cross S HEV","Corolla 1.8G":"Corolla 1.8G","Corolla GR Sport":"Corolla GRS","Corolla Cross 1.8V AT":"Corolla Cross 1.8V","Corolla Cross HEV":"Corolla Cross HEV","Corolla Cross HEV GR Sport":"Corolla Cross HEV GRS","Camry 2.5V AT":"Camry 2.5V","Camry 2.5 HEV":"Camry HEV","Veloz 1.5 AT":"Veloz","Innova Zenix 2.0V":"Innova Zenix 2.0V","Innova Zenix 2.0 HEV":"Innova Zenix HEV","Fortuner 2.4 AT 4WD":"Fortuner 2.4","Fortuner 2.7 SRZ AT 4WD":"Fortuner 2.7 SRZ","Fortuner 2.8 VRZ AT 4WD":"Fortuner 2.8 VRZ","Hilux Single Cab 2.4 MT 4WD":"Hilux 2.4 Single Cab","Hilux Double Cab 2.4E MT 4WD":"Hilux 2.4E MT","Hilux Double Cab 2.4E AT 4WD":"Hilux 2.4E AT","Hilux Double Cab 2.4V AT 4WD":"Hilux 2.4V","Hilux Double Cab 2.8 Rogue AT 4WD":"Hilux 2.8 Rogue","Hilux GR Sport 2.8 AT 4WD":"Hilux 2.8 GRS","Hiace Panel Van 3.0 Turbo Diesel":"Hiace 3.0 P/Van","Hiace SLWB 2.8 Turbo Diesel":"Hiace SLWB 2.8","Harrier 2.5 HEV":"Harrier","Alphard 2.4T Executive Lounge":"Alphard","Vellfire 2.5":"Vellfire","Vellfire 2.5 HEV Executive Lounge":"Vellfire HEV"};
 const shortVar = c => { const v = (c.variant || c.model || "").trim(); return SHORT_VAR[v] || v.replace(/\bDouble Cab\s+/i, "").replace(/\bPanel Van\s+/i, "").replace(/^Vios 1\.5\s?/i, "Vios ").replace(/\s+/g, " ").trim(); };
 function custRow(c) {
   const d = docCount(c), st = stat(c.status);
