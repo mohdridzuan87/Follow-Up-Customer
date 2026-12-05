@@ -408,7 +408,7 @@ function viewMore() {
     <div class="row"><div class="lbl">☁ ${t("secDrive")}</div><span class="pill" style="${connected ? "color:var(--green)" : SET.driveOn ? "color:var(--amber)" : ""}">${connected ? t("driveOn") : SET.driveOn ? t("drivePaused") : t("driveOff")}</span></div>
     <p class="mut" style="margin:6px 0 0">${t("driveD")}<b>${esc(Drive.fileName())}</b></p>
     <p class="mut" style="margin:6px 0 0">${t("driveRestore")}</p>
-    ${SET.driveOn ? `<p class="mut" style="margin:6px 0 0">${esc(SET.driveEmail)}${Drive.canRefresh() ? " · " + t("keyOn") : ""}${SET.lastSync ? " · " + t("lastSync") + ": " + new Date(SET.lastSync).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : ""}</p>` : ""}
+    ${SET.driveOn ? `<p class="mut" style="margin:6px 0 0">${esc(SET.driveEmail)}${Drive.canRefresh() ? " · " + t("keyOn") : ""}${SET.lastSync ? " · <b>" + t("lastSync") + ": " + new Date(SET.lastSync).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) + "</b>" : ""}</p>` : ""}
     ${SET.driveOn && Drive.hasServer() && !Drive.canRefresh() ? `<button class="btn" data-keyon>🔑 ${t("keyGet")}</button>` : ""}
     ${SET.driveOn ? `<button class="btn" data-sync>${connected ? t("syncNow") : t("reconnect")}</button><button class="btn danger" data-signout>${t("signOut")}</button>`
       : `<button class="btn" data-signin>${t("signIn")}</button>`}
