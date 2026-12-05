@@ -177,7 +177,7 @@ const STATUS = [
 const ALLOC = { k: "allocated", ms: "Allocated", en: "Allocated" };
 const PIPE = [...STATUS.slice(0, 3), ALLOC, ...STATUS.slice(3)];
 const inStat = (c, k) => k === "allocated" ? !!c.allocated : c.status === k;
-const STATUS_COLOR = { prospect: "#8e8e93", pdoc: "#ffcc00", pproc: "#ff9500", lou: "#af52de", allocated: "#007aff", agree: "#5856d6", deliver: "#34c759", disburse: "#30b0c7", rejected: "#ff2d55", lost: "#ff3b30" }; // warna sistem Apple
+const STATUS_COLOR = { prospect: "#8e8e93", pdoc: "#ffcc00", pproc: "#ff9500", lou: "#af52de", allocated: "#25d366", agree: "#5856d6", deliver: "#34c759", disburse: "#30b0c7", rejected: "#ff2d55", lost: "#ff3b30" }; // warna sistem Apple
 const JOBS = [
   { k: "salary", ms: "Makan gaji", en: "Salaried" },
   { k: "business", ms: "Berniaga", en: "Self-employed" },
@@ -361,7 +361,7 @@ function driveBanner() {
 function custRow(c) {
   const d = docCount(c), st = stat(c.status);
   const right = isClosed(c) ? `<span class="ok">✓ ${t("allDone")}</span>` : !c.job ? "" : d.done === d.total ? `<span class="ok">✓ ${t("complete")}</span>` : `<span class="warn">${ICON.doc} ${d.done}/${d.total}</span>`;
-  return `<button class="item" data-open="${c.id}"><span class="av">${esc(initials(c.name))}</span><span class="mid"><div class="nm">${esc(c.name)}</div><div class="ds"><span class="dot" style="background:${STATUS_COLOR[st.k]}"></span>${L(st)}${c.allocated ? ` <b style="color:${STATUS_COLOR.allocated}">· ${L(ALLOC)}</b>` : ""}${c.model ? " · " + esc(carLabel(c)) : ""}</div></span>${right}${ICON.chev}</button>`;
+  return `<button class="item" data-open="${c.id}"><span class="av">${esc(initials(c.name))}</span><span class="mid"><div class="nm">${esc(c.name)}</div><div class="ds"><span class="dot" style="background:${STATUS_COLOR[st.k]}"></span>${L(st)}${c.allocated ? ` <span class="pill alloc">${L(ALLOC)}</span>` : ""}${c.model ? " · " + esc(carLabel(c)) : ""}</div></span>${right}${ICON.chev}</button>`;
 }
 function viewCustomers() {
   const all = live(), q = QUERY.toLowerCase().trim(), qd = q.replace(/\D/g, "");
@@ -843,7 +843,7 @@ function openDetail(id) {
   const bday = c.icDob ? `${+c.icDob.slice(8, 10)} ${MONTHS_FULL[+c.icDob.slice(5, 7) - 1]}` : "";
   const body = `
   <div class="dhead"><div class="av">${esc(initials(c.name))}</div><h3>${esc(c.name)}</h3><div class="mut">${esc(c.phone || "")}</div>
-    <div style="margin-top:8px"><span class="pill spill" style="--c:${STATUS_COLOR[st.k]}">${L(st)}</span>${c.allocated ? ` <span class="pill spill" style="--c:${STATUS_COLOR.allocated}">${L(ALLOC)}</span>` : ""}</div></div>
+    <div style="margin-top:8px"><span class="pill spill" style="--c:${STATUS_COLOR[st.k]}">${L(st)}</span>${c.allocated ? ` <span class="pill alloc">${L(ALLOC)}</span>` : ""}</div></div>
   <div class="acts">
     <a class="act" ${c.phone ? `href="https://wa.me/${waNum(c.phone)}" target="_blank" rel="noopener"` : ""}>${ICON.chat}${t("whatsapp")}</a>
     <a class="act" ${c.phone ? `href="tel:+${waNum(c.phone)}"` : ""}>${ICON.phone}${t("call")}</a>
@@ -851,7 +851,7 @@ function openDetail(id) {
   <div class="card"><div class="row"><span class="lbl">${t("status")}</span><span class="mut">${st.step ? t("stepOf", { a: st.step }) + " · " : ""}${L(st)}</span></div>
     <div class="steps">${[1, 2, 3, 4, 5, 6].map(i => `<i class="${st.step >= i ? "on" : ""}"></i>`).join("")}</div>
     <div class="sbtns">${STATUS.filter(x => !x.extra).map(x => `<button class="chip ${x.k === c.status ? "on" : ""}" data-status="${x.k}">${L(x)}</button>`).join("")}</div>
-    <div class="sbtns" style="margin-top:8px"><button class="chip ${c.allocated ? "on" : ""}" data-alloc="1">${c.allocated ? "✓ " : ""}${L(ALLOC)}</button></div>
+    <div class="sbtns" style="margin-top:8px"><button class="chip ${c.allocated ? "on alloc" : ""}" data-alloc="1">${c.allocated ? "✓ " : ""}${L(ALLOC)}</button></div>
     <div class="mut" style="margin:10px 0 7px">${t("ifRelevant")}</div>
     <div class="sbtns">${STATUS.filter(x => x.extra).map(x => `<button class="chip ${x.k === c.status ? "on" : ""}" data-status="${x.k}">${L(x)}</button>`).join("")}</div>
     ${isClosed(c) ? `<div class="ok" style="margin-top:12px">✓ ${t("allDoneD")}</div>` : ""}</div>

@@ -231,3 +231,7 @@ html[data-theme=light] .spill{color:color-mix(in srgb,var(--c) 62%,#000)}
 .vsm .preview{font-size:9.8px}
 .vsm .btn{font-size:11.9px}
 @media (min-width:700px){ .vsm h1{font-size:28px} }
+
+/* Allocated: pil hijau WhatsApp, tulisan putih (Wan 5 Dis) */
+.pill.alloc,html[data-theme=light] .pill.alloc,.chip.on.alloc,html[data-theme=light] .chip.on.alloc{background:#25d366;color:#fff}
+.ds .pill.alloc{padding:1px 8px;font-size:11px;margin-left:4px;vertical-align:1px}
