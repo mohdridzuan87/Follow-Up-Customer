@@ -36,7 +36,7 @@ const T = {
     fPay: "Bayaran", loan: "Pinjaman bank", cash: "Tunai", fBanks: "Bank submit", fApproved: "Bank lulus", fBanker: "Banker",
     fSubmit: "Submit ke bank", fRegister: "Register", fNotes: "Catatan", notesPh: "Contoh: tunggu slip gaji", del: "Padam customer",
     delAsk: "Padam customer ini?", deleted: "Customer dipadam", saved: "Disimpan", needName: "Isi nama customer dahulu",
-    whatsapp: "WhatsApp", call: "Telefon", status: "Status", stepOf: "Langkah {a} daripada 6", ifRelevant: "Jika berkaitan", carStatus: "Status Kereta",
+    whatsapp: "WhatsApp", call: "Telefon", status: "Status", stepOf: "Langkah {a} daripada 7", ifRelevant: "Jika berkaitan", carStatus: "Status Kereta",
     docs: "Dokumen", change: "Tukar", docsDone: "Dokumen lengkap", details: "Butiran", sale: "Jualan", personal: "Peribadi",
     birthday: "Birthday", created: "Dicipta", notFilled: "Belum diisi", doneFollow: "Dah follow up", followDone: "Follow up direkod. Seterusnya {d}",
     history: "Sejarah", logCreated: "Customer dicipta", logStatus: "Status: {s}", logFollow: "Follow up dibuat", chooseJob: "Pilih jenis pekerjaan untuk senarai dokumen.",
@@ -110,7 +110,7 @@ secTools: "Alat", tRenew: "Renewal Roadtax & Insurance", tRenewD: "Peringatan ta
     fPay: "Payment", loan: "Bank loan", cash: "Cash", fBanks: "Banks submitted", fApproved: "Bank approved", fBanker: "Banker",
     fSubmit: "Submitted to bank", fRegister: "Register", fNotes: "Notes", notesPh: "Example: waiting for payslip", del: "Delete customer",
     delAsk: "Delete this customer?", deleted: "Customer deleted", saved: "Saved", needName: "Enter the customer's name first",
-    whatsapp: "WhatsApp", call: "Call", status: "Status", stepOf: "Step {a} of 6", ifRelevant: "If relevant", carStatus: "Car Status",
+    whatsapp: "WhatsApp", call: "Call", status: "Status", stepOf: "Step {a} of 7", ifRelevant: "If relevant", carStatus: "Car Status",
     docs: "Documents", change: "Change", docsDone: "Documents complete", details: "Details", sale: "Sale", personal: "Personal",
     birthday: "Birthday", created: "Created", notFilled: "Not filled", doneFollow: "Followed up", followDone: "Follow up logged. Next {d}",
     history: "History", logCreated: "Customer created", logStatus: "Status: {s}", logFollow: "Followed up", chooseJob: "Choose employment type for the document list.",
@@ -168,8 +168,9 @@ const STATUS = [
   { k: "pproc", ms: "Pending Processing", en: "Pending Processing", step: 2 },
   { k: "lou", ms: "LOU", en: "LOU", step: 3 },
   { k: "agree", ms: "Agreement Signed", en: "Agreement Signed", step: 4 },
-  { k: "deliver", ms: "Delivered", en: "Delivered", step: 5 },
-  { k: "disburse", ms: "Disbursed", en: "Disbursed", step: 6 },
+  { k: "jpj", ms: "JPJ Registration", en: "JPJ Registration", step: 5 },
+  { k: "deliver", ms: "Delivered", en: "Delivered", step: 6 },
+  { k: "disburse", ms: "Disbursed", en: "Disbursed", step: 7 },
   { k: "rejected", ms: "Loan Rejected", en: "Loan Rejected", step: 0, extra: true },
   { k: "lost", ms: "Lost", en: "Lost", step: 0, extra: true }
 ];
@@ -181,7 +182,7 @@ const PIPE = [...STATUS.slice(0, 3), ALLOCING, ALLOC, ...STATUS.slice(3)];
 const carOn = c => c.status === "lou" || c.status === "agree";
 const carPill = c => !carOn(c) ? "" : c.allocated ? `<span class="pill alloc">${L(ALLOC)}</span>` : c.allocating ? `<span class="pill allocing">${L(ALLOCING)}</span>` : "";
 const inStat = (c, k) => k === "allocated" ? carOn(c) && !!c.allocated : k === "allocating" ? carOn(c) && !!c.allocating : c.status === k;
-const STATUS_COLOR = { prospect: "#8e8e93", pdoc: "#ffcc00", pproc: "#ff9500", lou: "#af52de", allocated: "#25d366", allocating: "#b3122a", agree: "#5856d6", deliver: "#34c759", disburse: "#30b0c7", rejected: "#ff2d55", lost: "#ff3b30" }; // warna sistem Apple
+const STATUS_COLOR = { prospect: "#8e8e93", pdoc: "#ffcc00", pproc: "#ff9500", lou: "#af52de", allocated: "#25d366", allocating: "#b3122a", agree: "#5856d6", jpj: "#0a84ff", deliver: "#34c759", disburse: "#30b0c7", rejected: "#ff2d55", lost: "#ff3b30" }; // warna sistem Apple
 const JOBS = [
   { k: "salary", ms: "Makan gaji", en: "Salaried" },
   { k: "business", ms: "Berniaga", en: "Self-employed" },
@@ -853,7 +854,7 @@ function openDetail(id) {
     <a class="act" ${c.phone ? `href="tel:+${waNum(c.phone)}"` : ""}>${ICON.phone}${t("call")}</a>
     <button class="act" data-edit="${c.id}">${ICON.pen}${t("edit")}</button></div>
   <div class="card"><div class="row"><span class="lbl">${t("status")}</span><span class="mut">${st.step ? t("stepOf", { a: st.step }) + " · " : ""}${L(st)}</span></div>
-    <div class="steps">${[1, 2, 3, 4, 5, 6].map(i => `<i class="${st.step >= i ? "on" : ""}"></i>`).join("")}</div>
+    <div class="steps">${[1, 2, 3, 4, 5, 6, 7].map(i => `<i class="${st.step >= i ? "on" : ""}"></i>`).join("")}</div>
     <div class="sbtns">${STATUS.filter(x => !x.extra).map(x => `<button class="chip ${x.k === c.status ? "on" : ""}" data-status="${x.k}">${L(x)}</button>`).join("")}</div>
     ${carOn(c) ? `<div class="mut" style="margin:10px 0 7px">${t("carStatus")}</div>
     <div class="sbtns"><button class="chip ${c.allocating ? "on allocing" : ""}" data-alloc="allocating">${L(ALLOCING)}</button><button class="chip ${c.allocated ? "on alloc" : ""}" data-alloc="allocated">${c.allocated ? "✓ " : ""}${L(ALLOC)}</button></div>` : ""}
