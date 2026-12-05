@@ -239,3 +239,4 @@ html[data-theme=light] .spill{color:color-mix(in srgb,var(--c) 62%,#000)}
 .pill.allocing,html[data-theme=light] .pill.allocing,.chip.on.allocing,html[data-theme=light] .chip.on.allocing{background:#b3122a;color:#fff}
 .ds .pill.allocing{padding:1px 8px;font-size:11px;margin-left:4px;vertical-align:1px}
 .crow{margin-top:4px}.crow .pill{margin-left:0}
+.crow .cv{margin-left:6px}.crow .pill+.cv{margin-left:8px}.crow .cv:first-child{margin-left:0}
