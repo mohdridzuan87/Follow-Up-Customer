@@ -370,8 +370,8 @@ function driveBanner() {
 /* ---------- Customer ---------- */
 function custRow(c) {
   const d = docCount(c), st = stat(c.status);
-  const right = isClosed(c) ? `<span class="ok">✓ ${t("allDone")}</span>` : !c.job ? "" : d.done === d.total ? `<span class="ok">✓ ${t("complete")}</span>` : `<span class="warn">${ICON.doc} ${d.done}/${d.total}</span>`;
-  return `<button class="item" data-open="${c.id}"><span class="av">${esc(initials(c.name))}</span><span class="mid"><div class="nm">${esc(c.name)}</div><div class="ds"><span class="dot" style="background:${STATUS_COLOR[st.k]}"></span>${L(st)}${c.model ? " · " + esc(carLabel(c)) : ""}</div>${carPill(c) ? `<div class="ds crow">${carPill(c)}</div>` : ""}</span>${right}${ICON.chev}</button>`;
+  // Wan 5 Dis: penunjuk dokumen (✓ Documents / x/y) dibuang dari baris senarai; status Pending Documents sudah menunjukkan dokumen belum lengkap.
+  return `<button class="item" data-open="${c.id}"><span class="av">${esc(initials(c.name))}</span><span class="mid"><div class="nm">${esc(c.name)}</div><div class="ds"><span class="dot" style="background:${STATUS_COLOR[st.k]}"></span>${L(st)}${c.model ? " · " + esc(carLabel(c)) : ""}</div>${carPill(c) ? `<div class="ds crow">${carPill(c)}</div>` : ""}</span>${ICON.chev}</button>`;
 }
 function viewCustomers() {
   const all = live(), q = QUERY.toLowerCase().trim(), qd = q.replace(/\D/g, "");
