@@ -177,8 +177,10 @@ const STATUS = [
 const ALLOC = { k: "allocated", ms: "Allocated", en: "Allocated" };
 const ALLOCING = { k: "allocating", ms: "Allocating", en: "Allocating" };
 const PIPE = [...STATUS.slice(0, 3), ALLOCING, ALLOC, ...STATUS.slice(3)];
-const carPill = c => c.allocated ? `<span class="pill alloc">${L(ALLOC)}</span>` : c.allocating ? `<span class="pill allocing">${L(ALLOCING)}</span>` : "";
-const inStat = (c, k) => k === "allocated" ? !!c.allocated : k === "allocating" ? !!c.allocating : c.status === k;
+// Wan 5 Dis: Allocated/Allocating hanya untuk status LOU dan Agreement Signed (nilai disimpan, hanya dipapar/dikira pada dua status itu).
+const carOn = c => c.status === "lou" || c.status === "agree";
+const carPill = c => !carOn(c) ? "" : c.allocated ? `<span class="pill alloc">${L(ALLOC)}</span>` : c.allocating ? `<span class="pill allocing">${L(ALLOCING)}</span>` : "";
+const inStat = (c, k) => k === "allocated" ? carOn(c) && !!c.allocated : k === "allocating" ? carOn(c) && !!c.allocating : c.status === k;
 const STATUS_COLOR = { prospect: "#8e8e93", pdoc: "#ffcc00", pproc: "#ff9500", lou: "#af52de", allocated: "#25d366", allocating: "#ff9f0a", agree: "#5856d6", deliver: "#34c759", disburse: "#30b0c7", rejected: "#ff2d55", lost: "#ff3b30" }; // warna sistem Apple
 const JOBS = [
   { k: "salary", ms: "Makan gaji", en: "Salaried" },
@@ -853,8 +855,8 @@ function openDetail(id) {
   <div class="card"><div class="row"><span class="lbl">${t("status")}</span><span class="mut">${st.step ? t("stepOf", { a: st.step }) + " · " : ""}${L(st)}</span></div>
     <div class="steps">${[1, 2, 3, 4, 5, 6].map(i => `<i class="${st.step >= i ? "on" : ""}"></i>`).join("")}</div>
     <div class="sbtns">${STATUS.filter(x => !x.extra).map(x => `<button class="chip ${x.k === c.status ? "on" : ""}" data-status="${x.k}">${L(x)}</button>`).join("")}</div>
-    <div class="mut" style="margin:10px 0 7px">${t("carStatus")}</div>
-    <div class="sbtns"><button class="chip ${c.allocating ? "on allocing" : ""}" data-alloc="allocating">${L(ALLOCING)}</button><button class="chip ${c.allocated ? "on alloc" : ""}" data-alloc="allocated">${c.allocated ? "✓ " : ""}${L(ALLOC)}</button></div>
+    ${carOn(c) ? `<div class="mut" style="margin:10px 0 7px">${t("carStatus")}</div>
+    <div class="sbtns"><button class="chip ${c.allocating ? "on allocing" : ""}" data-alloc="allocating">${L(ALLOCING)}</button><button class="chip ${c.allocated ? "on alloc" : ""}" data-alloc="allocated">${c.allocated ? "✓ " : ""}${L(ALLOC)}</button></div>` : ""}
     <div class="mut" style="margin:10px 0 7px">${t("ifRelevant")}</div>
     <div class="sbtns">${STATUS.filter(x => x.extra).map(x => `<button class="chip ${x.k === c.status ? "on" : ""}" data-status="${x.k}">${L(x)}</button>`).join("")}</div>
     ${isClosed(c) ? `<div class="ok" style="margin-top:12px">✓ ${t("allDoneD")}</div>` : ""}</div>
@@ -1070,8 +1072,8 @@ function formHTML(c) {
   </div>
   <div class="sec">${t("secSale")}</div>
   <div class="fg">
-    <div class="f2"><label class="f sel"><span>${t("fStatus")}</span><select name="status">${STATUS.map(s => opt(s.k, L(s), c.status)).join("")}</select></label>
-      <label class="f sel"><span>${t("carStatus")}</span><select name="carstat">${(cs => opt("", "–", cs) + opt("allocating", L(ALLOCING), cs) + opt("allocated", L(ALLOC), cs))(c.allocated ? "allocated" : c.allocating ? "allocating" : "")}</select></label></div>
+    ${carOn(c) ? `<div class="f2">` : ""}<label class="f sel"><span>${t("fStatus")}</span><select name="status">${STATUS.map(s => opt(s.k, L(s), c.status)).join("")}</select></label>
+      ${carOn(c) ? `<label class="f sel"><span>${t("carStatus")}</span><select name="carstat">${(cs => opt("", "–", cs) + opt("allocating", L(ALLOCING), cs) + opt("allocated", L(ALLOC), cs))(c.allocated ? "allocated" : c.allocating ? "allocating" : "")}</select></label>` : ""}${carOn(c) ? "</div>" : ""}
     <label class="f sel"><span>${t("fSource")}</span><select name="source">${opt("", t("choose"), c.source || "")}${SOURCES.map(s => opt(s[0], SET.lang === "en" ? s[2] : s[1], c.source)).join("")}</select></label>
     <label class="f"><span>${t("fNext")}</span><input name="followUp" type="date" value="${esc(c.followUp || "")}"></label>
   </div>
@@ -1340,6 +1342,7 @@ document.addEventListener("change", e => {
   if (el.id === "saTarget") { SET.target = Math.max(1, +el.value || 6); saveSet(); return; }
   if (el.dataset.rf) { RF[el.dataset.rf] = el.value; return render(); }
   if (el.id === "notifHour") { SET.notifMin = +el.value; saveSet(); writeReminders(); return; }
+  if (SHEET && SHEET.mode === "form" && el.name === "status") { readForm(); return rerenderForm(); }
   if (SHEET && SHEET.mode === "form" && el.name === "bankerId") { readForm(); return rerenderForm(); }
   if (SHEET && SHEET.mode === "form" && el.dataset.bankadd !== undefined) { readForm(); return rerenderForm(); }
   if (SHEET && SHEET.mode === "form" && ["brand", "model", "variant", "payment", "colour"].includes(el.name)) {
