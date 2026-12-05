@@ -993,6 +993,8 @@ function applyVso(o) {
   if (/^\d{4}-\d{2}-\d{2}$/.test(s(d.date))) c.submitDate = s(d.date);
   if (car.model) { c.brand = "Toyota"; c.model = car.model; c.variant = car.variant; }
   if (car.colour) c.colour = car.colour;
+  // Wan 5 Dis: data dari VSO bermakna customer sudah serah dokumen: customer BAHARU terus Pending Processing (Pending Documents ditukar manual jika dokumen tak lengkap).
+  if (!SHEET.id && c.status === "pdoc") c.status = "pproc";
   rerenderForm(); toast(t("vsoDone"));
 }
 // Salinan dari VSO: butang "Follow Up" dalam VSO salin "VSO1:" + JSON ke clipboard. Berfungsi walaupun storan dua app berasingan (cth dua app Home Screen iPhone).
