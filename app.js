@@ -920,8 +920,9 @@ function carLists(c) {
   const isT = /^toyota$/i.test((c.brand || "Toyota").trim());
   const short = n => (m && n.startsWith(m.name + " ") ? n.slice(m.name.length + 1) : n);
   return {
-    brand: CAR_BRANDS.map(b => [b, b]),
-    model: isT ? CARS.map(x => [x.name, x.name]) : [],
+    // Wan 5 Dis: senarai jenama dan model disusun A-Z dalam pemilih (CARS asal tidak disusun semula; lalai jenama kekal Toyota, model lalai Vios).
+    brand: [...CAR_BRANDS].sort((x, y) => x.localeCompare(y)).map(b => [b, b]),
+    model: isT ? [...CARS].sort((x, y) => x.name.localeCompare(y.name)).map(x => [x.name, x.name]) : [],
     variant: m ? m.grades.map(x => [x.name, short(x.name)]) : [],
     colour: g && g.colours.length ? g.colours.map(x => [x[0], x[0], x[1]]) : []
   };
