@@ -208,7 +208,7 @@ const LS = { data: "fuc.data", set: "fuc.settings", cars: "fuc.cars" };
 const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch { return d; } };
 let DB = load(LS.data, { customers: [] });
 if (!Array.isArray(DB.bankers)) DB.bankers = [];
-let SET = Object.assign({ lang: "ms", theme: "auto", name: "", target: 6, driveOn: false, driveFileId: "", lastSync: "", driveEmail: "", notifOn: false, notifHour: 9, notifBg: false, notifPush: false }, load(LS.set, {}));
+let SET = Object.assign({ lang: "en", theme: "auto", name: "", target: 6, driveOn: false, driveFileId: "", lastSync: "", driveEmail: "", notifOn: false, notifHour: 9, notifBg: false, notifPush: false }, load(LS.set, {}));
 // Masa notifikasi: minit sejak tengah malam, lalai 09:30. Pelayan semak sejam sekali pada minit :30, jadi hanya :30 ditawarkan. Tetapan lama (jam) dipindahkan ke jam:30.
 if (SET.notifMin == null) SET.notifMin = (SET.notifHour && SET.notifHour !== 9 ? SET.notifHour : 9) * 60 + 30;
 const NOTIF_GAP = 360, NOTIF_LAST = 1290; // kali kedua: 6 jam selepas kali pertama, tidak lewat 21:30
@@ -509,13 +509,13 @@ function viewRenewal() {
     ${c.phone ? `<a class="wbtn" href="${esc(waLink(c.phone, msg))}" target="_blank" rel="noopener">${ICON.chat}${t("remindBtn")}</a>` : ""}<button class="ibtn solid" data-renewdone="${c.id}" data-cycle="${x.cycle}" aria-label="✓">${ICON.check}</button></div>`; };
   const sec = (title, arr) => arr.length ? `<div class="h2">${title} <span class="mut">${arr.length}</span></div><div class="list">${arr.map(row).join("")}</div>` : "";
   const late = list.filter(x => x.days < 0), d30 = list.filter(x => x.days >= 0 && x.days <= 30), d60 = list.filter(x => x.days > 30);
-  return `${subHead(t("tRenew"), t("renewHint"))}
+  return `<div class="vsm">${subHead(t("tRenew"), t("renewHint"))}
   ${msgSeg("renew")}
   <div class="grid3"><div class="card"><div class="num" style="color:var(--red)">${late.length}</div><div class="mut">${t("renewLate")}</div></div>
   <div class="card"><div class="num" style="color:var(--amber)">${d30.length}</div><div class="mut">${t("renew30")}</div></div>
   <div class="card"><div class="num">${d60.length}</div><div class="mut">${t("renew60")}</div></div></div>
   ${sec(t("renewLate"), late)}${sec(t("renew30"), d30)}${sec(t("renew60"), d60)}
-  ${!list.length ? `<div class="empty">${hasDate ? t("renewNone") : t("renewNeed")}</div>` : ""}`;
+  ${!list.length ? `<div class="empty">${hasDate ? t("renewNone") : t("renewNeed")}</div>` : ""}</div>`;
 }
 
 // Birthday dari No. IC (tarikh lahir sahaja disimpan).
@@ -1365,7 +1365,7 @@ setInterval(autoPull, 60000);
 /* ---------- Mula ---------- */
 const h = location.hash.slice(1);
 if (["home", "customers", "followup", "more", ...SUBS].includes(h)) TAB = h;
-if (!SET._langSet) { SET.lang = (navigator.language || "").toLowerCase().startsWith("ms") ? "ms" : SET.lang; SET._langSet = true; saveSet(); }
+if (!SET._langSet) { SET._langSet = true; saveSet(); } // Wan 5 Dec: bahasa lalai English (tidak lagi ikut bahasa peranti)
 render();
 if (SET.notifOn) writeReminders(true);
 if (SET.driveOn && Drive.canRefresh()) setTimeout(autoPull, 800); // kunci kekal: tarik data terkini terus bila app dibuka

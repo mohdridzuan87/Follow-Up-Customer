@@ -219,3 +219,15 @@ svg.wa{stroke:none!important;fill:none}
 .wbtn{color:#fff;padding-left:10px}
 .spill{color:var(--c);background:color-mix(in srgb,var(--c) 18%,transparent)}
 html[data-theme=light] .spill{color:color-mix(in srgb,var(--c) 62%,#000)}
+
+/* Skrin Renewal roadtax & insurance: saiz tulisan dikurangkan 30% (Wan 5 Dec 2026) */
+.vsm{font-size:11.2px}
+.vsm h1{font-size:23.8px}
+.vsm .sub,.vsm .back{font-size:11.9px}
+.vsm .h2{font-size:15.4px}
+.vsm .num{font-size:19.6px}
+.vsm .mut,.vsm .item .ds,.vsm .wbtn,.vsm .seg button,.vsm .chip,.vsm .av,.vsm .badge,.vsm .ok,.vsm .warn,.vsm .pill{font-size:9.8px}
+.vsm .empty{font-size:10.5px}
+.vsm .preview{font-size:9.8px}
+.vsm .btn{font-size:11.9px}
+@media (min-width:700px){ .vsm h1{font-size:28px} }
