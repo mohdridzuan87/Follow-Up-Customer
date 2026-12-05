@@ -162,6 +162,11 @@ secTools: "Tools", tRenew: "Roadtax & Insurance Renewal", tRenewD: "Yearly remin
     about: "Follow Up Cust · your data, on your phone and in your own Google Drive."
   }
 };
+// Kod model Toyota (sebelum "-", tanpa R di hujung) dari SA_APP/data.js MODEL_CODES (PDF senarai harga rasmi Toyota Malaysia). Dipapar sebagai pil hitam di sebelah status LOU (Wan 5 Dis). Kod disimpan pada rekod customer (c.carCode) supaya kekal walaupun variant tiada lagi dalam senarai Toyota (untuk tahu tahun model kereta).
+const CAR_CODE = {"Vios 1.5E AT":"NGC102","Vios 1.5G AT":"NGC102","Vios 1.5 HEV AT":"NYC100","Vios 1.5 HEV GR Sport":"NYC100","Yaris 1.5E AT":"NSP151","Yaris 1.5G AT":"NSP151","Old Yaris 1.5E AT":"NSP151","Old Yaris 1.5G AT":"NSP151","Yaris Cross 1.5S":"NGC200","Yaris Cross 1.5S HEV":"NYC200","Corolla 1.8G":"ZRE211","Corolla GR Sport":"ZRE211","Corolla Cross 1.8V AT":"ZSG10","Corolla Cross HEV":"ZVG10","Corolla Cross HEV GR Sport":"ZVG10","Camry 2.5V AT":"AXVA80","Camry 2.5 HEV":"AXVH80","Veloz 1.5 AT":"W151RE","Innova Zenix 2.0V":"MAGA10","Innova Zenix 2.0 HEV":"MAGH10","Fortuner 2.4 AT 4WD":"GUN155","Fortuner 2.8 VRZ AT 4WD":"GUN156","Fortuner 2.7 SRZ AT 4WD":"TGN156","Hilux Single Cab 2.4 MT 4WD":"GUN125","Hilux Double Cab 2.4E MT 4WD":"GUN125","Hilux Double Cab 2.4E AT 4WD":"GUN125","Hilux Double Cab 2.4V AT 4WD":"GUN125","Hilux Double Cab 2.8 Rogue AT 4WD":"GUN126","Hilux GR Sport 2.8 AT 4WD":"GUN126","Hiace Panel Van 3.0 Turbo Diesel":"KDH201","Harrier 2.5 HEV":"AXUH80","Alphard 2.4T Executive Lounge":"TAHA40","Vellfire 2.5":"AGH40","Vellfire 2.5 HEV Executive Lounge":"AAHH40"};
+const carCodeOf = c => c.carCode || CAR_CODE[c.variant] || "";
+const CODE_STATES = ["lou", "agree", "ehak", "jpj", "deliver", "disburse"];
+const showCode = c => CODE_STATES.includes(c.status) && !!carCodeOf(c);
 // Wan 5 Dis: tiada status Prospect (customer yang tak bagi dokumen = tak berminat); aliran: Pending Documents > Pending Processing > LOU > Allocated (bos allocate selepas LOU) > Agreement Signed > Delivered > Disbursed.
 const STATUS = [
   { k: "pdoc", ms: "Pending Dokumen", en: "Pending Documents", step: 1 },
@@ -223,8 +228,9 @@ const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; 
 let DB = load(LS.data, { customers: [] });
 if (!Array.isArray(DB.bankers)) DB.bankers = [];
 // Status Prospect sudah dibuang (Wan 5 Dis): rekod lama dipindah ke Pending Documents (juga selepas sync dari phone lama).
-const fixStatus = list => { (list || []).forEach(c => { if (!c) return; if (c.status === "prospect") c.status = "pdoc"; if (c.status === "allocate") { c.status = "lou"; c.allocated = true; } }); return list; };
+const fixStatus = list => { (list || []).forEach(c => { if (!c) return; if (c.status === "prospect") c.status = "pdoc"; if (!c.carCode && CAR_CODE[c.variant]) { c.carCode = CAR_CODE[c.variant]; fixStatus.dirty = true; } if (c.status === "allocate") { c.status = "lou"; c.allocated = true; } }); return list; };
 fixStatus(DB.customers);
+if (fixStatus.dirty) { localStorage.setItem(LS.data, JSON.stringify(DB)); fixStatus.dirty = false; } // kod kereta dikunci pada rekod (kekal walaupun senarai Toyota berubah)
 let SET = Object.assign({ lang: "en", theme: "auto", name: "", target: 6, driveOn: false, driveFileId: "", lastSync: "", driveEmail: "", notifOn: false, notifHour: 9, notifBg: false, notifPush: false }, load(LS.set, {}));
 // Masa notifikasi: minit sejak tengah malam, lalai 09:30. Pelayan semak sejam sekali pada minit :30, jadi hanya :30 ditawarkan. Tetapan lama (jam) dipindahkan ke jam:30.
 if (SET.notifMin == null) SET.notifMin = (SET.notifHour && SET.notifHour !== 9 ? SET.notifHour : 9) * 60 + 30;
@@ -368,8 +374,6 @@ function driveBanner() {
 }
 
 /* ---------- Customer ---------- */
-// Kod model Toyota (sebelum "-", tanpa R di hujung) dari SA_APP/data.js MODEL_CODES (PDF senarai harga rasmi Toyota Malaysia). Dipapar sebagai pil hitam di sebelah status LOU (Wan 5 Dis).
-const CAR_CODE = {"Vios 1.5E AT":"NGC102","Vios 1.5G AT":"NGC102","Vios 1.5 HEV AT":"NYC100","Vios 1.5 HEV GR Sport":"NYC100","Yaris 1.5E AT":"NSP151","Yaris 1.5G AT":"NSP151","Old Yaris 1.5E AT":"NSP151","Old Yaris 1.5G AT":"NSP151","Yaris Cross 1.5S":"NGC200","Yaris Cross 1.5S HEV":"NYC200","Corolla 1.8G":"ZRE211","Corolla GR Sport":"ZRE211","Corolla Cross 1.8V AT":"ZSG10","Corolla Cross HEV":"ZVG10","Corolla Cross HEV GR Sport":"ZVG10","Camry 2.5V AT":"AXVA80","Camry 2.5 HEV":"AXVH80","Veloz 1.5 AT":"W151RE","Innova Zenix 2.0V":"MAGA10","Innova Zenix 2.0 HEV":"MAGH10","Fortuner 2.4 AT 4WD":"GUN155","Fortuner 2.8 VRZ AT 4WD":"GUN156","Fortuner 2.7 SRZ AT 4WD":"TGN156","Hilux Single Cab 2.4 MT 4WD":"GUN125","Hilux Double Cab 2.4E MT 4WD":"GUN125","Hilux Double Cab 2.4E AT 4WD":"GUN125","Hilux Double Cab 2.4V AT 4WD":"GUN125","Hilux Double Cab 2.8 Rogue AT 4WD":"GUN126","Hilux GR Sport 2.8 AT 4WD":"GUN126","Hiace Panel Van 3.0 Turbo Diesel":"KDH201","Harrier 2.5 HEV":"AXUH80","Alphard 2.4T Executive Lounge":"TAHA40","Vellfire 2.5":"AGH40","Vellfire 2.5 HEV Executive Lounge":"AAHH40"};
 // Nama variant ringkas untuk senarai (Wan 5 Dis): hanya bahagian yang membezakan variant dalam satu model (Vios: E, G, HEV, HEV GRS; Hilux: 2.4V, 2.4E AT, 2.4E MT, 2.8 Rogue, 2.8 GRS, 2.4 Single Cab).
 // Variant di luar jadual: buang Double Cab / Panel Van dan 1.5 pada Vios.
 const SHORT_VAR = {"Vios 1.5E AT":"Vios E","Vios 1.5G AT":"Vios G","Vios 1.5 HEV AT":"Vios HEV","Vios 1.5 HEV GR Sport":"Vios HEV GRS","Yaris 1.5E AT":"Yaris E","Yaris 1.5G AT":"Yaris G","Old Yaris 1.5E AT":"Old Yaris E","Old Yaris 1.5G AT":"Old Yaris G","Yaris Cross 1.5S":"Yaris Cross S","Yaris Cross 1.5S HEV":"Yaris Cross S HEV","Corolla 1.8G":"Corolla 1.8G","Corolla GR Sport":"Corolla GRS","Corolla Cross 1.8V AT":"Corolla Cross 1.8V","Corolla Cross HEV":"Corolla Cross HEV","Corolla Cross HEV GR Sport":"Corolla Cross HEV GRS","Camry 2.5V AT":"Camry 2.5V","Camry 2.5 HEV":"Camry HEV","Veloz 1.5 AT":"Veloz","Innova Zenix 2.0V":"Innova Zenix 2.0V","Innova Zenix 2.0 HEV":"Innova Zenix HEV","Fortuner 2.4 AT 4WD":"Fortuner 2.4","Fortuner 2.7 SRZ AT 4WD":"Fortuner 2.7 SRZ","Fortuner 2.8 VRZ AT 4WD":"Fortuner 2.8 VRZ","Hilux Single Cab 2.4 MT 4WD":"Hilux 2.4 Single Cab","Hilux Double Cab 2.4E MT 4WD":"Hilux 2.4E MT","Hilux Double Cab 2.4E AT 4WD":"Hilux 2.4E AT","Hilux Double Cab 2.4V AT 4WD":"Hilux 2.4V","Hilux Double Cab 2.8 Rogue AT 4WD":"Hilux 2.8 Rogue","Hilux GR Sport 2.8 AT 4WD":"Hilux 2.8 GRS","Hiace Panel Van 3.0 Turbo Diesel":"Hiace","Harrier 2.5 HEV":"Harrier","Alphard 2.4T Executive Lounge":"Alphard","Vellfire 2.5":"Vellfire","Vellfire 2.5 HEV Executive Lounge":"Vellfire HEV"};
@@ -377,7 +381,7 @@ const shortVar = c => { const v = (c.variant || c.model || "").trim(); return SH
 function custRow(c) {
   const d = docCount(c), st = stat(c.status);
   // Wan 5 Dis: penunjuk dokumen (✓ Documents / x/y) dibuang dari baris senarai; status Pending Documents sudah menunjukkan dokumen belum lengkap.
-  return `<button class="item" data-open="${c.id}"><span class="av">${esc(initials(c.name))}</span><span class="mid"><div class="nm">${esc(c.name)}</div><div class="ds"><span class="dot" style="background:${STATUS_COLOR[st.k]}"></span>${L(st)}${st.k === "lou" && CAR_CODE[c.variant] ? ` <span class="pill code">${esc(CAR_CODE[c.variant])}</span>` : ""}</div>${carPill(c) || shortVar(c) ? `<div class="ds crow">${carPill(c)}${shortVar(c) ? `<span class="cv">${esc(shortVar(c))}</span>` : ""}</div>` : ""}</span>${ICON.chev}</button>`;
+  return `<button class="item" data-open="${c.id}"><span class="av">${esc(initials(c.name))}</span><span class="mid"><div class="nm">${esc(c.name)}</div><div class="ds"><span class="dot" style="background:${STATUS_COLOR[st.k]}"></span>${L(st)}${showCode(c) ? ` <span class="pill code">${esc(carCodeOf(c))}</span>` : ""}</div>${carPill(c) || shortVar(c) ? `<div class="ds crow">${carPill(c)}${shortVar(c) ? `<span class="cv">${esc(shortVar(c))}</span>` : ""}</div>` : ""}</span>${ICON.chev}</button>`;
 }
 function viewCustomers() {
   const all = live(), q = QUERY.toLowerCase().trim(), qd = q.replace(/\D/g, "");
@@ -859,7 +863,7 @@ function openDetail(id) {
   const bday = c.icDob ? `${+c.icDob.slice(8, 10)} ${MONTHS_FULL[+c.icDob.slice(5, 7) - 1]}` : "";
   const body = `
   <div class="dhead"><div class="av">${esc(initials(c.name))}</div><h3>${esc(c.name)}</h3><div class="mut">${esc(c.phone || "")}</div>
-    <div style="margin-top:8px"><span class="pill spill" style="--c:${STATUS_COLOR[st.k]}">${L(st)}</span>${carPill(c) ? " " + carPill(c) : ""}</div></div>
+    <div style="margin-top:8px"><span class="pill spill" style="--c:${STATUS_COLOR[st.k]}">${L(st)}</span>${showCode(c) ? ` <span class="pill code">${esc(carCodeOf(c))}</span>` : ""}${carPill(c) ? " " + carPill(c) : ""}</div></div>
   <div class="acts">
     <a class="act" ${c.phone ? `href="https://wa.me/${waNum(c.phone)}" target="_blank" rel="noopener"` : ""}>${ICON.chat}${t("whatsapp")}</a>
     <a class="act" ${c.phone ? `href="tel:+${waNum(c.phone)}"` : ""}>${ICON.phone}${t("call")}</a>
@@ -1165,6 +1169,8 @@ function saveForm() {
   readForm();
   const c = SHEET.c;
   if (!c.name) { toast(t("needName")); return; }
+  if (CAR_CODE[c.variant]) c.carCode = CAR_CODE[c.variant];
+  else { const o = SHEET.id && DB.customers.find(x => x.id === SHEET.id); if (!o || o.variant !== c.variant) delete c.carCode; }
   const now = new Date().toISOString();
   if (SHEET.id) {
     const i = DB.customers.findIndex(x => x.id === SHEET.id), old = DB.customers[i];
