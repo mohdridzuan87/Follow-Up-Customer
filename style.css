@@ -238,3 +238,4 @@ html[data-theme=light] .spill{color:color-mix(in srgb,var(--c) 62%,#000)}
 /* Allocating: pil oren, tulisan putih */
 .pill.allocing,html[data-theme=light] .pill.allocing,.chip.on.allocing,html[data-theme=light] .chip.on.allocing{background:#ff9f0a;color:#fff}
 .ds .pill.allocing{padding:1px 8px;font-size:11px;margin-left:4px;vertical-align:1px}
+.crow{margin-top:4px}.crow .pill{margin-left:0}
