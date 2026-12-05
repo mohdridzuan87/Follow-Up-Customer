@@ -179,7 +179,9 @@ const STATUS = [
 const ALLOC = { k: "allocated", ms: "Allocated", en: "Allocated" };
 const ALLOCING = { k: "allocating", ms: "Allocating", en: "Allocating" };
 // Wan 5 Dis: "Requested e-Hak" (selepas Agreement Signed) hanya dalam aliran bila kereta Allocated (atau customer sudah berstatus itu); bar langkah ikut aliran customer.
-const flowOf = c => STATUS.filter(s => !s.extra && (!s.cond || c.allocated || c.status === s.k));
+// Wan: bila Agreement Signed dan kereta Allocated, no. chasis dan enjin sudah ada, baru boleh request surat e-Hak ke bank.
+const condOk = (c, s) => !s.cond || c.status === s.k || (c.allocated && STATUS.findIndex(x => x.k === c.status) >= STATUS.findIndex(x => x.k === "agree"));
+const flowOf = c => STATUS.filter(s => !s.extra && condOk(c, s));
 const PIPE = [...STATUS.slice(0, 3), ALLOCING, ALLOC, ...STATUS.slice(3)];
 // Wan 5 Dis: Allocated/Allocating hanya untuk status LOU dan Agreement Signed (nilai disimpan, hanya dipapar/dikira pada dua status itu).
 const carOn = c => c.status === "lou" || c.status === "agree";
@@ -1076,7 +1078,7 @@ function formHTML(c) {
   </div>
   <div class="sec">${t("secSale")}</div>
   <div class="fg">
-    ${carOn(c) ? `<div class="f2">` : ""}<label class="f sel"><span>${t("fStatus")}</span><select name="status">${STATUS.filter(s => !s.cond || c.allocated || c.status === s.k).map(s => opt(s.k, L(s), c.status)).join("")}</select></label>
+    ${carOn(c) ? `<div class="f2">` : ""}<label class="f sel"><span>${t("fStatus")}</span><select name="status">${STATUS.filter(s => condOk(c, s)).map(s => opt(s.k, L(s), c.status)).join("")}</select></label>
       ${carOn(c) ? `<label class="f sel"><span>${t("carStatus")}</span><select name="carstat">${(cs => opt("", "–", cs) + opt("allocating", L(ALLOCING), cs) + opt("allocated", L(ALLOC), cs))(c.allocated ? "allocated" : c.allocating ? "allocating" : "")}</select></label>` : ""}${carOn(c) ? "</div>" : ""}
     <label class="f sel"><span>${t("fSource")}</span><select name="source">${opt("", t("choose"), c.source || "")}${SOURCES.map(s => opt(s[0], SET.lang === "en" ? s[2] : s[1], c.source)).join("")}</select></label>
     <label class="f"><span>${t("fNext")}</span><input name="followUp" type="date" value="${esc(c.followUp || "")}"></label>
