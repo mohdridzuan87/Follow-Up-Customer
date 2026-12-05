@@ -36,7 +36,7 @@ const T = {
     fPay: "Bayaran", loan: "Pinjaman bank", cash: "Tunai", fBanks: "Bank submit", fApproved: "Bank lulus", fBanker: "Banker",
     fSubmit: "Submit ke bank", fRegister: "Register", fNotes: "Catatan", notesPh: "Contoh: tunggu slip gaji", del: "Padam customer",
     delAsk: "Padam customer ini?", deleted: "Customer dipadam", saved: "Disimpan", needName: "Isi nama customer dahulu",
-    whatsapp: "WhatsApp", call: "Telefon", status: "Status", stepOf: "Langkah {a} daripada 5", ifRelevant: "Jika berkaitan",
+    whatsapp: "WhatsApp", call: "Telefon", status: "Status", stepOf: "Langkah {a} daripada 6", ifRelevant: "Jika berkaitan",
     docs: "Dokumen", change: "Tukar", docsDone: "Dokumen lengkap", details: "Butiran", sale: "Jualan", personal: "Peribadi",
     birthday: "Birthday", created: "Dicipta", notFilled: "Belum diisi", doneFollow: "Dah follow up", followDone: "Follow up direkod. Seterusnya {d}",
     history: "Sejarah", logCreated: "Customer dicipta", logStatus: "Status: {s}", logFollow: "Follow up dibuat", chooseJob: "Pilih jenis pekerjaan untuk senarai dokumen.",
@@ -110,7 +110,7 @@ secTools: "Alat", tRenew: "Renewal Roadtax & Insurance", tRenewD: "Peringatan ta
     fPay: "Payment", loan: "Bank loan", cash: "Cash", fBanks: "Banks submitted", fApproved: "Bank approved", fBanker: "Banker",
     fSubmit: "Submitted to bank", fRegister: "Register", fNotes: "Notes", notesPh: "Example: waiting for payslip", del: "Delete customer",
     delAsk: "Delete this customer?", deleted: "Customer deleted", saved: "Saved", needName: "Enter the customer's name first",
-    whatsapp: "WhatsApp", call: "Call", status: "Status", stepOf: "Step {a} of 5", ifRelevant: "If relevant",
+    whatsapp: "WhatsApp", call: "Call", status: "Status", stepOf: "Step {a} of 6", ifRelevant: "If relevant",
     docs: "Documents", change: "Change", docsDone: "Documents complete", details: "Details", sale: "Sale", personal: "Personal",
     birthday: "Birthday", created: "Created", notFilled: "Not filled", doneFollow: "Followed up", followDone: "Follow up logged. Next {d}",
     history: "History", logCreated: "Customer created", logStatus: "Status: {s}", logFollow: "Followed up", chooseJob: "Choose employment type for the document list.",
@@ -162,14 +162,14 @@ secTools: "Tools", tRenew: "Roadtax & Insurance Renewal", tRenewD: "Yearly remin
     about: "Follow Up Cust · your data, on your phone and in your own Google Drive."
   }
 };
+// Wan 5 Dis: tiada status Prospect (customer yang tak bagi dokumen = tak berminat); aliran: Pending Documents > Pending Processing > LOU > Allocated > Delivered > Disbursed.
 const STATUS = [
-  { k: "prospect", ms: "Prospect", en: "Prospect", step: 1 },
-  { k: "pdoc", ms: "Pending Dokumen", en: "Pending Documents", step: 2 },
-  { k: "pproc", ms: "Pending Processing", en: "Pending Processing", step: 3 },
-  { k: "lou", ms: "LOU", en: "LOU", step: 4 },
-  { k: "allocate", ms: "Allocate", en: "Allocate", step: 4, extra: true },
-  { k: "disburse", ms: "Disburse", en: "Disburse", step: 4, extra: true },
+  { k: "pdoc", ms: "Pending Dokumen", en: "Pending Documents", step: 1 },
+  { k: "pproc", ms: "Pending Processing", en: "Pending Processing", step: 2 },
+  { k: "lou", ms: "LOU", en: "LOU", step: 3 },
+  { k: "allocate", ms: "Allocated", en: "Allocated", step: 4 },
   { k: "deliver", ms: "Delivered", en: "Delivered", step: 5 },
+  { k: "disburse", ms: "Disbursed", en: "Disbursed", step: 6 },
   { k: "rejected", ms: "Loan Rejected", en: "Loan Rejected", step: 0, extra: true },
   { k: "lost", ms: "Lost", en: "Lost", step: 0, extra: true }
 ];
@@ -208,6 +208,9 @@ const LS = { data: "fuc.data", set: "fuc.settings", cars: "fuc.cars" };
 const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch { return d; } };
 let DB = load(LS.data, { customers: [] });
 if (!Array.isArray(DB.bankers)) DB.bankers = [];
+// Status Prospect sudah dibuang (Wan 5 Dis): rekod lama dipindah ke Pending Documents (juga selepas sync dari phone lama).
+const fixStatus = list => { (list || []).forEach(c => { if (c && c.status === "prospect") c.status = "pdoc"; }); return list; };
+fixStatus(DB.customers);
 let SET = Object.assign({ lang: "en", theme: "auto", name: "", target: 6, driveOn: false, driveFileId: "", lastSync: "", driveEmail: "", notifOn: false, notifHour: 9, notifBg: false, notifPush: false }, load(LS.set, {}));
 // Masa notifikasi: minit sejak tengah malam, lalai 09:30. Pelayan semak sejam sekali pada minit :30, jadi hanya :30 ditawarkan. Tetapan lama (jam) dipindahkan ke jam:30.
 if (SET.notifMin == null) SET.notifMin = (SET.notifHour && SET.notifHour !== 9 ? SET.notifHour : 9) * 60 + 30;
@@ -232,8 +235,8 @@ const waNum = p => { let d = String(p || "").replace(/\D/g, ""); if (d.startsWit
 // Proper case nama: "AHMAD BIN ALI" -> "Ahmad Bin Ali"
 const LOWER_WORDS = []; // Wan 4 Dec: semua perkataan proper case, termasuk Bin/Binti
 const properCase = v => String(v || "").trim().replace(/\s+/g, " ").toLowerCase().split(" ").map((w, i) => i && LOWER_WORDS.includes(w) ? w : w.replace(/(^|[-(\/.])(\p{L})/gu, (m, p, ch) => p + ch.toUpperCase())).join(" ");
-const isClosed = c => c.status === "deliver"; // Delivered = semua selesai
-const markDelivered = c => { if (c.status !== "deliver") return; c.docs = c.docs || {}; docList(c).forEach(d => c.docs[d.k] = true); };
+const isClosed = c => c.status === "deliver" || c.status === "disburse"; // Delivered dan Disbursed = semua selesai
+const markDelivered = c => { if (c.status !== "deliver" && c.status !== "disburse") return; c.docs = c.docs || {}; docList(c).forEach(d => c.docs[d.k] = true); };
 // Kes mati: Lost atau Loan Rejected (Wan 4 Dec: tiada reminder/wish, tidak dikira dalam pipeline aktif)
 const isDead = c => c.status === "lost" || c.status === "rejected";
 const isActive = c => !isDead(c) && !isClosed(c);
@@ -842,7 +845,7 @@ function openDetail(id) {
     <a class="act" ${c.phone ? `href="tel:+${waNum(c.phone)}"` : ""}>${ICON.phone}${t("call")}</a>
     <button class="act" data-edit="${c.id}">${ICON.pen}${t("edit")}</button></div>
   <div class="card"><div class="row"><span class="lbl">${t("status")}</span><span class="mut">${st.step ? t("stepOf", { a: st.step }) + " · " : ""}${L(st)}</span></div>
-    <div class="steps">${[1, 2, 3, 4, 5].map(i => `<i class="${st.step >= i ? "on" : ""}"></i>`).join("")}</div>
+    <div class="steps">${[1, 2, 3, 4, 5, 6].map(i => `<i class="${st.step >= i ? "on" : ""}"></i>`).join("")}</div>
     <div class="sbtns">${STATUS.filter(x => !x.extra).map(x => `<button class="chip ${x.k === c.status ? "on" : ""}" data-status="${x.k}">${L(x)}</button>`).join("")}</div>
     <div class="mut" style="margin:10px 0 7px">${t("ifRelevant")}</div>
     <div class="sbtns">${STATUS.filter(x => x.extra).map(x => `<button class="chip ${x.k === c.status ? "on" : ""}" data-status="${x.k}">${L(x)}</button>`).join("")}</div>
@@ -874,7 +877,7 @@ function carOpts(c) {
 }
 function openForm(id) {
   const ex = id ? DB.customers.find(x => x.id === id) : null;
-  const c = ex ? JSON.parse(JSON.stringify(ex)) : { status: "prospect", brand: "Toyota", payment: "loan", followUp: addDays(todayISO(), 1), banks: [], docs: {} };
+  const c = ex ? JSON.parse(JSON.stringify(ex)) : { status: "pdoc", brand: "Toyota", payment: "loan", followUp: addDays(todayISO(), 1), banks: [], docs: {} };
   if (!ex && CARS[0]) { c.model = CARS[0].name; c.variant = CARS[0].grades[0].name; }
   SHEET = { mode: "form", id, c };
   openSheet(ex ? t("editCust") : t("newCust"), formHTML(c), { label: t("cancel"), fn: () => ex ? openDetail(ex.id) : closeSheet() }, { label: t("save"), fn: saveForm });
@@ -1197,7 +1200,7 @@ async function syncNow(interactive, quiet) {
     }
     if (fileId && !valid(remote)) throw new Error("REMOTE_UNREADABLE");
     if (remote) {
-      DB.customers = merge(DB.customers, remote.customers); DB.bankers = merge(DB.bankers, remote.bankers || []);
+      DB.customers = fixStatus(merge(DB.customers, remote.customers)); DB.bankers = merge(DB.bankers, remote.bankers || []);
       const have = new Set(DB.customers.map(c => c.id));
       if (remote.customers.some(c => !have.has(c.id))) throw new Error("MERGE_GUARD"); // tidak sepatutnya berlaku; jangan tulis
       if (firstLink && remote.customers.length) await Drive.copy(fileId, `${Drive.fileName()} (backup ${todayISO()})`);
