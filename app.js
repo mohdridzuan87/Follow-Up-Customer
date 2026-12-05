@@ -36,7 +36,7 @@ const T = {
     fPay: "Bayaran", loan: "Pinjaman bank", cash: "Tunai", fBanks: "Bank submit", fApproved: "Bank lulus", fBanker: "Banker",
     fSubmit: "Submit ke bank", fRegister: "Register", fNotes: "Catatan", notesPh: "Contoh: tunggu slip gaji", del: "Padam customer",
     delAsk: "Padam customer ini?", deleted: "Customer dipadam", saved: "Disimpan", needName: "Isi nama customer dahulu",
-    whatsapp: "WhatsApp", call: "Telefon", status: "Status", stepOf: "Langkah {a} daripada 6", ifRelevant: "Jika berkaitan",
+    whatsapp: "WhatsApp", call: "Telefon", status: "Status", stepOf: "Langkah {a} daripada 6", ifRelevant: "Jika berkaitan", carStatus: "Status Kereta",
     docs: "Dokumen", change: "Tukar", docsDone: "Dokumen lengkap", details: "Butiran", sale: "Jualan", personal: "Peribadi",
     birthday: "Birthday", created: "Dicipta", notFilled: "Belum diisi", doneFollow: "Dah follow up", followDone: "Follow up direkod. Seterusnya {d}",
     history: "Sejarah", logCreated: "Customer dicipta", logStatus: "Status: {s}", logFollow: "Follow up dibuat", chooseJob: "Pilih jenis pekerjaan untuk senarai dokumen.",
@@ -110,7 +110,7 @@ secTools: "Alat", tRenew: "Renewal Roadtax & Insurance", tRenewD: "Peringatan ta
     fPay: "Payment", loan: "Bank loan", cash: "Cash", fBanks: "Banks submitted", fApproved: "Bank approved", fBanker: "Banker",
     fSubmit: "Submitted to bank", fRegister: "Register", fNotes: "Notes", notesPh: "Example: waiting for payslip", del: "Delete customer",
     delAsk: "Delete this customer?", deleted: "Customer deleted", saved: "Saved", needName: "Enter the customer's name first",
-    whatsapp: "WhatsApp", call: "Call", status: "Status", stepOf: "Step {a} of 6", ifRelevant: "If relevant",
+    whatsapp: "WhatsApp", call: "Call", status: "Status", stepOf: "Step {a} of 6", ifRelevant: "If relevant", carStatus: "Car Status",
     docs: "Documents", change: "Change", docsDone: "Documents complete", details: "Details", sale: "Sale", personal: "Personal",
     birthday: "Birthday", created: "Created", notFilled: "Not filled", doneFollow: "Followed up", followDone: "Follow up logged. Next {d}",
     history: "History", logCreated: "Customer created", logStatus: "Status: {s}", logFollow: "Followed up", chooseJob: "Choose employment type for the document list.",
@@ -175,9 +175,11 @@ const STATUS = [
 ];
 // Allocated bukan langkah: tanda berasingan (c.allocated) yang boleh dihidupkan bila-bila masa (bos allocate kereta serentak/selepas LOU).
 const ALLOC = { k: "allocated", ms: "Allocated", en: "Allocated" };
-const PIPE = [...STATUS.slice(0, 3), ALLOC, ...STATUS.slice(3)];
-const inStat = (c, k) => k === "allocated" ? !!c.allocated : c.status === k;
-const STATUS_COLOR = { prospect: "#8e8e93", pdoc: "#ffcc00", pproc: "#ff9500", lou: "#af52de", allocated: "#25d366", agree: "#5856d6", deliver: "#34c759", disburse: "#30b0c7", rejected: "#ff2d55", lost: "#ff3b30" }; // warna sistem Apple
+const ALLOCING = { k: "allocating", ms: "Allocating", en: "Allocating" };
+const PIPE = [...STATUS.slice(0, 3), ALLOCING, ALLOC, ...STATUS.slice(3)];
+const carPill = c => c.allocated ? `<span class="pill alloc">${L(ALLOC)}</span>` : c.allocating ? `<span class="pill allocing">${L(ALLOCING)}</span>` : "";
+const inStat = (c, k) => k === "allocated" ? !!c.allocated : k === "allocating" ? !!c.allocating : c.status === k;
+const STATUS_COLOR = { prospect: "#8e8e93", pdoc: "#ffcc00", pproc: "#ff9500", lou: "#af52de", allocated: "#25d366", allocating: "#ff9f0a", agree: "#5856d6", deliver: "#34c759", disburse: "#30b0c7", rejected: "#ff2d55", lost: "#ff3b30" }; // warna sistem Apple
 const JOBS = [
   { k: "salary", ms: "Makan gaji", en: "Salaried" },
   { k: "business", ms: "Berniaga", en: "Self-employed" },
@@ -361,7 +363,7 @@ function driveBanner() {
 function custRow(c) {
   const d = docCount(c), st = stat(c.status);
   const right = isClosed(c) ? `<span class="ok">✓ ${t("allDone")}</span>` : !c.job ? "" : d.done === d.total ? `<span class="ok">✓ ${t("complete")}</span>` : `<span class="warn">${ICON.doc} ${d.done}/${d.total}</span>`;
-  return `<button class="item" data-open="${c.id}"><span class="av">${esc(initials(c.name))}</span><span class="mid"><div class="nm">${esc(c.name)}</div><div class="ds"><span class="dot" style="background:${STATUS_COLOR[st.k]}"></span>${L(st)}${c.allocated ? ` <span class="pill alloc">${L(ALLOC)}</span>` : ""}${c.model ? " · " + esc(carLabel(c)) : ""}</div></span>${right}${ICON.chev}</button>`;
+  return `<button class="item" data-open="${c.id}"><span class="av">${esc(initials(c.name))}</span><span class="mid"><div class="nm">${esc(c.name)}</div><div class="ds"><span class="dot" style="background:${STATUS_COLOR[st.k]}"></span>${L(st)}${carPill(c) ? " " + carPill(c) : ""}${c.model ? " · " + esc(carLabel(c)) : ""}</div></span>${right}${ICON.chev}</button>`;
 }
 function viewCustomers() {
   const all = live(), q = QUERY.toLowerCase().trim(), qd = q.replace(/\D/g, "");
@@ -843,7 +845,7 @@ function openDetail(id) {
   const bday = c.icDob ? `${+c.icDob.slice(8, 10)} ${MONTHS_FULL[+c.icDob.slice(5, 7) - 1]}` : "";
   const body = `
   <div class="dhead"><div class="av">${esc(initials(c.name))}</div><h3>${esc(c.name)}</h3><div class="mut">${esc(c.phone || "")}</div>
-    <div style="margin-top:8px"><span class="pill spill" style="--c:${STATUS_COLOR[st.k]}">${L(st)}</span>${c.allocated ? ` <span class="pill alloc">${L(ALLOC)}</span>` : ""}</div></div>
+    <div style="margin-top:8px"><span class="pill spill" style="--c:${STATUS_COLOR[st.k]}">${L(st)}</span>${carPill(c) ? " " + carPill(c) : ""}</div></div>
   <div class="acts">
     <a class="act" ${c.phone ? `href="https://wa.me/${waNum(c.phone)}" target="_blank" rel="noopener"` : ""}>${ICON.chat}${t("whatsapp")}</a>
     <a class="act" ${c.phone ? `href="tel:+${waNum(c.phone)}"` : ""}>${ICON.phone}${t("call")}</a>
@@ -851,7 +853,8 @@ function openDetail(id) {
   <div class="card"><div class="row"><span class="lbl">${t("status")}</span><span class="mut">${st.step ? t("stepOf", { a: st.step }) + " · " : ""}${L(st)}</span></div>
     <div class="steps">${[1, 2, 3, 4, 5, 6].map(i => `<i class="${st.step >= i ? "on" : ""}"></i>`).join("")}</div>
     <div class="sbtns">${STATUS.filter(x => !x.extra).map(x => `<button class="chip ${x.k === c.status ? "on" : ""}" data-status="${x.k}">${L(x)}</button>`).join("")}</div>
-    <div class="sbtns" style="margin-top:8px"><button class="chip ${c.allocated ? "on alloc" : ""}" data-alloc="1">${c.allocated ? "✓ " : ""}${L(ALLOC)}</button></div>
+    <div class="mut" style="margin:10px 0 7px">${t("carStatus")}</div>
+    <div class="sbtns"><button class="chip ${c.allocating ? "on allocing" : ""}" data-alloc="allocating">${L(ALLOCING)}</button><button class="chip ${c.allocated ? "on alloc" : ""}" data-alloc="allocated">${c.allocated ? "✓ " : ""}${L(ALLOC)}</button></div>
     <div class="mut" style="margin:10px 0 7px">${t("ifRelevant")}</div>
     <div class="sbtns">${STATUS.filter(x => x.extra).map(x => `<button class="chip ${x.k === c.status ? "on" : ""}" data-status="${x.k}">${L(x)}</button>`).join("")}</div>
     ${isClosed(c) ? `<div class="ok" style="margin-top:12px">✓ ${t("allDoneD")}</div>` : ""}</div>
@@ -1068,7 +1071,7 @@ function formHTML(c) {
   <div class="sec">${t("secSale")}</div>
   <div class="fg">
     <div class="f2"><label class="f sel"><span>${t("fStatus")}</span><select name="status">${STATUS.map(s => opt(s.k, L(s), c.status)).join("")}</select></label>
-      <label class="f sel"><span>${L(ALLOC)}</span><select name="allocated">${opt("", "–", c.allocated ? "1" : "")}${opt("1", "✓ " + L(ALLOC), c.allocated ? "1" : "")}</select></label></div>
+      <label class="f sel"><span>${t("carStatus")}</span><select name="carstat">${(cs => opt("", "–", cs) + opt("allocating", L(ALLOCING), cs) + opt("allocated", L(ALLOC), cs))(c.allocated ? "allocated" : c.allocating ? "allocating" : "")}</select></label></div>
     <label class="f sel"><span>${t("fSource")}</span><select name="source">${opt("", t("choose"), c.source || "")}${SOURCES.map(s => opt(s[0], SET.lang === "en" ? s[2] : s[1], c.source)).join("")}</select></label>
     <label class="f"><span>${t("fNext")}</span><input name="followUp" type="date" value="${esc(c.followUp || "")}"></label>
   </div>
@@ -1112,7 +1115,7 @@ function readForm() {
     if (n === "brand") { const v = el.value.trim().replace(/\s+/g, " "); c.brand = !v || /^toyota$/i.test(v) ? "Toyota" : v; return; }
     if (n === "ic") { if (el.dataset.full && el.value === maskIc(el.dataset.full)) return; applyIc(c, el.value); return; } // nilai bertopeng (belum disentuh): jangan ubah IC
     if (n === "bankerId") { const b = DB.bankers.find(x => x.id === el.value); const had = c.bankerId; c.bankerId = el.value; if (b) c.banker = b.name; else if (!el.value && had) c.banker = ""; return; }
-    if (n === "allocated") { c.allocated = el.value === "1"; return; }
+    if (n === "carstat") { c.allocated = el.value === "allocated"; c.allocating = el.value === "allocating"; return; }
     c[n] = n === "name" ? properCase(el.value) : el.value.trim();
   });
   // Bank submit yang baru ditaip (belum ditekan Enter) turut dimasukkan sebelum simpan/render semula.
@@ -1152,7 +1155,7 @@ function saveForm() {
   if (SHEET.id) {
     const i = DB.customers.findIndex(x => x.id === SHEET.id), old = DB.customers[i];
     if (old.status !== c.status) { log(c, t("logStatus", { s: L(stat(c.status)) })); markDelivered(c); }
-    if (!!old.allocated !== !!c.allocated) log(c, "Allocated: " + (c.allocated ? "✓" : "✕"));
+    if (!!old.allocated !== !!c.allocated || !!old.allocating !== !!c.allocating) log(c, t("carStatus") + ": " + (c.allocated ? L(ALLOC) : c.allocating ? L(ALLOCING) : "–"));
     c.updatedAt = now; DB.customers[i] = c;
   } else {
     markDelivered(c); c.id = uid(); c.createdAt = now; c.updatedAt = now; log(c, t("logCreated")); DB.customers.push(c);
@@ -1241,8 +1244,8 @@ function download(name, text, type) {
   setTimeout(() => URL.revokeObjectURL(a.href), 2000);
 }
 function exportCSV(rows) {
-  const cols = [["name", t("fName")], ["phone", t("fPhone")], ["ic", t("fIc")], ["status", t("fStatus")], ["allocated", "Allocated"], ["brand", t("fBrand")], ["model", t("fModel")], ["variant", t("fVariant")], ["colour", t("fColour")], ["plate", t("fPlate")], ["source", t("fSource")], ["followUp", t("fNext")], ["payment", t("fPay")], ["banks", t("fBanks")], ["bankApproved", t("fApproved")], ["banker", t("fBanker")], ["submitDate", t("fSubmit")], ["registerDate", t("fRegister")], ["renewDate", t("fRenew")], ["job", t("fJob")], ["docs", t("docs")], ["notes", t("fNotes")], ["createdAt", t("created")]];
-  const val = (c, k) => k === "status" ? L(stat(c.status)) : k === "allocated" ? (c.allocated ? "Yes" : "") : k === "source" ? srcName(c.source) : k === "job" ? L(jobOf(c.job)) : k === "banks" ? (c.banks || []).join(" / ") : k === "payment" ? (c.payment === "cash" ? t("cash") : t("loan")) : k === "docs" ? (c.job ? docCount(c).done + "/" + docCount(c).total : "") : k === "createdAt" ? (c.createdAt || "").slice(0, 10) : k === "brand" ? (c.brand || "Toyota") : (c[k] || "");
+  const cols = [["name", t("fName")], ["phone", t("fPhone")], ["ic", t("fIc")], ["status", t("fStatus")], ["carstat", t("carStatus")], ["brand", t("fBrand")], ["model", t("fModel")], ["variant", t("fVariant")], ["colour", t("fColour")], ["plate", t("fPlate")], ["source", t("fSource")], ["followUp", t("fNext")], ["payment", t("fPay")], ["banks", t("fBanks")], ["bankApproved", t("fApproved")], ["banker", t("fBanker")], ["submitDate", t("fSubmit")], ["registerDate", t("fRegister")], ["renewDate", t("fRenew")], ["job", t("fJob")], ["docs", t("docs")], ["notes", t("fNotes")], ["createdAt", t("created")]];
+  const val = (c, k) => k === "status" ? L(stat(c.status)) : k === "carstat" ? (c.allocated ? L(ALLOC) : c.allocating ? L(ALLOCING) : "") : k === "source" ? srcName(c.source) : k === "job" ? L(jobOf(c.job)) : k === "banks" ? (c.banks || []).join(" / ") : k === "payment" ? (c.payment === "cash" ? t("cash") : t("loan")) : k === "docs" ? (c.job ? docCount(c).done + "/" + docCount(c).total : "") : k === "createdAt" ? (c.createdAt || "").slice(0, 10) : k === "brand" ? (c.brand || "Toyota") : (c[k] || "");
   const q = s => `"${String(s).replace(/"/g, '""')}"`;
   const csv = "﻿" + [cols.map(c => q(c[1])).join(","), ...(rows || live()).map(c => cols.map(([k]) => q(val(c, k))).join(","))].join("\r\n");
   download(`${rows ? "Laporan" : "Data"} Follow Up Customer ${todayISO()}.csv`, csv, "text/csv");
@@ -1281,7 +1284,7 @@ document.addEventListener("click", e => {
     return openDetail(c.id);
   }
   if (d.alloc && SHEET && SHEET.mode === "detail") {
-    const c = DB.customers.find(x => x.id === SHEET.id); c.allocated = !c.allocated; log(c, "Allocated: " + (c.allocated ? "✓" : "✕")); touch(c); saveDB(); syncAfterSave();
+    const c = DB.customers.find(x => x.id === SHEET.id), k = d.alloc === "allocating" ? "allocating" : "allocated"; c[k] = !c[k]; if (c[k]) c[k === "allocated" ? "allocating" : "allocated"] = false; log(c, L(k === "allocated" ? ALLOC : ALLOCING) + ": " + (c[k] ? "✓" : "✕")); touch(c); saveDB(); syncAfterSave();
     return openDetail(c.id);
   }
   if (d.doc && SHEET && SHEET.mode === "detail") {

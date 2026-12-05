@@ -235,3 +235,6 @@ html[data-theme=light] .spill{color:color-mix(in srgb,var(--c) 62%,#000)}
 /* Allocated: pil hijau WhatsApp, tulisan putih (Wan 5 Dis) */
 .pill.alloc,html[data-theme=light] .pill.alloc,.chip.on.alloc,html[data-theme=light] .chip.on.alloc{background:#25d366;color:#fff}
 .ds .pill.alloc{padding:1px 8px;font-size:11px;margin-left:4px;vertical-align:1px}
+/* Allocating: pil oren, tulisan putih */
+.pill.allocing,html[data-theme=light] .pill.allocing,.chip.on.allocing,html[data-theme=light] .chip.on.allocing{background:#ff9f0a;color:#fff}
+.ds .pill.allocing{padding:1px 8px;font-size:11px;margin-left:4px;vertical-align:1px}
