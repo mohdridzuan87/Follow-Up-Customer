@@ -36,7 +36,7 @@ const T = {
     fPay: "Bayaran", loan: "Pinjaman bank", cash: "Tunai", fBanks: "Bank submit", fApproved: "Bank lulus", fBanker: "Banker",
     fSubmit: "Submit ke bank", fRegister: "Register", fNotes: "Catatan", notesPh: "Contoh: tunggu slip gaji", del: "Padam customer",
     delAsk: "Padam customer ini?", deleted: "Customer dipadam", saved: "Disimpan", needName: "Isi nama customer dahulu",
-    whatsapp: "WhatsApp", call: "Telefon", status: "Status", stepOf: "Langkah {a} daripada 6", ifRelevant: "Jika berkaitan",
+    whatsapp: "WhatsApp", call: "Telefon", status: "Status", stepOf: "Langkah {a} daripada 7", ifRelevant: "Jika berkaitan",
     docs: "Dokumen", change: "Tukar", docsDone: "Dokumen lengkap", details: "Butiran", sale: "Jualan", personal: "Peribadi",
     birthday: "Birthday", created: "Dicipta", notFilled: "Belum diisi", doneFollow: "Dah follow up", followDone: "Follow up direkod. Seterusnya {d}",
     history: "Sejarah", logCreated: "Customer dicipta", logStatus: "Status: {s}", logFollow: "Follow up dibuat", chooseJob: "Pilih jenis pekerjaan untuk senarai dokumen.",
@@ -110,7 +110,7 @@ secTools: "Alat", tRenew: "Renewal Roadtax & Insurance", tRenewD: "Peringatan ta
     fPay: "Payment", loan: "Bank loan", cash: "Cash", fBanks: "Banks submitted", fApproved: "Bank approved", fBanker: "Banker",
     fSubmit: "Submitted to bank", fRegister: "Register", fNotes: "Notes", notesPh: "Example: waiting for payslip", del: "Delete customer",
     delAsk: "Delete this customer?", deleted: "Customer deleted", saved: "Saved", needName: "Enter the customer's name first",
-    whatsapp: "WhatsApp", call: "Call", status: "Status", stepOf: "Step {a} of 6", ifRelevant: "If relevant",
+    whatsapp: "WhatsApp", call: "Call", status: "Status", stepOf: "Step {a} of 7", ifRelevant: "If relevant",
     docs: "Documents", change: "Change", docsDone: "Documents complete", details: "Details", sale: "Sale", personal: "Personal",
     birthday: "Birthday", created: "Created", notFilled: "Not filled", doneFollow: "Followed up", followDone: "Follow up logged. Next {d}",
     history: "History", logCreated: "Customer created", logStatus: "Status: {s}", logFollow: "Followed up", chooseJob: "Choose employment type for the document list.",
@@ -162,18 +162,19 @@ secTools: "Tools", tRenew: "Roadtax & Insurance Renewal", tRenewD: "Yearly remin
     about: "Follow Up Cust · your data, on your phone and in your own Google Drive."
   }
 };
-// Wan 5 Dis: tiada status Prospect (customer yang tak bagi dokumen = tak berminat); aliran: Pending Documents > Pending Processing > LOU > Allocated > Delivered > Disbursed.
+// Wan 5 Dis: tiada status Prospect (customer yang tak bagi dokumen = tak berminat); aliran: Pending Documents > Pending Processing > LOU > Allocated (bos allocate selepas LOU) > Agreement Signed > Delivered > Disbursed.
 const STATUS = [
   { k: "pdoc", ms: "Pending Dokumen", en: "Pending Documents", step: 1 },
   { k: "pproc", ms: "Pending Processing", en: "Pending Processing", step: 2 },
   { k: "lou", ms: "LOU", en: "LOU", step: 3 },
   { k: "allocate", ms: "Allocated", en: "Allocated", step: 4 },
-  { k: "deliver", ms: "Delivered", en: "Delivered", step: 5 },
-  { k: "disburse", ms: "Disbursed", en: "Disbursed", step: 6 },
+  { k: "agree", ms: "Agreement Signed", en: "Agreement Signed", step: 5 },
+  { k: "deliver", ms: "Delivered", en: "Delivered", step: 6 },
+  { k: "disburse", ms: "Disbursed", en: "Disbursed", step: 7 },
   { k: "rejected", ms: "Loan Rejected", en: "Loan Rejected", step: 0, extra: true },
   { k: "lost", ms: "Lost", en: "Lost", step: 0, extra: true }
 ];
-const STATUS_COLOR = { prospect: "#8e8e93", pdoc: "#ffcc00", pproc: "#ff9500", lou: "#af52de", allocate: "#007aff", deliver: "#34c759", disburse: "#30b0c7", rejected: "#ff2d55", lost: "#ff3b30" }; // warna sistem Apple
+const STATUS_COLOR = { prospect: "#8e8e93", pdoc: "#ffcc00", pproc: "#ff9500", lou: "#af52de", allocate: "#007aff", agree: "#5856d6", deliver: "#34c759", disburse: "#30b0c7", rejected: "#ff2d55", lost: "#ff3b30" }; // warna sistem Apple
 const JOBS = [
   { k: "salary", ms: "Makan gaji", en: "Salaried" },
   { k: "business", ms: "Berniaga", en: "Self-employed" },
@@ -845,7 +846,7 @@ function openDetail(id) {
     <a class="act" ${c.phone ? `href="tel:+${waNum(c.phone)}"` : ""}>${ICON.phone}${t("call")}</a>
     <button class="act" data-edit="${c.id}">${ICON.pen}${t("edit")}</button></div>
   <div class="card"><div class="row"><span class="lbl">${t("status")}</span><span class="mut">${st.step ? t("stepOf", { a: st.step }) + " · " : ""}${L(st)}</span></div>
-    <div class="steps">${[1, 2, 3, 4, 5, 6].map(i => `<i class="${st.step >= i ? "on" : ""}"></i>`).join("")}</div>
+    <div class="steps">${[1, 2, 3, 4, 5, 6, 7].map(i => `<i class="${st.step >= i ? "on" : ""}"></i>`).join("")}</div>
     <div class="sbtns">${STATUS.filter(x => !x.extra).map(x => `<button class="chip ${x.k === c.status ? "on" : ""}" data-status="${x.k}">${L(x)}</button>`).join("")}</div>
     <div class="mut" style="margin:10px 0 7px">${t("ifRelevant")}</div>
     <div class="sbtns">${STATUS.filter(x => x.extra).map(x => `<button class="chip ${x.k === c.status ? "on" : ""}" data-status="${x.k}">${L(x)}</button>`).join("")}</div>
