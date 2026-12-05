@@ -368,10 +368,12 @@ function driveBanner() {
 }
 
 /* ---------- Customer ---------- */
+// Nama variant ringkas untuk senarai (Wan 5 Dis): buang "Double Cab", "Panel Van" dan "1.5" pada Vios.
+const shortVar = c => (c.variant || c.model || "").replace(/\bDouble Cab\s+/i, "").replace(/\bPanel Van\s+/i, "").replace(/^Vios 1\.5\s?/i, "Vios ").replace(/\s+/g, " ").trim();
 function custRow(c) {
   const d = docCount(c), st = stat(c.status);
   // Wan 5 Dis: penunjuk dokumen (✓ Documents / x/y) dibuang dari baris senarai; status Pending Documents sudah menunjukkan dokumen belum lengkap.
-  return `<button class="item" data-open="${c.id}"><span class="av">${esc(initials(c.name))}</span><span class="mid"><div class="nm">${esc(c.name)}</div><div class="ds"><span class="dot" style="background:${STATUS_COLOR[st.k]}"></span>${L(st)}</div>${carPill(c) || c.variant || c.model ? `<div class="ds crow">${carPill(c)}${c.variant || c.model ? `<span class="cv">${esc(c.variant || c.model)}</span>` : ""}</div>` : ""}</span>${ICON.chev}</button>`;
+  return `<button class="item" data-open="${c.id}"><span class="av">${esc(initials(c.name))}</span><span class="mid"><div class="nm">${esc(c.name)}</div><div class="ds"><span class="dot" style="background:${STATUS_COLOR[st.k]}"></span>${L(st)}</div>${carPill(c) || shortVar(c) ? `<div class="ds crow">${carPill(c)}${shortVar(c) ? `<span class="cv">${esc(shortVar(c))}</span>` : ""}</div>` : ""}</span>${ICON.chev}</button>`;
 }
 function viewCustomers() {
   const all = live(), q = QUERY.toLowerCase().trim(), qd = q.replace(/\D/g, "");
