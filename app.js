@@ -387,7 +387,7 @@ const shortVar = c => { if (c.brand && !/^toyota$/i.test(c.brand.trim())) { cons
 function custRow(c) {
   const d = docCount(c), st = stat(c.status);
   // Wan 5 Dis: penunjuk dokumen (✓ Documents / x/y) dibuang dari baris senarai; status Pending Documents sudah menunjukkan dokumen belum lengkap.
-  return `<button class="item" data-open="${c.id}"><span class="av">${esc(initials(c.name))}</span><span class="mid"><div class="nm">${esc(c.name)}</div><div class="ds"><span class="dot" style="background:${STATUS_COLOR[st.k]}"></span>${L(st)}${showCode(c) ? ` <span class="pill code">${esc(carCodeOf(c))}</span>` : ""}</div>${carPill(c) || shortVar(c) ? `<div class="ds crow">${carPill(c)}${shortVar(c) ? `<span class="cv">${esc(shortVar(c))}</span>` : ""}</div>` : ""}</span>${ICON.chev}</button>`;
+  return `<button class="item" data-open="${c.id}"><span class="av">${esc(initials(c.name))}</span><span class="mid"><div class="nm">${esc(c.name)}</div><div class="ds"><span class="dot" style="background:${STATUS_COLOR[st.k]}"></span>${L(st)}</div>${carPill(c) || shortVar(c) ? `<div class="ds crow">${carPill(c)}${shortVar(c) ? `<span class="cv">${esc(shortVar(c))}</span>` : ""}${showCode(c) ? `<span class="pill code">${esc(carCodeOf(c))}</span>` : ""}</div>` : ""}</span>${ICON.chev}</button>`;
 }
 function viewCustomers() {
   const all = live(), q = QUERY.toLowerCase().trim(), qd = q.replace(/\D/g, "");
@@ -869,7 +869,7 @@ function openDetail(id) {
   const bday = c.icDob ? `${+c.icDob.slice(8, 10)} ${MONTHS_FULL[+c.icDob.slice(5, 7) - 1]}` : "";
   const body = `
   <div class="dhead"><div class="av">${esc(initials(c.name))}</div><h3>${esc(c.name)}</h3><div class="mut">${esc(c.phone || "")}</div>
-    <div style="margin-top:8px"><span class="pill spill" style="--c:${STATUS_COLOR[st.k]}">${L(st)}</span>${showCode(c) ? ` <span class="pill code">${esc(carCodeOf(c))}</span>` : ""}${carPill(c) ? " " + carPill(c) : ""}</div></div>
+    <div style="margin-top:8px"><span class="pill spill" style="--c:${STATUS_COLOR[st.k]}">${L(st)}</span>${carPill(c) ? " " + carPill(c) : ""}</div></div>
   <div class="acts">
     <a class="act" ${c.phone ? `href="https://wa.me/${waNum(c.phone)}" target="_blank" rel="noopener"` : ""}>${ICON.chat}${t("whatsapp")}</a>
     <a class="act" ${c.phone ? `href="tel:+${waNum(c.phone)}"` : ""}>${ICON.phone}${t("call")}</a>
@@ -888,7 +888,7 @@ function openDetail(id) {
     ${docs.map(x => `<button class="chk ${c.docs && c.docs[x.k] ? "on" : ""}" data-doc="${x.k}"><span class="bx"></span>${esc(x.n)}</button>`).join("")}`
     : `<span class="mut">${t("chooseJob")}</span> <button class="link" data-edit="${c.id}">${t("edit")}</button>`}</div>
   <div class="sec">${t("details")}</div>
-  <div class="card">${kv(t("fBrand"), c.brand || "Toyota")}${kv(t("fModel"), c.model)}${kv(t("fVariant"), c.variant)}${kv(t("fColour"), c.colour)}${kv(t("fPlate"), c.plate)}</div>
+  <div class="card">${kv(t("fBrand"), c.brand || "Toyota")}${kv(t("fModel"), c.model)}${kv(t("fVariant"), c.variant).replace(/<\/span><\/div>$/, showCode(c) ? `<span class="pill code">${esc(carCodeOf(c))}</span></span></div>` : "</span></div>")}${kv(t("fColour"), c.colour)}${kv(t("fPlate"), c.plate)}</div>
   <div class="sec">${t("sale")}</div>
   <div class="card">${kv(t("fSource"), srcName(c.source))}${kv(t("followUp"), fmtDate(c.followUp))}${kv(t("fPay"), c.payment === "cash" ? t("cash") : c.payment === "loan" ? t("loan") : "")}
     ${c.payment !== "cash" ? kv(t("fBanks"), banks) + kv(t("fApproved"), c.bankApproved) + kv(t("fBanker"), c.banker) + kv(t("fSubmit"), fmtDate(c.submitDate)) : ""}${kv(t("fRegister"), fmtDate(c.registerDate))}${c.renewDate ? kv(t("fRenew"), fmtDate(c.renewDate)) : ""}</div>
