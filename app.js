@@ -36,7 +36,7 @@ const T = {
     fPay: "Bayaran", loan: "Pinjaman bank", cash: "Tunai", fBanks: "Bank submit", fApproved: "Bank lulus", fBanker: "Banker",
     fSubmit: "Submit ke bank", fRegister: "Register", fNotes: "Catatan", notesPh: "Contoh: tunggu slip gaji", del: "Padam customer",
     delAsk: "Padam customer ini?", deleted: "Customer dipadam", saved: "Disimpan", needName: "Isi nama customer dahulu",
-    whatsapp: "WhatsApp", call: "Telefon", status: "Status", stepOf: "Langkah {a} daripada 7", ifRelevant: "Jika berkaitan",
+    whatsapp: "WhatsApp", call: "Telefon", status: "Status", stepOf: "Langkah {a} daripada 6", ifRelevant: "Jika berkaitan",
     docs: "Dokumen", change: "Tukar", docsDone: "Dokumen lengkap", details: "Butiran", sale: "Jualan", personal: "Peribadi",
     birthday: "Birthday", created: "Dicipta", notFilled: "Belum diisi", doneFollow: "Dah follow up", followDone: "Follow up direkod. Seterusnya {d}",
     history: "Sejarah", logCreated: "Customer dicipta", logStatus: "Status: {s}", logFollow: "Follow up dibuat", chooseJob: "Pilih jenis pekerjaan untuk senarai dokumen.",
@@ -110,7 +110,7 @@ secTools: "Alat", tRenew: "Renewal Roadtax & Insurance", tRenewD: "Peringatan ta
     fPay: "Payment", loan: "Bank loan", cash: "Cash", fBanks: "Banks submitted", fApproved: "Bank approved", fBanker: "Banker",
     fSubmit: "Submitted to bank", fRegister: "Register", fNotes: "Notes", notesPh: "Example: waiting for payslip", del: "Delete customer",
     delAsk: "Delete this customer?", deleted: "Customer deleted", saved: "Saved", needName: "Enter the customer's name first",
-    whatsapp: "WhatsApp", call: "Call", status: "Status", stepOf: "Step {a} of 7", ifRelevant: "If relevant",
+    whatsapp: "WhatsApp", call: "Call", status: "Status", stepOf: "Step {a} of 6", ifRelevant: "If relevant",
     docs: "Documents", change: "Change", docsDone: "Documents complete", details: "Details", sale: "Sale", personal: "Personal",
     birthday: "Birthday", created: "Created", notFilled: "Not filled", doneFollow: "Followed up", followDone: "Follow up logged. Next {d}",
     history: "History", logCreated: "Customer created", logStatus: "Status: {s}", logFollow: "Followed up", chooseJob: "Choose employment type for the document list.",
@@ -167,14 +167,17 @@ const STATUS = [
   { k: "pdoc", ms: "Pending Dokumen", en: "Pending Documents", step: 1 },
   { k: "pproc", ms: "Pending Processing", en: "Pending Processing", step: 2 },
   { k: "lou", ms: "LOU", en: "LOU", step: 3 },
-  { k: "allocate", ms: "Allocated", en: "Allocated", step: 4 },
-  { k: "agree", ms: "Agreement Signed", en: "Agreement Signed", step: 5 },
-  { k: "deliver", ms: "Delivered", en: "Delivered", step: 6 },
-  { k: "disburse", ms: "Disbursed", en: "Disbursed", step: 7 },
+  { k: "agree", ms: "Agreement Signed", en: "Agreement Signed", step: 4 },
+  { k: "deliver", ms: "Delivered", en: "Delivered", step: 5 },
+  { k: "disburse", ms: "Disbursed", en: "Disbursed", step: 6 },
   { k: "rejected", ms: "Loan Rejected", en: "Loan Rejected", step: 0, extra: true },
   { k: "lost", ms: "Lost", en: "Lost", step: 0, extra: true }
 ];
-const STATUS_COLOR = { prospect: "#8e8e93", pdoc: "#ffcc00", pproc: "#ff9500", lou: "#af52de", allocate: "#007aff", agree: "#5856d6", deliver: "#34c759", disburse: "#30b0c7", rejected: "#ff2d55", lost: "#ff3b30" }; // warna sistem Apple
+// Allocated bukan langkah: tanda berasingan (c.allocated) yang boleh dihidupkan bila-bila masa (bos allocate kereta serentak/selepas LOU).
+const ALLOC = { k: "allocated", ms: "Allocated", en: "Allocated" };
+const PIPE = [...STATUS.slice(0, 3), ALLOC, ...STATUS.slice(3)];
+const inStat = (c, k) => k === "allocated" ? !!c.allocated : c.status === k;
+const STATUS_COLOR = { prospect: "#8e8e93", pdoc: "#ffcc00", pproc: "#ff9500", lou: "#af52de", allocated: "#007aff", agree: "#5856d6", deliver: "#34c759", disburse: "#30b0c7", rejected: "#ff2d55", lost: "#ff3b30" }; // warna sistem Apple
 const JOBS = [
   { k: "salary", ms: "Makan gaji", en: "Salaried" },
   { k: "business", ms: "Berniaga", en: "Self-employed" },
@@ -210,7 +213,7 @@ const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; 
 let DB = load(LS.data, { customers: [] });
 if (!Array.isArray(DB.bankers)) DB.bankers = [];
 // Status Prospect sudah dibuang (Wan 5 Dis): rekod lama dipindah ke Pending Documents (juga selepas sync dari phone lama).
-const fixStatus = list => { (list || []).forEach(c => { if (c && c.status === "prospect") c.status = "pdoc"; }); return list; };
+const fixStatus = list => { (list || []).forEach(c => { if (!c) return; if (c.status === "prospect") c.status = "pdoc"; if (c.status === "allocate") { c.status = "lou"; c.allocated = true; } }); return list; };
 fixStatus(DB.customers);
 let SET = Object.assign({ lang: "en", theme: "auto", name: "", target: 6, driveOn: false, driveFileId: "", lastSync: "", driveEmail: "", notifOn: false, notifHour: 9, notifBg: false, notifPush: false }, load(LS.set, {}));
 // Masa notifikasi: minit sejak tengah malam, lalai 09:30. Pelayan semak sejam sekali pada minit :30, jadi hanya :30 ditawarkan. Tetapan lama (jam) dipindahkan ke jam:30.
@@ -225,7 +228,7 @@ const liveBankers = () => DB.bankers.filter(b => !b.deleted).sort((a, b) => (a.n
 
 const t = (k, v) => { let s = (T[SET.lang] || T.ms)[k]; if (s == null) s = T.ms[k] || k; if (v && typeof s === "string") for (const x in v) s = s.replace("{" + x + "}", v[x]); return s; };
 const L = o => o ? (SET.lang === "en" ? o.en : o.ms) : "";
-const stat = k => STATUS.find(s => s.k === k) || STATUS[0];
+const stat = k => STATUS.find(s => s.k === k) || (k === "allocate" ? STATUS.find(s => s.k === "lou") : STATUS[0]);
 const jobOf = k => JOBS.find(j => j.k === k);
 const srcName = k => { const s = SOURCES.find(x => x[0] === k); return s ? (SET.lang === "en" ? s[2] : s[1]) : ""; };
 const docList = c => (DOCS[c.job] || []).map(d => ({ k: d[0], n: SET.lang === "en" ? d[2] : d[1] }));
@@ -322,7 +325,7 @@ function viewHome() {
   const h = now.getHours(), greet = h < 12 ? t("morning") : h < 15 ? t("noon") : h < 19 ? t("evening") : t("night");
   const s = scoreData(), lvl = s.total >= 80 ? t("sExcellent") : s.total >= 60 ? t("sGood") : s.total >= 40 ? t("sAvg") : t("sWeak");
   const crit = [[t("cData"), s.p[0], Math.round(s.dataPct * 100) + t("cDataD")], [t("cFollow"), s.p[1], Math.round(s.followPct * 100) + t("cFollowD")], [t("cClose"), s.p[2], Math.round(s.closeRate * 100) + t("cCloseD")], [t("cTarget"), s.p[3], s.reg + " " + t("cTargetD", { n: s.target })]];
-  const cnt = k => all.filter(c => c.status === k).length;
+  const cnt = k => all.filter(c => inStat(c, k)).length;
   const src = {}; all.forEach(c => { if (c.source) src[c.source] = (src[c.source] || 0) + 1; });
   const srcMax = Math.max(1, ...Object.values(src));
   return `
@@ -340,7 +343,7 @@ function viewHome() {
   <div class="card"><div class="row" style="justify-content:flex-start;gap:16px">${ring(s.total)}<div><div class="lbl" style="font-size:18px">${lvl}</div><div class="mut">${t("outOf")}</div></div></div>
     <div style="margin-top:10px">${crit.map(c => `<div class="bar"><div class="t"><div style="font-size:14px">${c[0]}</div><div class="mut">${c[2]}</div></div><div class="track"><div class="fill" style="width:${c[1] * 4}%"></div></div><span class="mut" style="width:42px;text-align:right">${c[1]}/25</span></div>`).join("")}</div></div>
   <div class="h2">${t("pipeline")}</div>
-  <div class="list">${STATUS.filter(x => x.k !== "lost").map(x => `<button class="item" data-filter="${x.k}"><span class="dot" style="background:${STATUS_COLOR[x.k]}"></span><span class="mid">${L(x)}</span><b>${cnt(x.k)}</b>${ICON.chev}</button>`).join("")}
+  <div class="list">${PIPE.filter(x => x.k !== "lost").map(x => `<button class="item" data-filter="${x.k}"><span class="dot" style="background:${STATUS_COLOR[x.k]}"></span><span class="mid">${L(x)}</span><b>${cnt(x.k)}</b>${ICON.chev}</button>`).join("")}
     <button class="item" data-filter="lost"><span class="dot" style="background:${STATUS_COLOR.lost}"></span><span class="mid mut">${t("lostNote")}</span><b>${cnt("lost")}</b>${ICON.chev}</button></div>
   <div class="h2" id="docsSec">${t("docsIncomplete")}</div>
   ${pend.length ? `<div class="list">${pend.map(custRow).join("")}</div>` : `<div class="card mut">${t("docsAllOk")}</div>`}
@@ -358,17 +361,17 @@ function driveBanner() {
 function custRow(c) {
   const d = docCount(c), st = stat(c.status);
   const right = isClosed(c) ? `<span class="ok">✓ ${t("allDone")}</span>` : !c.job ? "" : d.done === d.total ? `<span class="ok">✓ ${t("complete")}</span>` : `<span class="warn">${ICON.doc} ${d.done}/${d.total}</span>`;
-  return `<button class="item" data-open="${c.id}"><span class="av">${esc(initials(c.name))}</span><span class="mid"><div class="nm">${esc(c.name)}</div><div class="ds"><span class="dot" style="background:${STATUS_COLOR[st.k]}"></span>${L(st)}${c.model ? " · " + esc(carLabel(c)) : ""}</div></span>${right}${ICON.chev}</button>`;
+  return `<button class="item" data-open="${c.id}"><span class="av">${esc(initials(c.name))}</span><span class="mid"><div class="nm">${esc(c.name)}</div><div class="ds"><span class="dot" style="background:${STATUS_COLOR[st.k]}"></span>${L(st)}${c.allocated ? ` <b style="color:${STATUS_COLOR.allocated}">· ${L(ALLOC)}</b>` : ""}${c.model ? " · " + esc(carLabel(c)) : ""}</div></span>${right}${ICON.chev}</button>`;
 }
 function viewCustomers() {
   const all = live(), q = QUERY.toLowerCase().trim(), qd = q.replace(/\D/g, "");
-  let list = all.filter(c => FILTER === "all" || c.status === FILTER);
+  let list = all.filter(c => FILTER === "all" || inStat(c, FILTER));
   if (q) list = list.filter(c => (c.name || "").toLowerCase().includes(q) || (c.plate || "").toLowerCase().replace(/\s/g, "").includes(q.replace(/\s/g, "")) || (qd && waNum(c.phone).includes(qd.replace(/^0/, ""))));
   list.sort((a, b) => (b.updatedAt || "").localeCompare(a.updatedAt || ""));
-  const cnt = k => k === "all" ? all.length : all.filter(c => c.status === k).length;
+  const cnt = k => k === "all" ? all.length : all.filter(c => inStat(c, k)).length;
   return `<h1>${t("customers")}</h1><p class="sub">${t("ofRecords", { a: list.length, b: all.length })}</p>
   <label class="search">${ICON.search}<input id="q" type="search" placeholder="${t("search")}" value="${esc(QUERY)}"></label>
-  <div class="chips">${[{ k: "all", ms: t("all"), en: t("all") }, ...STATUS].map(s => `<button class="chip ${FILTER === s.k ? "on" : ""}" data-filter="${s.k}">${L(s)}<b>${cnt(s.k)}</b></button>`).join("")}</div>
+  <div class="chips">${[{ k: "all", ms: t("all"), en: t("all") }, ...PIPE].map(s => `<button class="chip ${FILTER === s.k ? "on" : ""}" data-filter="${s.k}">${L(s)}<b>${cnt(s.k)}</b></button>`).join("")}</div>
   ${driveBanner()}
   ${list.length ? `<div class="list">${list.map(custRow).join("")}</div>` : `<div class="empty">${t("noCust")}</div>`}`;
 }
@@ -614,7 +617,7 @@ function saveBanker() {
 
 // Laporan: tapis + salin CSV + kadar lulus ikut bank.
 function reportRows() {
-  return live().filter(c => (!RF.month || (c.createdAt || "").slice(0, 7) === RF.month) && (!RF.model || c.model === RF.model) && (!RF.status || c.status === RF.status)
+  return live().filter(c => (!RF.month || (c.createdAt || "").slice(0, 7) === RF.month) && (!RF.model || c.model === RF.model) && (!RF.status || inStat(c, RF.status))
     && (!RF.source || c.source === RF.source) && (!RF.bank || (c.banks || []).includes(RF.bank)) && (!RF.approved || c.bankApproved === RF.approved))
     .sort((a, b) => (b.createdAt || "").localeCompare(a.createdAt || ""));
 }
@@ -641,7 +644,7 @@ function viewReports() {
   return `${subHead(t("tReport"), t("rRecords", { a: rows.length, b: all.length }))}
   <div class="fg">
     <div class="f2">${sel("month", t("rMonth"), t("allMonths"), months.map(m => opt(m, `${MONTHS_FULL[+m.slice(5, 7) - 1]} ${m.slice(0, 4)}`, RF.month)).join(""))}${sel("model", t("rModel"), t("allModels"), models.map(m => opt(m, m, RF.model)).join(""))}</div>
-    <div class="f2">${sel("status", t("rStatus"), t("allStatus"), STATUS.map(s => opt(s.k, L(s), RF.status)).join(""))}${sel("source", t("rSource"), t("allSource"), SOURCES.map(s => opt(s[0], SET.lang === "en" ? s[2] : s[1], RF.source)).join(""))}</div>
+    <div class="f2">${sel("status", t("rStatus"), t("allStatus"), PIPE.map(s => opt(s.k, L(s), RF.status)).join(""))}${sel("source", t("rSource"), t("allSource"), SOURCES.map(s => opt(s[0], SET.lang === "en" ? s[2] : s[1], RF.source)).join(""))}</div>
     <div class="f2">${sel("bank", t("rBank"), t("allBanks"), bankOpts(RF.bank))}${sel("approved", t("rApproved"), t("allBanks"), bankOpts(RF.approved))}</div>
   </div>
   <div class="grid2"><button class="btn" style="margin:0" data-rcsv ${rows.length ? "" : "disabled"}>${t("copyCsv")}</button><button class="btn danger" style="margin:0" data-rclear ${active ? "" : "disabled"}>${t("rClear")}</button></div>
@@ -840,14 +843,15 @@ function openDetail(id) {
   const bday = c.icDob ? `${+c.icDob.slice(8, 10)} ${MONTHS_FULL[+c.icDob.slice(5, 7) - 1]}` : "";
   const body = `
   <div class="dhead"><div class="av">${esc(initials(c.name))}</div><h3>${esc(c.name)}</h3><div class="mut">${esc(c.phone || "")}</div>
-    <div style="margin-top:8px"><span class="pill spill" style="--c:${STATUS_COLOR[st.k]}">${L(st)}</span></div></div>
+    <div style="margin-top:8px"><span class="pill spill" style="--c:${STATUS_COLOR[st.k]}">${L(st)}</span>${c.allocated ? ` <span class="pill spill" style="--c:${STATUS_COLOR.allocated}">${L(ALLOC)}</span>` : ""}</div></div>
   <div class="acts">
     <a class="act" ${c.phone ? `href="https://wa.me/${waNum(c.phone)}" target="_blank" rel="noopener"` : ""}>${ICON.chat}${t("whatsapp")}</a>
     <a class="act" ${c.phone ? `href="tel:+${waNum(c.phone)}"` : ""}>${ICON.phone}${t("call")}</a>
     <button class="act" data-edit="${c.id}">${ICON.pen}${t("edit")}</button></div>
   <div class="card"><div class="row"><span class="lbl">${t("status")}</span><span class="mut">${st.step ? t("stepOf", { a: st.step }) + " · " : ""}${L(st)}</span></div>
-    <div class="steps">${[1, 2, 3, 4, 5, 6, 7].map(i => `<i class="${st.step >= i ? "on" : ""}"></i>`).join("")}</div>
+    <div class="steps">${[1, 2, 3, 4, 5, 6].map(i => `<i class="${st.step >= i ? "on" : ""}"></i>`).join("")}</div>
     <div class="sbtns">${STATUS.filter(x => !x.extra).map(x => `<button class="chip ${x.k === c.status ? "on" : ""}" data-status="${x.k}">${L(x)}</button>`).join("")}</div>
+    <div class="sbtns" style="margin-top:8px"><button class="chip ${c.allocated ? "on" : ""}" data-alloc="1">${c.allocated ? "✓ " : ""}${L(ALLOC)}</button></div>
     <div class="mut" style="margin:10px 0 7px">${t("ifRelevant")}</div>
     <div class="sbtns">${STATUS.filter(x => x.extra).map(x => `<button class="chip ${x.k === c.status ? "on" : ""}" data-status="${x.k}">${L(x)}</button>`).join("")}</div>
     ${isClosed(c) ? `<div class="ok" style="margin-top:12px">✓ ${t("allDoneD")}</div>` : ""}</div>
@@ -1064,7 +1068,8 @@ function formHTML(c) {
   <div class="sec">${t("secSale")}</div>
   <div class="fg">
     <div class="f2"><label class="f sel"><span>${t("fStatus")}</span><select name="status">${STATUS.map(s => opt(s.k, L(s), c.status)).join("")}</select></label>
-      <label class="f sel"><span>${t("fSource")}</span><select name="source">${opt("", t("choose"), c.source || "")}${SOURCES.map(s => opt(s[0], SET.lang === "en" ? s[2] : s[1], c.source)).join("")}</select></label></div>
+      <label class="f sel"><span>${L(ALLOC)}</span><select name="allocated">${opt("", "–", c.allocated ? "1" : "")}${opt("1", "✓ " + L(ALLOC), c.allocated ? "1" : "")}</select></label></div>
+    <label class="f sel"><span>${t("fSource")}</span><select name="source">${opt("", t("choose"), c.source || "")}${SOURCES.map(s => opt(s[0], SET.lang === "en" ? s[2] : s[1], c.source)).join("")}</select></label>
     <label class="f"><span>${t("fNext")}</span><input name="followUp" type="date" value="${esc(c.followUp || "")}"></label>
   </div>
   <div class="sec">${t("fPay")}</div>
@@ -1107,6 +1112,7 @@ function readForm() {
     if (n === "brand") { const v = el.value.trim().replace(/\s+/g, " "); c.brand = !v || /^toyota$/i.test(v) ? "Toyota" : v; return; }
     if (n === "ic") { if (el.dataset.full && el.value === maskIc(el.dataset.full)) return; applyIc(c, el.value); return; } // nilai bertopeng (belum disentuh): jangan ubah IC
     if (n === "bankerId") { const b = DB.bankers.find(x => x.id === el.value); const had = c.bankerId; c.bankerId = el.value; if (b) c.banker = b.name; else if (!el.value && had) c.banker = ""; return; }
+    if (n === "allocated") { c.allocated = el.value === "1"; return; }
     c[n] = n === "name" ? properCase(el.value) : el.value.trim();
   });
   // Bank submit yang baru ditaip (belum ditekan Enter) turut dimasukkan sebelum simpan/render semula.
@@ -1146,6 +1152,7 @@ function saveForm() {
   if (SHEET.id) {
     const i = DB.customers.findIndex(x => x.id === SHEET.id), old = DB.customers[i];
     if (old.status !== c.status) { log(c, t("logStatus", { s: L(stat(c.status)) })); markDelivered(c); }
+    if (!!old.allocated !== !!c.allocated) log(c, "Allocated: " + (c.allocated ? "✓" : "✕"));
     c.updatedAt = now; DB.customers[i] = c;
   } else {
     markDelivered(c); c.id = uid(); c.createdAt = now; c.updatedAt = now; log(c, t("logCreated")); DB.customers.push(c);
@@ -1234,8 +1241,8 @@ function download(name, text, type) {
   setTimeout(() => URL.revokeObjectURL(a.href), 2000);
 }
 function exportCSV(rows) {
-  const cols = [["name", t("fName")], ["phone", t("fPhone")], ["ic", t("fIc")], ["status", t("fStatus")], ["brand", t("fBrand")], ["model", t("fModel")], ["variant", t("fVariant")], ["colour", t("fColour")], ["plate", t("fPlate")], ["source", t("fSource")], ["followUp", t("fNext")], ["payment", t("fPay")], ["banks", t("fBanks")], ["bankApproved", t("fApproved")], ["banker", t("fBanker")], ["submitDate", t("fSubmit")], ["registerDate", t("fRegister")], ["renewDate", t("fRenew")], ["job", t("fJob")], ["docs", t("docs")], ["notes", t("fNotes")], ["createdAt", t("created")]];
-  const val = (c, k) => k === "status" ? L(stat(c.status)) : k === "source" ? srcName(c.source) : k === "job" ? L(jobOf(c.job)) : k === "banks" ? (c.banks || []).join(" / ") : k === "payment" ? (c.payment === "cash" ? t("cash") : t("loan")) : k === "docs" ? (c.job ? docCount(c).done + "/" + docCount(c).total : "") : k === "createdAt" ? (c.createdAt || "").slice(0, 10) : k === "brand" ? (c.brand || "Toyota") : (c[k] || "");
+  const cols = [["name", t("fName")], ["phone", t("fPhone")], ["ic", t("fIc")], ["status", t("fStatus")], ["allocated", "Allocated"], ["brand", t("fBrand")], ["model", t("fModel")], ["variant", t("fVariant")], ["colour", t("fColour")], ["plate", t("fPlate")], ["source", t("fSource")], ["followUp", t("fNext")], ["payment", t("fPay")], ["banks", t("fBanks")], ["bankApproved", t("fApproved")], ["banker", t("fBanker")], ["submitDate", t("fSubmit")], ["registerDate", t("fRegister")], ["renewDate", t("fRenew")], ["job", t("fJob")], ["docs", t("docs")], ["notes", t("fNotes")], ["createdAt", t("created")]];
+  const val = (c, k) => k === "status" ? L(stat(c.status)) : k === "allocated" ? (c.allocated ? "Yes" : "") : k === "source" ? srcName(c.source) : k === "job" ? L(jobOf(c.job)) : k === "banks" ? (c.banks || []).join(" / ") : k === "payment" ? (c.payment === "cash" ? t("cash") : t("loan")) : k === "docs" ? (c.job ? docCount(c).done + "/" + docCount(c).total : "") : k === "createdAt" ? (c.createdAt || "").slice(0, 10) : k === "brand" ? (c.brand || "Toyota") : (c[k] || "");
   const q = s => `"${String(s).replace(/"/g, '""')}"`;
   const csv = "﻿" + [cols.map(c => q(c[1])).join(","), ...(rows || live()).map(c => cols.map(([k]) => q(val(c, k))).join(","))].join("\r\n");
   download(`${rows ? "Laporan" : "Data"} Follow Up Customer ${todayISO()}.csv`, csv, "text/csv");
@@ -1247,7 +1254,7 @@ function importJSON(file) {
     try {
       const j = JSON.parse(r.result), arr = Array.isArray(j) ? j : j.customers;
       if (!Array.isArray(arr)) throw new Error("format");
-      const before = live().length; DB.customers = merge(DB.customers, arr.filter(c => c && c.id));
+      const before = live().length; DB.customers = fixStatus(merge(DB.customers, arr.filter(c => c && c.id)));
       if (Array.isArray(j.bankers)) DB.bankers = merge(DB.bankers, j.bankers.filter(b => b && b.id)); saveDB();
       toast(t("imported", { n: Math.max(0, live().length - before) || arr.length })); render();
     } catch (e) { toast("⚠ " + e.message); }
@@ -1271,6 +1278,10 @@ document.addEventListener("click", e => {
   if (d.edit) return openForm(d.edit);
   if (d.status && SHEET && SHEET.mode === "detail") {
     const c = DB.customers.find(x => x.id === SHEET.id); if (c.status !== d.status) { c.status = d.status; log(c, t("logStatus", { s: L(stat(c.status)) })); markDelivered(c); touch(c); saveDB(); syncAfterSave(); }
+    return openDetail(c.id);
+  }
+  if (d.alloc && SHEET && SHEET.mode === "detail") {
+    const c = DB.customers.find(x => x.id === SHEET.id); c.allocated = !c.allocated; log(c, "Allocated: " + (c.allocated ? "✓" : "✕")); touch(c); saveDB(); syncAfterSave();
     return openDetail(c.id);
   }
   if (d.doc && SHEET && SHEET.mode === "detail") {
