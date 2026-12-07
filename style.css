@@ -166,6 +166,10 @@ html[data-theme=light] .cchip{background:#e8e8ed}
 .dhead{text-align:center;padding:10px 0 18px}
 .dhead .av{width:76px;height:76px;font-size:28px;margin:0 auto 12px}
 .dhead h3{margin:0 0 4px;font-size:28px;font-weight:700;letter-spacing:-.028em}
+/* Wan 8 Dec: butang Share PDF (WhatsApp) + Google Contacts di bawah nama & telefon */
+.dbtns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.dbtn{border:0;background:var(--card);box-shadow:var(--shadow);border-radius:980px;padding:7px 14px 7px 8px;font-size:14px;font-weight:600;color:inherit;display:inline-flex;align-items:center;gap:7px;cursor:pointer}
+.dbtn svg{width:24px;height:24px;flex:none}
 .acts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
 .act{background:var(--card);border-radius:14px;padding:12px 4px;display:flex;flex-direction:column;align-items:center;gap:5px;color:var(--acc);font-size:13px;box-shadow:var(--shadow)}
 .act svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8}

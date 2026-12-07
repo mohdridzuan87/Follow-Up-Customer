@@ -29,7 +29,7 @@ const T = {
     complete: "Dokumen", allDone: "Selesai", allDoneD: "Delivered: semua langkah dan dokumen selesai.", followUp: "Follow Up", followHint: "Tekan ✓ bila dah hubungi. Peringatan seterusnya diset 3 hari lagi.",
     late: "Lewat", today: "Hari ini", next7: "7 hari", next7t: "7 hari akan datang", nothingFollow: "Tiada follow up dalam 7 hari.",
     more: "Lagi", newCust: "Customer Baru", editCust: "Edit Customer", cancel: "Batal", save: "Simpan", close: "Tutup", edit: "Edit",
-    secCust: "Maklumat customer", fEmail: "Email", vsoBtn: "Add Data From VSO", vsoTitle: "Pilih order VSO", vsoNone: "Tiada order VSO dalam browser ini. Dalam VSO tekan Follow Up pada order, kemudian Paste di sini.", vsoPaste: "Paste dari VSO", vsoPasteHere: "Tampal di sini", vsoNoClip: "Clipboard tiada data VSO. Dalam VSO tekan Follow Up pada order dahulu.", vsoDone: "Data VSO dimasukkan", fName: "Nama penuh", required: "Wajib", fPhone: "No. telefon", fIc: "No. IC / Passport", ic12: "900101-14-5678",
+    secCust: "Maklumat customer", fEmail: "Email", fAddr: "Alamat", pdfBtn: "Kongsi PDF", vcfBtn: "Google Contacts", pdfTitle: "Maklumat Customer", pdfPersonal: "Maklumat Peribadi", pdfCar: "Maklumat Kereta", pdfBy: "Disediakan oleh", pdfSaved: "PDF dimuat turun. Hantar melalui WhatsApp dari folder Download.", pdfErr: "Gagal buat PDF: ", vcfDone: "Fail kenalan dimuat turun. Buka fail itu dan simpan ke akaun Google.", fDob: "Tarikh lahir", fCode: "Kod model", vsoBtn: "Add Data From VSO", vsoTitle: "Pilih order VSO", vsoNone: "Tiada order VSO dalam browser ini. Dalam VSO tekan Follow Up pada order, kemudian Paste di sini.", vsoPaste: "Paste dari VSO", vsoPasteHere: "Tampal di sini", vsoNoClip: "Clipboard tiada data VSO. Dalam VSO tekan Follow Up pada order dahulu.", vsoDone: "Data VSO dimasukkan", fName: "Nama penuh", required: "Wajib", fPhone: "No. telefon", fIc: "No. IC / Passport", ic12: "900101-14-5678",
     fJob: "Jenis pekerjaan", notChosen: "Belum pilih", icNote: "IC Malaysia: tarikh lahir diambil automatik untuk birthday. Warga asing: isi no. passport.",
     secCar: "Kereta", fBrand: "Jenama", typeOrPick: "Taip atau pilih", otherBrand: "Jenama lain…", fModel: "Model", fVariant: "Variant", fColour: "Warna", optional: "Pilihan",
     fPlate: "No. plat", secSale: "Jualan", fStatus: "Status", fSource: "Sumber Lead", choose: "Pilih", fNext: "Follow up seterusnya",
@@ -103,7 +103,7 @@ secTools: "Alat", tRenew: "Renewal Roadtax & Insurance", tRenewD: "Peringatan ta
     complete: "Documents", allDone: "All complete", allDoneD: "Delivered: all steps and documents complete.", followUp: "Follow Up", followHint: "Tap ✓ once contacted. Next reminder is set 3 days later.",
     late: "Overdue", today: "Today", next7: "7 days", next7t: "Next 7 days", nothingFollow: "No follow ups in the next 7 days.",
     more: "More", newCust: "New Customer", editCust: "Edit Customer", cancel: "Cancel", save: "Save", close: "Close", edit: "Edit",
-    secCust: "Customer details", fEmail: "Email", vsoBtn: "Add Data From VSO", vsoTitle: "Choose a VSO order", vsoNone: "No VSO orders in this browser. In VSO tap Follow Up on an order, then Paste here.", vsoPaste: "Paste from VSO", vsoPasteHere: "Paste here", vsoNoClip: "Clipboard has no VSO data. In VSO tap Follow Up on an order first.", vsoDone: "VSO data added", fName: "Full name", required: "Required", fPhone: "Phone no.", fIc: "IC / Passport no.", ic12: "900101-14-5678",
+    secCust: "Customer details", fEmail: "Email", fAddr: "Address", pdfBtn: "Share PDF", vcfBtn: "Google Contacts", pdfTitle: "Customer Information", pdfPersonal: "Personal Information", pdfCar: "Car Information", pdfBy: "Prepared by", pdfSaved: "PDF downloaded. Send it on WhatsApp from your Downloads.", pdfErr: "Could not make the PDF: ", vcfDone: "Contact file downloaded. Open it and save to your Google account.", fDob: "Date of birth", fCode: "Model code", vsoBtn: "Add Data From VSO", vsoTitle: "Choose a VSO order", vsoNone: "No VSO orders in this browser. In VSO tap Follow Up on an order, then Paste here.", vsoPaste: "Paste from VSO", vsoPasteHere: "Paste here", vsoNoClip: "Clipboard has no VSO data. In VSO tap Follow Up on an order first.", vsoDone: "VSO data added", fName: "Full name", required: "Required", fPhone: "Phone no.", fIc: "IC / Passport no.", ic12: "900101-14-5678",
     fJob: "Employment type", notChosen: "Not chosen", icNote: "Malaysian IC: date of birth is taken automatically for birthdays. Foreigners: enter the passport no.",
     secCar: "Car", fBrand: "Brand", typeOrPick: "Type or pick", otherBrand: "Other brand…", fModel: "Model", fVariant: "Variant", fColour: "Colour", optional: "Optional",
     fPlate: "Plate no.", secSale: "Sale", fStatus: "Status", fSource: "Lead Source", choose: "Choose", fNext: "Next follow up",
@@ -314,6 +314,8 @@ const ICON = {
   // WhatsApp bulat hijau (Wan 4 Dec): bulatan hijau + gelembung + gagang putih
   chat: '<svg class="wa" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#25D366" stroke="none"/><path d="M6.3 17.7l.9-2.5a6 6 0 1 1 2.3 2.1z" fill="none" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/><path d="M9.7 9.2c.2-.4.5-.5.8-.5h.3c.2 0 .3.1.4.3l.5 1.2c.1.2 0 .4-.1.5l-.4.5c.4.8 1 1.4 1.8 1.8l.5-.4c.1-.1.3-.2.5-.1l1.2.5c.2.1.3.2.3.4v.3c0 .3-.1.6-.5.8-.5.3-1.3.3-2.4-.2a7 7 0 0 1-2.9-2.9c-.5-1.1-.5-1.9-.2-2.4z" fill="#fff" stroke="none"/></svg>',
   check: '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+  // Kenalan Google (Wan 8 Dec): bulatan biru + orang putih
+  contact: '<svg class="ct" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#1a73e8" stroke="none"/><circle cx="12" cy="9.3" r="3.2" fill="#fff" stroke="none"/><path d="M6.4 17.6c.8-2.6 3-4 5.6-4s4.8 1.4 5.6 4z" fill="#fff" stroke="none"/></svg>',
   phone: '<svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>',
   pen: '<svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>',
   search: '<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>',
@@ -863,12 +865,14 @@ function closeSheet() { $("#sheetWrap").hidden = true; document.body.style.overf
 function openDetail(id) {
   const c = DB.customers.find(x => x.id === id); if (!c) return;
   SHEET = { mode: "detail", id };
+  loadJsPdf().catch(() => {}); // sedia untuk butang Share PDF
   const st = stat(c.status), d = docCount(c), docs = docList(c), fl = flowOf(c), si = fl.findIndex(x => x.k === c.status) + 1;
   const kv = (k, v) => `<div class="kv"><span>${k}</span><span>${v ? esc(v) : `<span class="mut">${t("notFilled")}</span>`}</span></div>`;
   const banks = (c.banks || []).join(", ");
   const bday = c.icDob ? `${+c.icDob.slice(8, 10)} ${MONTHS_FULL[+c.icDob.slice(5, 7) - 1]}` : "";
   const body = `
-  <div class="dhead"><div class="av">${esc(initials(c.name))}</div><h3>${esc(c.name)}</h3><div class="mut">${esc(c.phone || "")}</div>
+  <div class="dhead"><div class="av">${esc(initials(c.name))}</div><h3>${esc(c.name)}</h3><div class="mut">${esc(c.phone || "")}</div>${c.email ? `<div class="mut">${esc(c.email)}</div>` : ""}
+    <div class="dbtns"><button type="button" class="dbtn" data-pdf="${c.id}">${ICON.chat}${t("pdfBtn")}</button><button type="button" class="dbtn" data-vcf="${c.id}">${ICON.contact}${t("vcfBtn")}</button></div>
     <div style="margin-top:8px"><span class="pill spill" style="--c:${STATUS_COLOR[st.k]}">${L(st)}</span>${carPill(c) ? " " + carPill(c) : ""}</div></div>
   <div class="acts">
     <a class="act" ${c.phone ? `href="https://wa.me/${waNum(c.phone)}" target="_blank" rel="noopener"` : ""}>${ICON.chat}${t("whatsapp")}</a>
@@ -893,7 +897,7 @@ function openDetail(id) {
   <div class="card">${kv(t("fSource"), srcName(c.source))}${kv(t("followUp"), fmtDate(c.followUp))}${kv(t("fPay"), c.payment === "cash" ? t("cash") : c.payment === "loan" ? t("loan") : "")}
     ${c.payment !== "cash" ? kv(t("fBanks"), banks) + kv(t("fApproved"), c.bankApproved) + kv(t("fBanker"), c.banker) + kv(t("fSubmit"), fmtDate(c.submitDate)) : ""}${kv(t("fRegister"), fmtDate(c.registerDate))}${c.renewDate ? kv(t("fRenew"), fmtDate(c.renewDate)) : ""}</div>
   <div class="sec">${t("personal")}</div>
-  <div class="card">${kv(t("fEmail"), c.email)}${kv(t("fIc"), c.ic ? maskIc(c.ic) : c.icLast4 ? "••••••-••-****" : "")}${kv(t("birthday"), bday)}${kv(t("created"), fmtDate((c.createdAt || "").slice(0, 10)))}${kv(t("fNotes"), c.notes)}</div>
+  <div class="card">${kv(t("fEmail"), c.email)}${kv(t("fAddr"), c.address)}${kv(t("fIc"), c.ic ? maskIc(c.ic) : c.icLast4 ? "••••••-••-****" : "")}${kv(t("birthday"), bday)}${kv(t("created"), fmtDate((c.createdAt || "").slice(0, 10)))}${kv(t("fNotes"), c.notes)}</div>
   ${isActive(c) ? `<button class="btn" data-done="${c.id}">✓ ${t("doneFollow")}</button>` : ""}
   ${c.icDob || c.registerDate || c.renewDate ? `<button class="btn" data-calone="${c.id}">📅 ${t("calOne")}</button>` : ""}
   ${(c.logs || []).length ? `<div class="sec">${t("history")}</div><div class="card">${c.logs.slice(0, 15).map(l => `<div class="log">${fmtDate(l.t.slice(0, 10))} · ${esc(l.text)}</div>`).join("")}</div>` : ""}`;
@@ -1022,6 +1026,10 @@ function applyVso(o) {
   c.phone = fmtTel(s(d.tel_mobile) || s(d.tel_home) || s(d.tel_office));
   applyIc(c, d.ic);
   c.email = s(d.email);
+  // Wan 8 Dec: alamat dari VSO (address + postcode; postcode ditambah jika belum ada dalam alamat).
+  const pc = s(d.postcode); let ad = s(d.address).replace(/\s*\n\s*/g, ", ");
+  if (pc && !ad.includes(pc)) ad = ad ? ad.replace(/[,\s]+$/, "") + ", " + pc : pc;
+  c.address = ad;
   // Wan 5 Dec: "Submitted to bank" diisi automatik dengan tarikh order VSO (jika ada).
   if (/^\d{4}-\d{2}-\d{2}$/.test(s(d.date))) c.submitDate = s(d.date);
   if (car.model) { c.brand = "Toyota"; c.model = car.model; c.variant = car.variant; }
@@ -1083,6 +1091,7 @@ function formHTML(c) {
     <div class="f2"><label class="f"><span>${t("fPhone")}</span><input name="phone" type="tel" inputmode="tel" placeholder="012-345 6789" value="${esc(c.phone || "")}"></label>
       <label class="f"><span>${t("fIc")}</span><input name="ic" autocapitalize="characters" autocomplete="off" placeholder="${c.icLast4 && !c.ic ? "••••••-••-****" : t("ic12")}" value="${esc(c.ic ? maskIc(c.ic) : "")}" data-full="${esc(c.ic || "")}" maxlength="30"></label></div>
     <label class="f"><span>${t("fEmail")}</span><input name="email" type="email" inputmode="email" autocapitalize="none" autocomplete="off" placeholder="nama@email.com" value="${esc(c.email || "")}"></label>
+    <label class="f"><span>${t("fAddr")}</span><textarea name="address" rows="3" placeholder="${t("optional")}">${esc(c.address || "")}</textarea></label>
     <label class="f sel"><span>${t("fJob")}</span><select name="job">${opt("", t("notChosen"), c.job || "")}${JOBS.map(j => opt(j.k, L(j), c.job)).join("")}</select></label>
   </div><p class="note">${t("icNote")}</p>
   <div class="sec">${t("secCar")}</div>
@@ -1271,11 +1280,90 @@ function download(name, text, type) {
   setTimeout(() => URL.revokeObjectURL(a.href), 2000);
 }
 function exportCSV(rows) {
-  const cols = [["name", t("fName")], ["phone", t("fPhone")], ["ic", t("fIc")], ["status", t("fStatus")], ["carstat", t("carStatus")], ["brand", t("fBrand")], ["model", t("fModel")], ["variant", t("fVariant")], ["colour", t("fColour")], ["plate", t("fPlate")], ["source", t("fSource")], ["followUp", t("fNext")], ["payment", t("fPay")], ["banks", t("fBanks")], ["bankApproved", t("fApproved")], ["banker", t("fBanker")], ["submitDate", t("fSubmit")], ["registerDate", t("fRegister")], ["renewDate", t("fRenew")], ["job", t("fJob")], ["docs", t("docs")], ["notes", t("fNotes")], ["createdAt", t("created")]];
+  const cols = [["name", t("fName")], ["phone", t("fPhone")], ["ic", t("fIc")], ["email", t("fEmail")], ["address", t("fAddr")], ["status", t("fStatus")], ["carstat", t("carStatus")], ["brand", t("fBrand")], ["model", t("fModel")], ["variant", t("fVariant")], ["colour", t("fColour")], ["plate", t("fPlate")], ["source", t("fSource")], ["followUp", t("fNext")], ["payment", t("fPay")], ["banks", t("fBanks")], ["bankApproved", t("fApproved")], ["banker", t("fBanker")], ["submitDate", t("fSubmit")], ["registerDate", t("fRegister")], ["renewDate", t("fRenew")], ["job", t("fJob")], ["docs", t("docs")], ["notes", t("fNotes")], ["createdAt", t("created")]];
   const val = (c, k) => k === "status" ? L(stat(c.status)) : k === "carstat" ? (c.allocated ? L(ALLOC) : c.allocating ? L(ALLOCING) : "") : k === "source" ? srcName(c.source) : k === "job" ? L(jobOf(c.job)) : k === "banks" ? (c.banks || []).join(" / ") : k === "payment" ? (c.payment === "cash" ? t("cash") : t("loan")) : k === "docs" ? (c.job ? docCount(c).done + "/" + docCount(c).total : "") : k === "createdAt" ? (c.createdAt || "").slice(0, 10) : k === "brand" ? (c.brand || "Toyota") : (c[k] || "");
   const q = s => `"${String(s).replace(/"/g, '""')}"`;
   const csv = "﻿" + [cols.map(c => q(c[1])).join(","), ...(rows || live()).map(c => cols.map(([k]) => q(val(c, k))).join(","))].join("\r\n");
   download(`${rows ? "Laporan" : "Data"} Follow Up Customer ${todayISO()}.csv`, csv, "text/csv");
+}
+/* ---------- PDF customer + Google Contacts (Wan 8 Dec 2026) ---------- */
+// jsPDF (vendor, sama seperti VSO) dimuat bila butiran customer dibuka, supaya butang Share PDF terus buka
+// lembaran kongsi (iPhone perlukan sentuhan pengguna yang masih "segar"; muat skrip dahulu akan menghilangkannya).
+let jsPdfP = null;
+function loadJsPdf() {
+  if (window.jspdf) return Promise.resolve(window.jspdf);
+  return jsPdfP = jsPdfP || new Promise((res, rej) => {
+    const s = document.createElement("script"); s.src = "jspdf.umd.min.js?v=79";
+    s.onload = () => res(window.jspdf); s.onerror = () => { jsPdfP = null; rej(new Error("jsPDF")); };
+    document.head.appendChild(s);
+  });
+}
+const fileSafe = s => String(s || "Customer").replace(/[\\/:*?"<>|]+/g, " ").replace(/\s+/g, " ").trim();
+const dobOf = c => c.icDob ? `${+c.icDob.slice(8, 10)} ${MONTHS_FULL[+c.icDob.slice(5, 7) - 1]} ${c.icDob.slice(0, 4)}` : "";
+function pdfRows(c) {
+  // IC/passport PENUH dalam PDF (untuk bank/insurans); di skrin app kekal bertopeng.
+  const personal = [[t("fName"), c.name], [t("fPhone"), c.phone], [t("fIc"), c.ic], [t("fDob"), dobOf(c)], [t("fEmail"), c.email], [t("fAddr"), c.address]];
+  const car = [[t("fBrand"), c.brand || "Toyota"], [t("fModel"), c.model], [t("fVariant"), c.variant], [t("fCode"), carCodeOf(c)], [t("fColour"), c.colour], [t("fPlate"), c.plate],
+    [t("fStatus"), L(stat(c.status))], [t("fPay"), c.payment === "cash" ? t("cash") : t("loan")],
+    ...(c.payment !== "cash" ? [[t("fApproved"), c.bankApproved], [t("fSubmit"), fmtDate(c.submitDate)]] : []),
+    [t("fRegister"), fmtDate(c.registerDate)], [t("fRenew"), fmtDate(c.renewDate)]];
+  const keep = a => a.filter(([, v]) => String(v || "").trim());
+  return { personal: keep(personal), car: keep(car) };
+}
+function buildPdf(c) {
+  const { jsPDF } = window.jspdf, doc = new jsPDF({ unit: "mm", format: "a4" });
+  const W = 210, M = 18, LW = 48; let y = 22;
+  doc.setFont("helvetica", "bold"); doc.setFontSize(18); doc.text(t("pdfTitle"), M, y);
+  y += 7; doc.setFont("helvetica", "normal"); doc.setFontSize(10); doc.setTextColor(110);
+  doc.text(`${t("pdfBy")} ${SET.name || "Wan Jasni"} · ${fmtDate(todayISO())}`, M, y); doc.setTextColor(0);
+  const { personal, car } = pdfRows(c);
+  const section = (title, rows) => {
+    y += 12; doc.setFillColor(242, 242, 247); doc.roundedRect(M, y - 5.5, W - 2 * M, 8.5, 2, 2, "F");
+    doc.setFont("helvetica", "bold"); doc.setFontSize(12); doc.text(title, M + 3, y); y += 4;
+    doc.setFontSize(11);
+    rows.forEach(([k, v]) => {
+      const lines = doc.splitTextToSize(String(v), W - 2 * M - LW);
+      y += 7; doc.setFont("helvetica", "normal"); doc.setTextColor(110); doc.text(k, M + 3, y);
+      doc.setTextColor(0); doc.setFont("helvetica", "bold"); doc.text(lines, M + LW, y);
+      y += (lines.length - 1) * 5;
+    });
+  };
+  section(t("pdfPersonal"), personal);
+  section(t("pdfCar"), car);
+  doc.setFont("helvetica", "normal"); doc.setFontSize(8); doc.setTextColor(150); doc.text("Follow Up Cust", M, 287);
+  return doc.output("blob");
+}
+async function sharePdf(c) {
+  if (!c) return;
+  let blob;
+  try { await loadJsPdf(); blob = buildPdf(c); } catch (e) { return toast(t("pdfErr") + e.message); }
+  const name = `${fileSafe(c.name)} - ${t("pdfTitle")}.pdf`, file = new File([blob], name, { type: "application/pdf" });
+  // Lembaran kongsi phone (pilih WhatsApp). Tiada sokongan / disekat: muat turun PDF.
+  if (navigator.canShare && navigator.canShare({ files: [file] })) {
+    try { await navigator.share({ files: [file], title: name }); return; } catch (e) { if (e.name === "AbortError") return; }
+  }
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000); toast(t("pdfSaved"));
+}
+// Google Contacts: fail vCard (.vcf). Android: buka fail > Contacts > simpan ke akaun Google. iPhone: Add to Contacts.
+// Nota: IC, kereta (model/variant/warna) dan no. plat dalam Notes kenalan.
+function vcfOf(c) {
+  const e = s => String(s || "").replace(/\\/g, "\\\\").replace(/\r?\n/g, "\\n").replace(/([,;])/g, "\\$1");
+  const car = [c.brand && !/^toyota$/i.test(c.brand) ? c.brand : "Toyota", c.variant || c.model].filter(Boolean).join(" ");
+  const note = [c.ic ? "IC: " + c.ic : "", c.model || c.variant ? "Car: " + car + (c.model && c.variant && !c.variant.startsWith(c.model) ? " (" + c.model + ")" : "") : "",
+    c.colour ? "Colour: " + c.colour : "", c.plate ? "Plate: " + c.plate : ""].filter(Boolean).join("\n");
+  const L2 = ["BEGIN:VCARD", "VERSION:3.0", `N:;${e(c.name)};;;`, `FN:${e(c.name)}`];
+  if (c.phone) L2.push(`TEL;TYPE=CELL:+${waNum(c.phone)}`);
+  if (c.email) L2.push(`EMAIL;TYPE=INTERNET:${e(c.email)}`);
+  if (c.address) { const pc = (String(c.address).match(/(?:^|\D)(\d{5})(?!\d)/g) || []).pop(); L2.push(`ADR;TYPE=HOME:;;${e(c.address)};;;${pc ? pc.replace(/\D/g, "") : ""};Malaysia`); }
+  if (note) L2.push(`NOTE:${e(note)}`);
+  L2.push("END:VCARD");
+  return L2.join("\r\n") + "\r\n";
+}
+function exportContact(c) {
+  if (!c) return;
+  download(`${fileSafe(c.name)}.vcf`, vcfOf(c), "text/vcard");
+  toast(t("vcfDone"));
 }
 function exportJSON() { download(`Data Follow Up Customer ${todayISO()}.json`, JSON.stringify({ app: "Follow Up Cust", version: 2, customers: DB.customers, bankers: DB.bankers }, null, 1), "application/json"); }
 function importJSON(file) {
@@ -1306,6 +1394,8 @@ document.addEventListener("click", e => {
   if (d.open) return openDetail(d.open);
   if (d.done) { markFollowed(d.done); if (SHEET && SHEET.mode === "detail") openDetail(SHEET.id); else render(); return; }
   if (d.edit) return openForm(d.edit);
+  if (d.pdf) return sharePdf(DB.customers.find(x => x.id === d.pdf));
+  if (d.vcf) return exportContact(DB.customers.find(x => x.id === d.vcf));
   if (d.status && SHEET && SHEET.mode === "detail") {
     const c = DB.customers.find(x => x.id === SHEET.id); if (c.status !== d.status) { c.status = d.status; log(c, t("logStatus", { s: L(stat(c.status)) })); markDelivered(c); touch(c); saveDB(); syncAfterSave(); }
     return openDetail(c.id);
