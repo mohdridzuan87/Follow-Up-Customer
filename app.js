@@ -29,7 +29,7 @@ const T = {
     complete: "Dokumen", allDone: "Selesai", allDoneD: "Delivered: semua langkah dan dokumen selesai.", followUp: "Follow Up", followHint: "Tekan ✓ bila dah hubungi. Peringatan seterusnya diset 3 hari lagi.",
     late: "Lewat", today: "Hari ini", next7: "7 hari", next7t: "7 hari akan datang", nothingFollow: "Tiada follow up dalam 7 hari.",
     more: "Lagi", newCust: "Customer Baru", editCust: "Edit Customer", cancel: "Batal", save: "Simpan", close: "Tutup", edit: "Edit",
-    secCust: "Maklumat customer", fEmail: "Email", fAddr: "Alamat", pdfBtn: "Kongsi PDF", vcfBtn: "Save To Contacts", pdfTitle: "Maklumat Customer", pdfPersonal: "Maklumat Peribadi", pdfCar: "Maklumat Kereta", pdfBy: "Disediakan oleh", pdfSaved: "PDF dimuat turun. Hantar melalui WhatsApp dari folder Download.", pdfErr: "Gagal buat PDF: ", vcfDone: "Fail kenalan dimuat turun. Buka fail itu dan simpan ke akaun Google.", fDob: "Tarikh lahir", fCode: "Kod model", vsoBtn: "Add Data From VSO", vsoTitle: "Pilih order VSO", vsoNone: "Tiada order VSO dalam browser ini. Dalam VSO tekan Follow Up pada order, kemudian Paste di sini.", vsoPaste: "Paste dari VSO", vsoPasteHere: "Tampal di sini", vsoNoClip: "Clipboard tiada data VSO. Dalam VSO tekan Follow Up pada order dahulu.", vsoDone: "Data VSO dimasukkan", fName: "Nama penuh", required: "Wajib", fPhone: "No. telefon", fIc: "No. IC / Passport", ic12: "900101-14-5678",
+    secCust: "Maklumat customer", fEmail: "Email", fAddr: "Alamat", pdfBtn: "Kongsi PDF", vcfBtn: "Save To Contacts", pdfTitle: "Maklumat Customer", pdfPersonal: "Maklumat Peribadi", pdfCar: "Maklumat Kereta", pdfSale: "Maklumat Jualan", pdfBy: "Disediakan oleh", pdfSaved: "PDF dimuat turun. Hantar melalui WhatsApp dari folder Download.", pdfErr: "Gagal buat PDF: ", vcfDone: "Fail kenalan dimuat turun. Buka fail itu dan simpan ke akaun Google.", fDob: "Tarikh lahir", fCode: "Kod model", vsoBtn: "Add Data From VSO", vsoTitle: "Pilih order VSO", vsoNone: "Tiada order VSO dalam browser ini. Dalam VSO tekan Follow Up pada order, kemudian Paste di sini.", vsoPaste: "Paste dari VSO", vsoPasteHere: "Tampal di sini", vsoNoClip: "Clipboard tiada data VSO. Dalam VSO tekan Follow Up pada order dahulu.", vsoDone: "Data VSO dimasukkan", fName: "Nama penuh", required: "Wajib", fPhone: "No. telefon", fIc: "No. IC / Passport", ic12: "900101-14-5678",
     fJob: "Jenis pekerjaan", notChosen: "Belum pilih", icNote: "IC Malaysia: tarikh lahir diambil automatik untuk birthday. Warga asing: isi no. passport.",
     secCar: "Kereta", fBrand: "Jenama", typeOrPick: "Taip atau pilih", otherBrand: "Jenama lain…", fModel: "Model", fVariant: "Variant", fColour: "Warna", optional: "Pilihan",
     fPlate: "No. plat", secSale: "Jualan", fStatus: "Status", fSource: "Sumber Lead", choose: "Pilih", fNext: "Follow up seterusnya",
@@ -103,7 +103,7 @@ secTools: "Alat", tRenew: "Renewal Roadtax & Insurance", tRenewD: "Peringatan ta
     complete: "Documents", allDone: "All complete", allDoneD: "Delivered: all steps and documents complete.", followUp: "Follow Up", followHint: "Tap ✓ once contacted. Next reminder is set 3 days later.",
     late: "Overdue", today: "Today", next7: "7 days", next7t: "Next 7 days", nothingFollow: "No follow ups in the next 7 days.",
     more: "More", newCust: "New Customer", editCust: "Edit Customer", cancel: "Cancel", save: "Save", close: "Close", edit: "Edit",
-    secCust: "Customer details", fEmail: "Email", fAddr: "Address", pdfBtn: "Share PDF", vcfBtn: "Save To Contacts", pdfTitle: "Customer Information", pdfPersonal: "Personal Information", pdfCar: "Car Information", pdfBy: "Prepared by", pdfSaved: "PDF downloaded. Send it on WhatsApp from your Downloads.", pdfErr: "Could not make the PDF: ", vcfDone: "Contact file downloaded. Open it and save to your Google account.", fDob: "Date of birth", fCode: "Model code", vsoBtn: "Add Data From VSO", vsoTitle: "Choose a VSO order", vsoNone: "No VSO orders in this browser. In VSO tap Follow Up on an order, then Paste here.", vsoPaste: "Paste from VSO", vsoPasteHere: "Paste here", vsoNoClip: "Clipboard has no VSO data. In VSO tap Follow Up on an order first.", vsoDone: "VSO data added", fName: "Full name", required: "Required", fPhone: "Phone no.", fIc: "IC / Passport no.", ic12: "900101-14-5678",
+    secCust: "Customer details", fEmail: "Email", fAddr: "Address", pdfBtn: "Share PDF", vcfBtn: "Save To Contacts", pdfTitle: "Customer Information", pdfPersonal: "Personal Information", pdfCar: "Car Information", pdfSale: "Sale Information", pdfBy: "Prepared by", pdfSaved: "PDF downloaded. Send it on WhatsApp from your Downloads.", pdfErr: "Could not make the PDF: ", vcfDone: "Contact file downloaded. Open it and save to your Google account.", fDob: "Date of birth", fCode: "Model code", vsoBtn: "Add Data From VSO", vsoTitle: "Choose a VSO order", vsoNone: "No VSO orders in this browser. In VSO tap Follow Up on an order, then Paste here.", vsoPaste: "Paste from VSO", vsoPasteHere: "Paste here", vsoNoClip: "Clipboard has no VSO data. In VSO tap Follow Up on an order first.", vsoDone: "VSO data added", fName: "Full name", required: "Required", fPhone: "Phone no.", fIc: "IC / Passport no.", ic12: "900101-14-5678",
     fJob: "Employment type", notChosen: "Not chosen", icNote: "Malaysian IC: date of birth is taken automatically for birthdays. Foreigners: enter the passport no.",
     secCar: "Car", fBrand: "Brand", typeOrPick: "Type or pick", otherBrand: "Other brand…", fModel: "Model", fVariant: "Variant", fColour: "Colour", optional: "Optional",
     fPlate: "Plate no.", secSale: "Sale", fStatus: "Status", fSource: "Lead Source", choose: "Choose", fNext: "Next follow up",
@@ -1292,45 +1292,67 @@ function exportCSV(rows) {
 let jsPdfP = null;
 function loadJsPdf() {
   if (window.jspdf) return Promise.resolve(window.jspdf);
-  return jsPdfP = jsPdfP || new Promise((res, rej) => {
-    const s = document.createElement("script"); s.src = "jspdf.umd.min.js?v=81";
-    s.onload = () => res(window.jspdf); s.onerror = () => { jsPdfP = null; rej(new Error("jsPDF")); };
-    document.head.appendChild(s);
-  });
+  const js = src => new Promise((res, rej) => { const s = document.createElement("script"); s.src = src; s.onload = res; s.onerror = () => rej(new Error(src)); document.head.appendChild(s); });
+  // Wan 8 Dec: font Inter (paling hampir SF Pro apple.com, lesen OFL) Regular + SemiBold, subset Latin.
+  return jsPdfP = jsPdfP || Promise.all([js("jspdf.umd.min.js?v=82"), window.INTER_PDF ? 0 : js("inter-pdf.js?v=82")]).then(() => window.jspdf).catch(e => { jsPdfP = null; throw e; });
 }
 const fileSafe = s => String(s || "Customer").replace(/[\\/:*?"<>|]+/g, " ").replace(/\s+/g, " ").trim();
 const dobOf = c => c.icDob ? `${+c.icDob.slice(8, 10)} ${MONTHS_FULL[+c.icDob.slice(5, 7) - 1]} ${c.icDob.slice(0, 4)}` : "";
+// Wan 8 Dec: SEMUA medan dipapar (kosong = "–"); tiada "Prepared by"/tarikh. [label, nilai, lebar penuh?]
 function pdfRows(c) {
-  // IC/passport PENUH dalam PDF (untuk bank/insurans); di skrin app kekal bertopeng.
-  const personal = [[t("fName"), c.name], [t("fPhone"), c.phone], [t("fIc"), c.ic], [t("fDob"), dobOf(c)], [t("fEmail"), c.email], [t("fAddr"), c.address]];
-  const car = [[t("fBrand"), c.brand || "Toyota"], [t("fModel"), c.model], [t("fVariant"), c.variant], [t("fCode"), carCodeOf(c)], [t("fColour"), c.colour], [t("fPlate"), c.plate],
-    [t("fStatus"), L(stat(c.status))], [t("fPay"), c.payment === "cash" ? t("cash") : t("loan")],
-    ...(c.payment !== "cash" ? [[t("fApproved"), c.bankApproved], [t("fSubmit"), fmtDate(c.submitDate)]] : []),
-    [t("fRegister"), fmtDate(c.registerDate)], [t("fRenew"), fmtDate(c.renewDate)]];
-  const keep = a => a.filter(([, v]) => String(v || "").trim());
-  return { personal: keep(personal), car: keep(car) };
+  // IC/passport PENUH dalam PDF (untuk bank/insurans; keputusan Wan 8 Dec); di skrin app kekal bertopeng.
+  const personal = [[t("fName"), c.name, 1], [t("fPhone"), c.phone], [t("fIc"), c.ic], [t("fDob"), dobOf(c)], [t("fJob"), c.job ? L(jobOf(c.job)) : ""], [t("fEmail"), c.email, 1], [t("fAddr"), c.address, 1]];
+  const car = [[t("fBrand"), c.brand || "Toyota"], [t("fModel"), c.model], [t("fVariant"), c.variant, 1], [t("fCode"), carCodeOf(c)], [t("fColour"), c.colour], [t("fPlate"), c.plate],
+    [t("carStatus"), c.allocated ? L(ALLOC) : c.allocating ? L(ALLOCING) : ""], [t("fRegister"), fmtDate(c.registerDate)], [t("fRenew"), fmtDate(c.renewDate)]];
+  const loan = c.payment !== "cash";
+  const sale = [[t("fStatus"), L(stat(c.status))], [t("fPay"), loan ? t("loan") : t("cash")],
+    ...(loan ? [[t("fBanks"), (c.banks || []).join(", "), 1], [t("fApproved"), c.bankApproved], [t("fBanker"), c.banker], [t("fSubmit"), fmtDate(c.submitDate)]] : [])];
+  return { personal, car, sale };
 }
+// Gaya apple.com: putih, teks #1d1d1f, label #6e6e73, kad #f5f5f7 bucu bulat, garis halus #d2d2d7, font Inter.
 function buildPdf(c) {
   const { jsPDF } = window.jspdf, doc = new jsPDF({ unit: "mm", format: "a4" });
-  const W = 210, M = 18, LW = 48; let y = 22;
-  doc.setFont("helvetica", "bold"); doc.setFontSize(18); doc.text(t("pdfTitle"), M, y);
-  y += 7; doc.setFont("helvetica", "normal"); doc.setFontSize(10); doc.setTextColor(110);
-  doc.text(`${t("pdfBy")} ${SET.name || "Wan Jasni"} · ${fmtDate(todayISO())}`, M, y); doc.setTextColor(0);
-  const { personal, car } = pdfRows(c);
-  const section = (title, rows) => {
-    y += 12; doc.setFillColor(242, 242, 247); doc.roundedRect(M, y - 5.5, W - 2 * M, 8.5, 2, 2, "F");
-    doc.setFont("helvetica", "bold"); doc.setFontSize(12); doc.text(title, M + 3, y); y += 4;
-    doc.setFontSize(11);
-    rows.forEach(([k, v]) => {
-      const lines = doc.splitTextToSize(String(v), W - 2 * M - LW);
-      y += 7; doc.setFont("helvetica", "normal"); doc.setTextColor(110); doc.text(k, M + 3, y);
-      doc.setTextColor(0); doc.setFont("helvetica", "bold"); doc.text(lines, M + LW, y);
-      y += (lines.length - 1) * 5;
+  const F = window.INTER_PDF;
+  doc.addFileToVFS("Inter-Regular.ttf", F.Regular); doc.addFont("Inter-Regular.ttf", "Inter", "normal");
+  doc.addFileToVFS("Inter-SemiBold.ttf", F.SemiBold); doc.addFont("Inter-SemiBold.ttf", "Inter", "bold");
+  const INK = [29, 29, 31], GREY = [110, 110, 115], CARD = [245, 245, 247], LINE = [210, 210, 215];
+  const W = 210, M = 16, CW = W - 2 * M, PX = 7, GAP = 8, COL = (CW - 2 * PX - GAP) / 2;
+  const font = (w, size, col) => { doc.setFont("Inter", w); doc.setFontSize(size); doc.setTextColor(...col); };
+  const val = v => String(v || "").trim();
+  let y = 24;
+  font("bold", 11, GREY); doc.text(t("pdfTitle"), M, y);
+  y += 12; font("bold", 28, INK); doc.setCharSpace(-0.12);
+  const nm = doc.splitTextToSize(val(c.name) || "–", CW); doc.text(nm, M, y); doc.setCharSpace(0); y += (nm.length - 1) * 11;
+  const sub = [c.variant || c.model ? [c.brand || "Toyota", c.variant || c.model].join(" ") : "", c.colour].filter(Boolean).join(" · ");
+  if (sub) { y += 8; font("normal", 12, GREY); doc.text(sub, M, y); }
+  y += 6;
+  const section = (title, items) => {
+    // Susun baris: dua kolum, medan "penuh" satu baris sendiri.
+    const rows = []; let cur = [];
+    items.forEach(it => { if (it[2]) { if (cur.length) rows.push(cur); rows.push([it]); cur = []; } else { cur.push(it); if (cur.length === 2) { rows.push(cur); cur = []; } } });
+    if (cur.length) rows.push(cur);
+    font("normal", 11.5, INK);
+    const lay = rows.map(r => { const lines = r.map(([, v, full]) => doc.splitTextToSize(val(v) || "–", full ? CW - 2 * PX : COL)); return { r, lines, h: 12 + (Math.max(...lines.map(l => l.length)) - 1) * 5 }; });
+    const cardH = lay.reduce((a, x) => a + x.h, 0) + 2;
+    if (y + 14 + cardH > 285) { doc.addPage(); y = 20; }
+    y += 10; font("bold", 15, INK); doc.text(title, M, y);
+    y += 4; doc.setFillColor(...CARD); doc.roundedRect(M, y, CW, cardH, 4, 4, "F");
+    let ry = y + 1;
+    lay.forEach((x, i) => {
+      if (i) { doc.setDrawColor(...LINE); doc.setLineWidth(0.2); doc.line(M + PX, ry, M + CW - PX, ry); }
+      x.r.forEach(([k, v], j) => {
+        const cx = M + PX + j * (COL + GAP);
+        font("normal", 9, GREY); doc.text(k, cx, ry + 5);
+        font("normal", 11.5, val(v) ? INK : [174, 174, 178]); doc.text(x.lines[j], cx, ry + 10);
+      });
+      ry += x.h;
     });
+    y += cardH;
   };
+  const { personal, car, sale } = pdfRows(c);
   section(t("pdfPersonal"), personal);
   section(t("pdfCar"), car);
-  doc.setFont("helvetica", "normal"); doc.setFontSize(8); doc.setTextColor(150); doc.text("Follow Up Cust", M, 287);
+  section(t("pdfSale"), sale);
   return doc.output("blob");
 }
 async function sharePdf(c) {
