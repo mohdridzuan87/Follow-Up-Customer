@@ -263,3 +263,5 @@ h1.hello{font-size:24px}
 /* Wan 8 Dec: bar draf dipulihkan di atas borang customer */
 .draftbar{display:flex;justify-content:space-between;align-items:center;gap:10px;background:rgba(255,159,10,.14);color:#ff9f0a;border-radius:12px;padding:10px 14px;margin:4px 0 6px;font-size:14px}
 .draftbar .link{color:#ff3b30;font-weight:600;min-width:0}
+/* Wan 8 Dec: nama customer (dan tajuk lembaran) kekal di tengah walaupun teks gradient guna width:fit-content */
+.dhead .gt,.sheet-head .gt{margin-left:auto;margin-right:auto}
