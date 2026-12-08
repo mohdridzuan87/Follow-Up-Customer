@@ -1441,10 +1441,28 @@ function loadEhak() {
 // Data customer -> borang e-Hak (kunci sama seperti app e-Hak). Tarikh surat = hari ini, Year Make = tahun semasa (lalai e-Hak).
 // Wan 8 Dec: Vehicle Make/Model dalam e-Hak = model PENUH, cth "Corolla Cross 1.8V AT" (sama seperti senarai model app e-Hak).
 // Variant yang ditaip tanpa nama model ("1.8V AT") disambung dengan model; jenama bukan Toyota didahulukan.
+// Wan 8 Dec (12:03): untuk rujukan bank, model penuh MESTI ada saiz enjin + transmisi, cth "Corolla Cross HEV GR Sport 1.8 AT".
+// Variant yang namanya tiada enjin/transmisi dilengkapkan di sini. Hiace TIDAK diubah (transmisi belum disahkan Wan).
+const EHAK_FULL = {
+  "Vios 1.5 HEV GR Sport": "Vios 1.5 HEV GR Sport AT",
+  "Yaris Cross 1.5S": "Yaris Cross 1.5S AT", "Yaris Cross 1.5S HEV": "Yaris Cross 1.5S HEV AT",
+  "Corolla 1.8G": "Corolla 1.8G AT", "Corolla GR Sport": "Corolla GR Sport 1.8 AT",
+  "Corolla Cross HEV": "Corolla Cross HEV 1.8 AT", "Corolla Cross HEV GR Sport": "Corolla Cross HEV GR Sport 1.8 AT",
+  "Camry 2.5 HEV": "Camry 2.5 HEV AT",
+  "Innova Zenix 2.0V": "Innova Zenix 2.0V AT", "Innova Zenix 2.0 HEV": "Innova Zenix 2.0 HEV AT",
+  "Hilux GR Sport": "Hilux GR Sport 2.8 AT 4WD",
+  "Harrier 2.5 HEV": "Harrier 2.5 HEV AT",
+  "Alphard 2.4T Executive Lounge": "Alphard 2.4T Executive Lounge AT",
+  "Vellfire 2.5": "Vellfire 2.5 AT", "Vellfire 2.5 HEV Executive Lounge": "Vellfire 2.5 HEV Executive Lounge AT"
+};
 function fullModel(c) {
   const m = String(c.model || "").trim(), v = String(c.variant || "").trim(), b = String(c.brand || "Toyota").trim();
   let out = !v ? m : !m || v.toLowerCase().startsWith(m.toLowerCase()) ? v : m + " " + v;
-  if (out && b && !/^toyota$/i.test(b) && !out.toLowerCase().startsWith(b.toLowerCase())) out = b + " " + out;
+  if (/^toyota$/i.test(b)) {
+    out = out.replace(/^Old\s+/i, ""); // "Old Yaris 1.5E AT" = Yaris 1.5E AT dalam dokumen bank
+    const hit = Object.keys(EHAK_FULL).find(k => k.toLowerCase() === out.toLowerCase());
+    if (hit) out = EHAK_FULL[hit];
+  } else if (out && b && !out.toLowerCase().startsWith(b.toLowerCase())) out = b + " " + out;
   return out;
 }
 function ehakData(c) {
