@@ -1474,7 +1474,7 @@ const EHAK_FULL = {
   "Hilux GR Sport 2.8 AT 4WD": "TOYOTA HILUX D/CAB 2.8 GR-S AT 4x4", "Hilux GR Sport": "TOYOTA HILUX D/CAB 2.8 GR-S AT 4x4",
   "Hilux BEV": "TOYOTA HILUX D/CAB BEV 4x4",
   "Hiace Panel Van 3.0 Turbo Diesel": "Toyota Hiace Panel Van 3.0 D M/T",
-  "Hiace SLWB 2.8 Turbo Diesel": "TOYOTA HIACE SLWB 2.8D AT WINDOW VAN", // PDF: "HIACE SLWB 2.8D AT WINDOW VAN" (tanpa TOYOTA), jenama ditambah
+  "Hiace SLWB 2.8 Turbo Diesel": "HIACE SLWB 2.8D AT WINDOW VAN", // Wan 8 Dec: ikut PDF tepat, TANPA "TOYOTA"
   "Harrier 2.5 HEV": "TOYOTA HARRIER 2.5 HEV",
   "Alphard 2.4T Executive Lounge": "TOYOTA ALPHARD 2.4T AT EXECUTIVE LOUNGE",
   "Vellfire 2.5": "TOYOTA VELLFIRE 2.5 AT", "Vellfire 2.5 HEV Executive Lounge": "TOYOTA VELLFIRE 2.5 HEV AT EXECUTIVE LOUNGE",
@@ -1487,7 +1487,12 @@ const EHAK_FULL = {
 function fullModelSrc(c) {
   const b = String(c.brand || "Toyota").trim(), isT = /^toyota$/i.test(b), v = String(c.variant || "").trim();
   const up = x => String(x).toUpperCase().replace(/\s+/g, " ").trim();
-  if (isT && c.vsoModel && (c.vsoFor || "") === v) return { name: /^TOYOTA\b/.test(c.vsoModel) ? c.vsoModel : "TOYOTA " + c.vsoModel, src: "vso" };
+  if (isT && c.vsoModel && (c.vsoFor || "") === v) {
+    // Nama VSO + "TOYOTA", kecuali PDF price list sendiri tulis tanpa TOYOTA (cth HIACE SLWB 2.8D AT WINDOW VAN): ikut PDF.
+    const pl = Object.values(EHAK_FULL).map(up);
+    const name = /^TOYOTA\b/.test(c.vsoModel) || pl.includes(c.vsoModel) ? c.vsoModel : "TOYOTA " + c.vsoModel;
+    return { name, src: "vso" };
+  }
   const unOld = x => isT ? String(x || "").trim().replace(/^Old\s+/i, "") : String(x || "").trim(); // "Old Yaris 1.5E AT" = YARIS 1.5E AT
   const m = unOld(c.model), vv = unOld(v);
   const out = !vv ? m : !m || vv.toLowerCase().startsWith(m.toLowerCase()) ? vv : m + " " + vv;
