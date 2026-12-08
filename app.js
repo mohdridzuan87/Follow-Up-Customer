@@ -42,7 +42,7 @@ const T = {
     history: "Sejarah", logCreated: "Customer dicipta", logStatus: "Status: {s}", logFollow: "Follow up dibuat", chooseJob: "Pilih jenis pekerjaan untuk senarai dokumen.",
     secView: "Paparan", theme: "Tema", themeD: "Cerah, gelap atau ikut tetapan phone", light: "Cerah", dark: "Gelap", auto: "Ikut phone",
     lang: "Bahasa", langD: "Bahasa Malaysia atau English",
-    secProfile: "Profil", saName: "Nama anda", saNamePh: "Wan Jasni", saPhone: "No. telefon Sales Advisor", profileNeed: "Isi nama dan no. telefon anda di More > Profil", monthTarget: "Sasaran unit sebulan",
+    secProfile: "Profil", draftOn: "Draf belum disimpan dipulihkan", draftDiscard: "Buang draf", saName: "Nama anda", saNamePh: "Wan Jasni", saPhone: "No. telefon Sales Advisor", profileNeed: "Isi nama dan no. telefon anda di More > Profil", monthTarget: "Sasaran unit sebulan",
     syncSafe: "Sync dihentikan: fail data dalam Google Drive tidak dapat dibaca, jadi tiada apa ditulis ganti. Data dalam Drive selamat.", secDrive: "Google Drive", driveD: "Simpan data dalam Google Drive anda sendiri. Fail: ", driveOff: "Belum disambung",
     driveOn: "Disambung", drivePaused: "Perlu sambung semula", keyOn: "kunci kekal aktif", keyGet: "Aktifkan kunci kekal", keyOk: "Kunci kekal aktif. Tiada lagi sambung semula.", keyNone: "Google tidak beri kunci kekal. Lihat worker/BACA-SAYA.md.", signIn: "Sign in dengan Google", syncNow: "Sync sekarang", signOut: "Putuskan Google Drive",
     lastSync: "Sync terakhir", syncing: "Sedang sync…", syncOk: "Data disimpan ke Google Drive", syncErr: "Sync gagal: ",
@@ -116,7 +116,7 @@ secTools: "Alat", tRenew: "Renewal Roadtax & Insurance", tRenewD: "Peringatan ta
     history: "History", logCreated: "Customer created", logStatus: "Status: {s}", logFollow: "Followed up", chooseJob: "Choose employment type for the document list.",
     secView: "Display", theme: "Theme", themeD: "Light, dark or follow phone setting", light: "Light", dark: "Dark", auto: "Phone",
     lang: "Language", langD: "Bahasa Malaysia or English",
-    secProfile: "Profile", saName: "Your name", saNamePh: "Wan Jasni", saPhone: "Sales Advisor phone no.", profileNeed: "Fill in your name and phone no. in More > Profile", monthTarget: "Monthly unit target",
+    secProfile: "Profile", draftOn: "Unsaved draft restored", draftDiscard: "Discard draft", saName: "Your name", saNamePh: "Wan Jasni", saPhone: "Sales Advisor phone no.", profileNeed: "Fill in your name and phone no. in More > Profile", monthTarget: "Monthly unit target",
     syncSafe: "Sync paused: the data file in Google Drive could not be read, so nothing was overwritten. Your Drive data is safe.", secDrive: "Google Drive", driveD: "Save your data in your own Google Drive. File: ", driveOff: "Not connected",
     driveOn: "Connected", drivePaused: "Needs reconnect", keyOn: "permanent key on", keyGet: "Turn on permanent key", keyOk: "Permanent key on. No more reconnecting.", keyNone: "Google did not issue a permanent key. See worker/BACA-SAYA.md.", signIn: "Sign in with Google", syncNow: "Sync now", signOut: "Disconnect Google Drive",
     lastSync: "Last sync", syncing: "Syncing…", syncOk: "Data saved to Google Drive", syncErr: "Sync failed: ",
@@ -223,7 +223,7 @@ function addBank(c, v) {
 const CAR_BRANDS = ["Toyota", "Lexus", "Perodua", "Proton", "Honda", "Nissan", "Mazda", "Mitsubishi", "Isuzu", "Hyundai", "Kia", "BYD", "Chery", "Geely", "Ford", "Subaru", "Suzuki", "Volkswagen", "Mercedes-Benz", "BMW", "Audi", "Volvo", "Tesla"];
 
 /* ---------- Simpanan ---------- */
-const LS = { data: "fuc.data", set: "fuc.settings", cars: "fuc.cars" };
+const LS = { data: "fuc.data", set: "fuc.settings", cars: "fuc.cars", drafts: "fuc.drafts" };
 const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch { return d; } };
 let DB = load(LS.data, { customers: [] });
 if (!Array.isArray(DB.bankers)) DB.bankers = [];
@@ -919,10 +919,13 @@ function carOpts(c) {
 }
 function openForm(id) {
   const ex = id ? DB.customers.find(x => x.id === id) : null;
-  const c = ex ? JSON.parse(JSON.stringify(ex)) : { status: "pdoc", brand: "Toyota", payment: "loan", followUp: addDays(todayISO(), 1), banks: [], docs: {} };
+  let c = ex ? JSON.parse(JSON.stringify(ex)) : { status: "pdoc", brand: "Toyota", payment: "loan", followUp: addDays(todayISO(), 1), banks: [], docs: {} };
   if (!ex && CARS[0]) { c.model = CARS[0].name; c.variant = CARS[0].grades[0].name; }
   dealerFill(c);
-  SHEET = { mode: "form", id, c };
+  // Wan 8 Dec: draf auto-simpan dipulihkan (kecuali rekod customer telah dikemas kini selepas draf, cth dari phone lain).
+  const dr = drafts()[id || "new"], restored = !!dr && (!ex || !ex.updatedAt || dr.t >= Date.parse(ex.updatedAt));
+  if (restored) c = dr.c;
+  SHEET = { mode: "form", id, c, restored };
   openSheet(ex ? t("editCust") : t("newCust"), formHTML(c), { label: t("cancel"), fn: () => ex ? openDetail(ex.id) : closeSheet() }, { label: t("save"), fn: saveForm });
 }
 // Senarai pilihan untuk medan kereta (jenama, model, variant, warna) ikut keadaan semasa borang.
@@ -1081,6 +1084,7 @@ function openVso() {
   document.body.appendChild(ov);
 }
 function formHTML(c) {
+  const draftBar = SHEET.restored ? `<div class="draftbar"><span>↺ ${t("draftOn")}</span><button type="button" class="link" data-discard>${t("draftDiscard")}</button></div>` : "";
   // Wan 4 Dec: jenama, model, variant, warna boleh ditaip sendiri; senarai loan calculator jadi cadangan sahaja.
   const { m, g } = carOpts(c);
   const opt = (v, l, cur) => `<option value="${esc(v)}" ${v === cur ? "selected" : ""}>${esc(l)}</option>`;
@@ -1091,7 +1095,7 @@ function formHTML(c) {
   const short = n => (m && n.startsWith(m.name + " ") ? n.slice(m.name.length + 1) : n);
   const colours = g && g.colours.length ? g.colours : [];
   const typeHint = t("typeOrPick");
-  return `
+  return `${draftBar}
   <div class="sec secrow"><span>${t("secCust")}</span><button type="button" class="vsob" data-vso>${t("vsoBtn")}</button></div>
   <div class="fg">
     <label class="f"><span>${t("fName")}</span><input name="name" placeholder="Wan Jasni" value="${esc(c.name || "")}" autocomplete="off"></label>
@@ -1164,7 +1168,7 @@ function applyIc(c, raw) {
     c.icDob = `${y}-${d.slice(2, 4)}-${d.slice(4, 6)}`; c.icLast4 = d.slice(8);
   } else { c.ic = v; c.icDob = ""; c.icLast4 = ""; } // passport: tiada tarikh lahir dari nombor
 }
-function readForm() {
+function readForm(draft) {
   const c = SHEET.c, f = $("#sheetBody");
   f.querySelectorAll("input[name],select[name],textarea[name]").forEach(el => {
     const n = el.name;
@@ -1177,7 +1181,7 @@ function readForm() {
     c[n] = n === "name" ? properCase(el.value) : el.value.trim();
   });
   // Bank submit yang baru ditaip (belum ditekan Enter) turut dimasukkan sebelum simpan/render semula.
-  const ba = f.querySelector("[data-bankadd]"); if (ba && ba.value.trim()) { addBank(c, ba.value); ba.value = ""; }
+  const ba = f.querySelector("[data-bankadd]"); if (!draft && ba && ba.value.trim()) { addBank(c, ba.value); ba.value = ""; }
 }
 // Pemilih bank submit (pilih banyak, A-Z): ketik untuk tanda/buang; "Tutup" kembali ke borang.
 function openBankPicker() {
@@ -1203,6 +1207,7 @@ function rerenderForm() {
   const top = $("#sheetBody").scrollTop;
   $("#sheetBody").innerHTML = formHTML(SHEET.c);
   $("#sheetBody").scrollTop = top;
+  scheduleDraft();
 }
 function saveForm() {
   if (!SHEET || SHEET.mode !== "form") return;
@@ -1220,8 +1225,32 @@ function saveForm() {
   } else {
     markDelivered(c); c.id = uid(); c.createdAt = now; c.updatedAt = now; log(c, t("logCreated")); DB.customers.push(c);
   }
-  saveDB(); syncAfterSave(); toast(t("saved")); openDetail(c.id);
+  dropDraft(SHEET.id || "new"); saveDB(); syncAfterSave(); toast(t("saved")); openDetail(c.id);
 }
+/* ---------- Draf borang auto-simpan (Wan 8 Dec 2026) ----------
+   Setiap kali menaip/memilih dalam borang customer, isian disimpan sebagai draf dalam phone (localStorage "fuc.drafts",
+   satu draf bagi customer baharu dan satu bagi setiap customer yang disunting). Terkeluar tanpa sengaja / app ditutup:
+   buka semula borang (+ atau Edit) dan isian kembali. Draf dibuang bila Save, Delete atau "Discard draft". Draf > 30 hari dibuang. */
+function drafts() {
+  const d = load(LS.drafts, {}), now = Date.now();
+  Object.keys(d).forEach(k => { if (!d[k] || !d[k].c || now - d[k].t > 30 * 864e5) delete d[k]; });
+  return d;
+}
+function dropDraft(key) { const d = drafts(); if (d[key]) { delete d[key]; localStorage.setItem(LS.drafts, JSON.stringify(d)); } }
+let draftTimer = null;
+function scheduleDraft() { clearTimeout(draftTimer); draftTimer = setTimeout(saveDraftNow, 400); }
+function saveDraftNow() {
+  clearTimeout(draftTimer);
+  if (!SHEET || SHEET.mode !== "form" || !$("#sheetBody").querySelector("[name]")) return;
+  const keep = SHEET.c; SHEET.c = JSON.parse(JSON.stringify(keep));
+  let snap; try { readForm(true); snap = SHEET.c; } finally { SHEET.c = keep; }
+  const d = drafts(); d[SHEET.id || "new"] = { t: Date.now(), c: snap };
+  try { localStorage.setItem(LS.drafts, JSON.stringify(d)); } catch (e) { /* storan penuh: abaikan */ }
+}
+document.addEventListener("input", e => { if (SHEET && SHEET.mode === "form" && e.target.closest && e.target.closest("#sheetBody")) scheduleDraft(); });
+document.addEventListener("change", e => { if (SHEET && SHEET.mode === "form" && e.target.closest && e.target.closest("#sheetBody")) scheduleDraft(); });
+window.addEventListener("pagehide", () => { if (draftTimer) saveDraftNow(); });
+document.addEventListener("visibilitychange", () => { if (document.hidden && draftTimer) saveDraftNow(); });
 
 /* ---------- Sync Google Drive ---------- */
 let syncTimer = null, syncing = false, syncState = "";
@@ -1510,11 +1539,12 @@ document.addEventListener("click", e => {
     if (d.pay) { readForm(); SHEET.c.payment = d.pay; return rerenderForm(); }
     if (d.bank) { readForm(); const b = SHEET.c.banks = SHEET.c.banks || []; const i = b.indexOf(d.bank); i < 0 ? b.push(d.bank) : b.splice(i, 1); return rerenderForm(); }
     if (d.saveform !== undefined) return saveForm();
+    if (d.discard !== undefined) { clearTimeout(draftTimer); draftTimer = null; dropDraft(SHEET.id || "new"); return openForm(SHEET.id); }
     if (d.delete) {
       if (!confirm(t("delAsk"))) return;
       const c = DB.customers.find(x => x.id === d.delete);
       Object.keys(c).forEach(k => { if (!["id", "createdAt"].includes(k)) delete c[k]; });
-      c.deleted = true; touch(c); saveDB(); toast(t("deleted")); return closeSheet();
+      c.deleted = true; touch(c); dropDraft(d.delete); saveDB(); toast(t("deleted")); return closeSheet();
     }
   }
   if (d.set) { SET[d.set] = d.val; saveSet(); return render(); }

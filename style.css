@@ -259,3 +259,7 @@ html[data-theme=light] .gt{--g1:var(--g1l);--g2:var(--g2l)}
 h1.hello{font-size:24px}
 /* teks gradient: ruang bawah supaya huruf berekor (g, y, p) tidak terpotong oleh background-clip */
 .gt{padding-bottom:.12em;line-height:1.2}
+
+/* Wan 8 Dec: bar draf dipulihkan di atas borang customer */
+.draftbar{display:flex;justify-content:space-between;align-items:center;gap:10px;background:rgba(255,159,10,.14);color:#ff9f0a;border-radius:12px;padding:10px 14px;margin:4px 0 6px;font-size:14px}
+.draftbar .link{color:#ff3b30;font-weight:600;min-width:0}
