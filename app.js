@@ -1608,5 +1608,33 @@ render();
 if (SET.notifOn) writeReminders(true);
 if (SET.driveOn && Drive.canRefresh()) setTimeout(autoPull, 800); // kunci kekal: tarik data terkini terus bila app dibuka
 if (!CARS_META || CARS_META < todayISO()) refreshCars(false).then(() => { if (!SHEET) render(); });
+/* ---------- Teks gradient neon gaya apple.com (Wan 8 Dec 2026) ----------
+   Tajuk (jenama, tajuk skrin, tajuk lembaran, nama customer) dan label bahagian: gradient 2 warna neon,
+   campur-padan, setiap tajuk pada skrin pasangan warna BERBEZA. Tema gelap = neon terang; tema cerah = versi lebih pekat supaya mudah dibaca. */
+const NEON_D = ["#FF2D95", "#00F0FF", "#B3FF00", "#FFF500", "#FF6B00", "#A855FF", "#00FF9C", "#3D8BFF", "#FF3B5C", "#FF00E6"];
+const NEON_L = ["#E6007A", "#0096C7", "#4C9A00", "#D99A00", "#F05A00", "#7A2CFF", "#00A86B", "#0060FF", "#E0002A", "#C800B4"];
+const NEON_PAIRS = (() => {
+  const all = []; for (let a = 0; a < 10; a++) for (let b = 0; b < 10; b++) if (a !== b) all.push([a, b]);
+  let seed = 20261208; const rnd = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
+  for (let i = all.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [all[i], all[j]] = [all[j], all[i]]; }
+  // susun supaya pasangan bersebelahan tiada warna yang sama
+  const out = [all.shift()];
+  while (all.length) { const p = out[out.length - 1]; let k = all.findIndex(q => !q.includes(p[0]) && !q.includes(p[1])); if (k < 0) k = 0; out.push(all.splice(k, 1)[0]); }
+  return out;
+})();
+const GT_SEL = ".brand span, main h1, .sheet-head h2, .dhead h3, .sec";
+function paintGradients() {
+  document.querySelectorAll(GT_SEL).forEach((el, i) => {
+    const t = el.classList.contains("secrow") ? el.querySelector("span") : el; if (!t) return;
+    const [a, b] = NEON_PAIRS[i % NEON_PAIRS.length];
+    t.classList.add("gt");
+    t.style.setProperty("--g1d", NEON_D[a]); t.style.setProperty("--g2d", NEON_D[b]);
+    t.style.setProperty("--g1l", NEON_L[a]); t.style.setProperty("--g2l", NEON_L[b]);
+  });
+}
+let gtQueued = false;
+new MutationObserver(() => { if (gtQueued) return; gtQueued = true; requestAnimationFrame(() => { gtQueued = false; paintGradients(); }); })
+  .observe(document.body, { childList: true, subtree: true });
+paintGradients();
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
 })();

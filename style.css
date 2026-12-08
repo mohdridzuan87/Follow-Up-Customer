@@ -250,3 +250,8 @@ html[data-theme=light] .spill{color:color-mix(in srgb,var(--c) 62%,#000)}
 .req{color:#ff3b30;font-weight:600}
 .f.miss input{box-shadow:inset 0 0 0 1.5px #ff3b30;border-radius:8px}
 .banner.warn{background:rgba(255,59,48,.12);color:#ff3b30}
+
+/* Wan 8 Dec: teks gradient neon gaya apple.com (2 warna, setiap tajuk berbeza; warna diset oleh paintGradients() dalam app.js) */
+.gt{width:fit-content;max-width:100%;--g1:var(--g1d);--g2:var(--g2d);background:linear-gradient(90deg,var(--g1),var(--g2));-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+html[data-theme=light] .gt{--g1:var(--g1l);--g2:var(--g2l)}
+.sec.gt,.sec .gt{font-weight:700;letter-spacing:.02em}
