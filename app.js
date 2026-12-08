@@ -42,7 +42,7 @@ const T = {
     history: "Sejarah", logCreated: "Customer dicipta", logStatus: "Status: {s}", logFollow: "Follow up dibuat", chooseJob: "Pilih jenis pekerjaan untuk senarai dokumen.",
     secView: "Paparan", theme: "Tema", themeD: "Cerah, gelap atau ikut tetapan phone", light: "Cerah", dark: "Gelap", auto: "Ikut phone",
     lang: "Bahasa", langD: "Bahasa Malaysia atau English",
-    secProfile: "Profil", saName: "Nama anda", saNamePh: "Wan Jasni", monthTarget: "Sasaran unit sebulan",
+    secProfile: "Profil", saName: "Nama anda", saNamePh: "Wan Jasni", saPhone: "No. telefon Sales Advisor", profileNeed: "Isi nama dan no. telefon anda di More > Profil", monthTarget: "Sasaran unit sebulan",
     syncSafe: "Sync dihentikan: fail data dalam Google Drive tidak dapat dibaca, jadi tiada apa ditulis ganti. Data dalam Drive selamat.", secDrive: "Google Drive", driveD: "Simpan data dalam Google Drive anda sendiri. Fail: ", driveOff: "Belum disambung",
     driveOn: "Disambung", drivePaused: "Perlu sambung semula", keyOn: "kunci kekal aktif", keyGet: "Aktifkan kunci kekal", keyOk: "Kunci kekal aktif. Tiada lagi sambung semula.", keyNone: "Google tidak beri kunci kekal. Lihat worker/BACA-SAYA.md.", signIn: "Sign in dengan Google", syncNow: "Sync sekarang", signOut: "Putuskan Google Drive",
     lastSync: "Sync terakhir", syncing: "Sedang sync…", syncOk: "Data disimpan ke Google Drive", syncErr: "Sync gagal: ",
@@ -116,7 +116,7 @@ secTools: "Alat", tRenew: "Renewal Roadtax & Insurance", tRenewD: "Peringatan ta
     history: "History", logCreated: "Customer created", logStatus: "Status: {s}", logFollow: "Followed up", chooseJob: "Choose employment type for the document list.",
     secView: "Display", theme: "Theme", themeD: "Light, dark or follow phone setting", light: "Light", dark: "Dark", auto: "Phone",
     lang: "Language", langD: "Bahasa Malaysia or English",
-    secProfile: "Profile", saName: "Your name", saNamePh: "Wan Jasni", monthTarget: "Monthly unit target",
+    secProfile: "Profile", saName: "Your name", saNamePh: "Wan Jasni", saPhone: "Sales Advisor phone no.", profileNeed: "Fill in your name and phone no. in More > Profile", monthTarget: "Monthly unit target",
     syncSafe: "Sync paused: the data file in Google Drive could not be read, so nothing was overwritten. Your Drive data is safe.", secDrive: "Google Drive", driveD: "Save your data in your own Google Drive. File: ", driveOff: "Not connected",
     driveOn: "Connected", drivePaused: "Needs reconnect", keyOn: "permanent key on", keyGet: "Turn on permanent key", keyOk: "Permanent key on. No more reconnecting.", keyNone: "Google did not issue a permanent key. See worker/BACA-SAYA.md.", signIn: "Sign in with Google", syncNow: "Sync now", signOut: "Disconnect Google Drive",
     lastSync: "Last sync", syncing: "Syncing…", syncOk: "Data saved to Google Drive", syncErr: "Sync failed: ",
@@ -356,6 +356,7 @@ function viewHome() {
   <p class="sub" style="margin:6px 0 0">${t("days")[now.getDay()]}, ${now.getDate()} ${MONTHS_FULL[now.getMonth()]}</p>
   <h1>${greet}${SET.name ? ", " + esc(SET.name) : ""}</h1>
   <div style="height:12px"></div>
+  ${SET.name && SET.phone ? "" : `<button class="banner warn" data-go="more"><span>⚠ ${t("profileNeed")}</span>${ICON.chev}</button>`}
   ${driveBanner()}
   <div class="card"><div class="row"><span class="mut">${t("newThisMonth")}</span><span class="pill">${t("newBadge")}</span></div>
     <div class="big">${newM}</div><div class="mut">${t("lastMonth")} ${newL} · ${all.length} ${t("totalRec")}</div></div>
@@ -450,7 +451,8 @@ function viewMore() {
   </div>
 ` : ""}
   <div class="sec">${t("secProfile")}</div>
-  <div class="fg"><label class="f"><span>${t("saName")}</span><input id="saName" placeholder="${t("saNamePh")}" value="${esc(SET.name)}"></label>
+  <div class="fg"><label class="f ${SET.name ? "" : "miss"}"><span>${t("saName")}<b class="req"> *</b></span><input id="saName" required placeholder="${t("saNamePh")}" value="${esc(SET.name)}" autocomplete="name"></label>
+    <label class="f ${SET.phone ? "" : "miss"}"><span>${t("saPhone")}<b class="req"> *</b></span><input id="saPhone" required type="tel" inputmode="tel" placeholder="016-331 3607" value="${esc(SET.phone || "")}" autocomplete="tel"></label>
     <label class="f"><span>${t("monthTarget")}</span><input id="saTarget" type="number" min="1" inputmode="numeric" value="${esc(SET.target)}"></label></div>
   <div class="sec">${t("secView")}</div>
   <div class="card"><div class="lbl">${t("lang")}</div><div class="mut">${t("langD")}</div>${seg("lang", [["ms", "Bahasa Malaysia"], ["en", "English"]], SET.lang)}</div>
@@ -1399,7 +1401,7 @@ async function sharePdf(c) {
    yang sama, jadi PDF 100% sama seperti https://mohdridzuan87.github.io/e-Hak/. Medan From (Dealer) diisi lalai. */
 const DEALER = { dealerCo: "PANGLIMA CITY MOTOR SDN. BHD.", dealerAddr: "Lot 7159, 8, Jln Klang Banting,\nTaman Perwira,\n42500 Telok Panglima Garang,\nSelangor.",
   dealerFax: "03-3122 0582", dealerBy: "Ridzuan Jasni", dealerPhone: "016-331 3607" };
-function dealerFill(c) { Object.keys(DEALER).forEach(k => { if (c[k] === undefined) c[k] = DEALER[k]; }); }
+function dealerFill(c) { Object.keys(DEALER).forEach(k => { if (c[k] === undefined) c[k] = k === "dealerPhone" && SET.phone ? SET.phone : DEALER[k]; }); }
 let ehakP = null;
 function loadEhak() {
   if (window.EHAK && window.SIGNATURE_PDF) return loadJsPdf();
@@ -1431,7 +1433,7 @@ async function genEhak(c) {
   const need = [[t("fApproved"), d.bank], [t("fName"), d.hirer], [t("fIc"), d.nirc], [t("fLouRef"), d.lou], [t("fLouDate"), d.loud], [t("fVariant"), d.model], [t("fChassis"), d.chassis], [t("fEngine"), d.engine]].filter(([, v]) => !String(v).trim()).map(([k]) => k);
   if (need.length) return toast(t("ehakNeed") + need.join(", "));
   let blob;
-  try { await loadEhak(); blob = ehakPhone(window.EHAK.buildPdf(d), c.dealerPhone).output("blob"); } catch (e) { return toast(t("pdfErr") + e.message); }
+  try { await loadEhak(); blob = ehakPhone(window.EHAK.buildPdf(d), c.dealerPhone || SET.phone).output("blob"); } catch (e) { return toast(t("pdfErr") + e.message); }
   const name = window.EHAK.fileName(d), file = new File([blob], name, { type: "application/pdf" });
   if (navigator.canShare && navigator.canShare({ files: [file] })) {
     try { await navigator.share({ files: [file], title: name, text: window.EHAK.summary(d) }); return; } catch (e) { if (e.name === "AbortError") return; }
@@ -1547,7 +1549,10 @@ document.addEventListener("focusout", e => { const el = e.target; if (el && el.n
 document.addEventListener("change", e => {
   const el = e.target;
   if (el.id === "imp" && el.files[0]) return importJSON(el.files[0]);
-  if (el.id === "saName") { SET.name = el.value.trim(); saveSet(); return; }
+  if (el.id === "saName" || el.id === "saPhone") {
+    if (el.id === "saName") SET.name = el.value.trim(); else { SET.phone = fmtTel(el.value.trim()); el.value = SET.phone; }
+    saveSet(); el.closest("label").classList.toggle("miss", !el.value.trim()); return;
+  }
   if (SHEET && SHEET.mode === "form" && el.name === "name") { el.value = properCase(el.value); return; }
   if (el.id === "saTarget") { SET.target = Math.max(1, +el.value || 6); saveSet(); return; }
   if (el.dataset.rf) { RF[el.dataset.rf] = el.value; return render(); }
