@@ -25,14 +25,14 @@ const T = {
     cClose: "Kadar closing", cCloseD: "% sampai Delivered · penuh pada 40%", cTarget: "Sasaran bulan ini", cTargetD: "daripada {n} unit register",
     pipeline: "Pipeline Aktif", all: "Semua", lostNote: "Lost · tidak dikira dalam pipeline",
     docsIncomplete: "Dokumen Belum Lengkap", docsAllOk: "Semua dokumen lengkap.", leadSource: "Sumber Lead", noData: "Belum ada data.",
-    customers: "Customer", ofRecords: "{a} daripada {b} rekod", search: "Cari nama, telefon, plat", noCust: "Tiada customer. Tekan + untuk tambah.",
+    customers: "Customer", ofRecords: "{a} daripada {b} rekod", search: "Cari nama, telefon, no. pendaftaran", noCust: "Tiada customer. Tekan + untuk tambah.",
     complete: "Dokumen", allDone: "Selesai", allDoneD: "Delivered: semua langkah dan dokumen selesai.", followUp: "Follow Up", followHint: "Tekan ✓ bila dah hubungi. Peringatan seterusnya diset 3 hari lagi.",
     late: "Lewat", today: "Hari ini", next7: "7 hari", next7t: "7 hari akan datang", nothingFollow: "Tiada follow up dalam 7 hari.",
     more: "Lagi", newCust: "Customer Baru", editCust: "Edit Customer", cancel: "Batal", save: "Simpan", close: "Tutup", edit: "Edit",
     ehakName: "Vehicle Make/Model dalam e-Hak", ehakSrcVso: "dari VSO", ehakSrcPl: "ikut price list Toyota", ehakSrcOwn: "ditaip sendiri, semak dengan price list", secCust: "Maklumat customer", fEmail: "Email", fAddr: "Alamat", fBankAddr: "Alamat bank (maks 5 baris)", fLouRef: "LOU Reference No.", fLouDate: "Date of LOU", fChassis: "Chassis No.", fEngine: "Engine No.", fRegNo: "Registration No.", fClaim: "Bank Ownership Claim No.", fClaimPh: "Leave empty if not yet received", dCo: "Company", dAddr: "Address", dFax: "Fax", dBy: "Confirmed By", dPhone: "Phone", ehakBtn: "Generate e-Hak", secDealer: "Daripada (Dealer)", ehakNeed: "Isi dahulu: ", ehakSaved: "Surat e-Hak dimuat turun.", pdfBtn: "Kongsi PDF", vcfBtn: "Save To Contacts", pdfTitle: "Maklumat Customer", pdfPersonal: "Maklumat Peribadi", pdfCar: "Maklumat Kereta", pdfSale: "Maklumat Jualan", pdfBy: "Disediakan oleh", pdfSaved: "PDF dimuat turun. Hantar melalui WhatsApp dari folder Download.", pdfErr: "Gagal buat PDF: ", vcfDone: "Fail kenalan dimuat turun. Buka fail itu dan simpan ke akaun Google.", fDob: "Tarikh lahir", fCode: "Kod model", vsoBtn: "Add Data From VSO", vsoTitle: "Pilih order VSO", vsoNone: "Tiada order VSO dalam browser ini. Dalam VSO tekan Follow Up pada order, kemudian Paste di sini.", vsoPaste: "Paste dari VSO", vsoPasteHere: "Tampal di sini", vsoNoClip: "Clipboard tiada data VSO. Dalam VSO tekan Follow Up pada order dahulu.", vsoDone: "Data VSO dimasukkan", fName: "Nama penuh", required: "Wajib", fPhone: "No. telefon", fIc: "No. IC / Passport", ic12: "900101-14-5678",
     fJob: "Jenis pekerjaan", notChosen: "Belum pilih", icNote: "IC Malaysia: tarikh lahir diambil automatik untuk birthday. Warga asing: isi no. passport.",
     secCar: "Kereta", fBrand: "Jenama", typeOrPick: "Taip atau pilih", otherBrand: "Jenama lain…", typeOwn: "Taip sendiri", typeOwnPh: "Taip di sini, cth. Corolla Cross 1.8V AT", fModel: "Model", fVariant: "Variant", fYear: "Year Make", fYearPh: "Taip tahun, cth. 2025", fColour: "Warna", optional: "Pilihan",
-    fPlate: "No. plat", secSale: "Jualan", fStatus: "Status", fSource: "Sumber Lead", choose: "Pilih", fNext: "Follow up seterusnya",
+    secSale: "Jualan", fStatus: "Status", fSource: "Sumber Lead", choose: "Pilih", fNext: "Follow up seterusnya",
     fPay: "Bayaran", loan: "Pinjaman bank", cash: "Tunai", fBanks: "Bank submit", fApproved: "Bank lulus", fBanker: "Banker",
     fSubmit: "Submit ke bank", fRegister: "Register", fNotes: "Catatan", notesPh: "Contoh: tunggu slip gaji", del: "Padam customer",
     delAsk: "Padam customer ini?", deleted: "Customer dipadam", saved: "Disimpan", needName: "Isi nama customer dahulu",
@@ -99,14 +99,14 @@ secTools: "Alat", tRenew: "Renewal Roadtax & Insurance", tRenewD: "Peringatan ta
     cClose: "Closing rate", cCloseD: "% reached Delivered · full at 40%", cTarget: "This month's target", cTargetD: "of {n} units registered",
     pipeline: "Active Pipeline", all: "All", lostNote: "Lost · not counted in pipeline",
     docsIncomplete: "Documents Incomplete", docsAllOk: "All documents complete.", leadSource: "Lead Source", noData: "No data yet.",
-    customers: "Customers", ofRecords: "{a} of {b} records", search: "Search name, phone, plate", noCust: "No customers yet. Tap + to add.",
+    customers: "Customers", ofRecords: "{a} of {b} records", search: "Search name, phone, reg no.", noCust: "No customers yet. Tap + to add.",
     complete: "Documents", allDone: "All complete", allDoneD: "Delivered: all steps and documents complete.", followUp: "Follow Up", followHint: "Tap ✓ once contacted. Next reminder is set 3 days later.",
     late: "Overdue", today: "Today", next7: "7 days", next7t: "Next 7 days", nothingFollow: "No follow ups in the next 7 days.",
     more: "More", newCust: "New Customer", editCust: "Edit Customer", cancel: "Cancel", save: "Save", close: "Close", edit: "Edit",
     ehakName: "Vehicle Make/Model on e-Hak", ehakSrcVso: "from VSO", ehakSrcPl: "per Toyota price list", ehakSrcOwn: "typed manually, check against the price list", secCust: "Customer details", fEmail: "Email", fAddr: "Address", fBankAddr: "Bank address (max 5 lines)", fLouRef: "LOU Reference No.", fLouDate: "Date of LOU", fChassis: "Chassis No.", fEngine: "Engine No.", fRegNo: "Registration No.", fClaim: "Bank Ownership Claim No.", fClaimPh: "Leave empty if not yet received", dCo: "Company", dAddr: "Address", dFax: "Fax", dBy: "Confirmed By", dPhone: "Phone", ehakBtn: "Generate e-Hak", secDealer: "From (Dealer)", ehakNeed: "Please fill in: ", ehakSaved: "e-Hak letter downloaded.", pdfBtn: "Share PDF", vcfBtn: "Save To Contacts", pdfTitle: "Customer Information", pdfPersonal: "Personal Information", pdfCar: "Car Information", pdfSale: "Sale Information", pdfBy: "Prepared by", pdfSaved: "PDF downloaded. Send it on WhatsApp from your Downloads.", pdfErr: "Could not make the PDF: ", vcfDone: "Contact file downloaded. Open it and save to your Google account.", fDob: "Date of birth", fCode: "Model code", vsoBtn: "Add Data From VSO", vsoTitle: "Choose a VSO order", vsoNone: "No VSO orders in this browser. In VSO tap Follow Up on an order, then Paste here.", vsoPaste: "Paste from VSO", vsoPasteHere: "Paste here", vsoNoClip: "Clipboard has no VSO data. In VSO tap Follow Up on an order first.", vsoDone: "VSO data added", fName: "Full name", required: "Required", fPhone: "Phone no.", fIc: "IC / Passport no.", ic12: "900101-14-5678",
     fJob: "Employment type", notChosen: "Not chosen", icNote: "Malaysian IC: date of birth is taken automatically for birthdays. Foreigners: enter the passport no.",
     secCar: "Car", fBrand: "Brand", typeOrPick: "Type or pick", otherBrand: "Other brand…", typeOwn: "Type manually", typeOwnPh: "Type here, e.g. Corolla Cross 1.8V AT", fModel: "Model", fVariant: "Variant", fYear: "Year Make", fYearPh: "Type the year, e.g. 2025", fColour: "Colour", optional: "Optional",
-    fPlate: "Plate no.", secSale: "Sale", fStatus: "Status", fSource: "Lead Source", choose: "Choose", fNext: "Next follow up",
+    secSale: "Sale", fStatus: "Status", fSource: "Lead Source", choose: "Choose", fNext: "Next follow up",
     fPay: "Payment", loan: "Bank loan", cash: "Cash", fBanks: "Banks submitted", fApproved: "Bank approved", fBanker: "Banker",
     fSubmit: "Submitted to bank", fRegister: "Register", fNotes: "Notes", notesPh: "Example: waiting for payslip", del: "Delete customer",
     delAsk: "Delete this customer?", deleted: "Customer deleted", saved: "Saved", needName: "Enter the customer's name first",
@@ -395,7 +395,7 @@ function custRow(c) {
 function viewCustomers() {
   const all = live(), q = QUERY.toLowerCase().trim(), qd = q.replace(/\D/g, "");
   let list = all.filter(c => FILTER === "all" || inStat(c, FILTER));
-  if (q) list = list.filter(c => (c.name || "").toLowerCase().includes(q) || (c.plate || "").toLowerCase().replace(/\s/g, "").includes(q.replace(/\s/g, "")) || (qd && waNum(c.phone).includes(qd.replace(/^0/, ""))));
+  if (q) list = list.filter(c => (c.name || "").toLowerCase().includes(q) || regOf(c).toLowerCase().replace(/\s/g, "").includes(q.replace(/\s/g, "")) || (qd && waNum(c.phone).includes(qd.replace(/^0/, ""))));
   list.sort((a, b) => (b.updatedAt || "").localeCompare(a.updatedAt || ""));
   const cnt = k => k === "all" ? all.length : all.filter(c => inStat(c, k)).length;
   return `<h1>${t("customers")}</h1><p class="sub">${t("ofRecords", { a: list.length, b: all.length })}</p>
@@ -514,14 +514,16 @@ const renewText = (c, date) => msgT(msgKey("renewMsg", c), { name: greetName(c),
 // Wan 5 Dec: tiada "Daripada {nama SA}" di hujung ucapan (customer sudah tahu mesej dari siapa).
 const bdayText = c => msgT(msgKey("bdayMsg", c), { name: greetName(c), sa: "" });
 const msgSeg = kind => { const seg = (key, opts, cur) => `<div class="seg">${opts.map(([v, l]) => `<button class="${cur === v ? "on" : ""}" data-set="${key}" data-val="${v}">${l}</button>`).join("")}</div>`;
-  const sample = { name: "Ahmad Bin Ali", model: "Vios", plate: "ABC 1234", brand: "Toyota" };
+  const sample = { name: "Ahmad Bin Ali", model: "Vios", regNo: "ABC 1234", brand: "Toyota" };
   const text = kind === "renew" ? renewText(sample, addDays(todayISO(), 30)) : bdayText(sample);
   return `<div class="card"><div class="row"><span class="lbl">${t("msgLang")}</span><span class="mut">${t("msgLangD")}</span></div>${seg("msgLang", [["ms", "Bahasa Melayu"], ["en", "English"]], SET.msgLang || SET.lang)}
   <div class="row" style="margin-top:12px"><span class="lbl">${t("msgStyle")}</span></div>${seg("msgStyle", [["i", "☪️ " + t("styleI")], ["g", "🌏 " + t("styleG")]], SET.msgStyle || "i")}
   <div class="mut" style="margin-top:12px">${t("msgPreview")}</div><div class="preview">${esc(text)}</div></div>`; };
 const subHead = (title, sub) => `<button class="back" data-go="more">‹ ${t("back")}</button><h1>${title}</h1>${sub ? `<p class="sub">${sub}</p>` : ""}`;
 const whenTxt = n => n === 0 ? t("todayW") : n > 0 ? t("daysLeft", { n }) : t("daysAgo", { n: -n });
-const carTxt = c => [c.model ? carLabel(c) : "", c.plate].filter(Boolean).join(" ");
+// Wan 9 Dec: "Plate no." dibuang (sama dengan Registration No.); data plate lama dibaca sebagai regNo.
+const regOf = c => c.regNo || (c.plate || "").toUpperCase();
+const carTxt = c => [c.model ? carLabel(c) : "", regOf(c)].filter(Boolean).join(" ");
 
 // Renewal tahunan: ulang tahun tarikh register (atau tarikh renew yang diisi), dari 30 hari lepas hingga 60 hari akan datang.
 function renewList() {
@@ -895,7 +897,7 @@ function openDetail(id) {
     ${docs.map(x => `<button class="chk ${c.docs && c.docs[x.k] ? "on" : ""}" data-doc="${x.k}"><span class="bx"></span>${esc(x.n)}</button>`).join("")}`
     : `<span class="mut">${t("chooseJob")}</span> <button class="link" data-edit="${c.id}">${t("edit")}</button>`}</div>
   <div class="sec">${t("details")}</div>
-  <div class="card">${kv(t("fBrand"), c.brand || "Toyota")}${kv(t("fModel"), c.model)}${kv(t("fVariant"), c.variant).replace(/<\/span><\/div>$/, showCode(c) ? `<span class="pill code">${esc(carCodeOf(c))}</span></span></div>` : "</span></div>")}${kv(t("fYear"), c.yearMake)}${kv(t("fColour"), c.colour)}${kv(t("fPlate"), c.plate)}${kv(t("fLouRef"), c.louRef)}${kv(t("fLouDate"), fmtDate(c.louDate))}${kv(t("fChassis"), c.chassis)}${kv(t("fEngine"), c.engine)}${kv(t("fClaim"), c.claim)}${kv(t("fRegNo"), c.regNo)}</div>
+  <div class="card">${kv(t("fBrand"), c.brand || "Toyota")}${kv(t("fModel"), c.model)}${kv(t("fVariant"), c.variant).replace(/<\/span><\/div>$/, showCode(c) ? `<span class="pill code">${esc(carCodeOf(c))}</span></span></div>` : "</span></div>")}${kv(t("fYear"), c.yearMake)}${kv(t("fColour"), c.colour)}${kv(t("fLouRef"), c.louRef)}${kv(t("fLouDate"), fmtDate(c.louDate))}${kv(t("fChassis"), c.chassis)}${kv(t("fEngine"), c.engine)}${kv(t("fClaim"), c.claim)}${kv(t("fRegNo"), regOf(c))}</div>
   ${(() => { const fm = fullModelSrc(c); return fm.name ? `<p class="hint ehakname">${t("ehakName")}: <b>${esc(fm.name)}</b> <span class="${fm.src === "own" ? "warn" : ""}">(${t(fm.src === "vso" ? "ehakSrcVso" : fm.src === "pl" ? "ehakSrcPl" : "ehakSrcOwn")})</span></p>` : ""; })()}
   <button class="btn" data-ehak="${c.id}">📄 ${t("ehakBtn")}</button>
   <div class="sec">${t("secDealer")}</div>
@@ -1121,13 +1123,12 @@ function formHTML(c) {
     <label class="f"><span>${t("fYear")}</span><input name="yearMake" inputmode="numeric" maxlength="4" placeholder="${t("fYearPh")}" value="${esc(c.yearMake || "")}" autocomplete="off"></label>
     ${cb("colour", t("fColour"), c.colour, typeHint)}
     ${colours.length ? `<div class="cchips">${colours.map(x => `<button type="button" class="cchip ${x[0] === c.colour ? "on" : ""}" data-colour="${esc(x[0])}"><span class="sw" style="background:${esc(x[1])}"></span>${esc(x[0])}</button>`).join("")}</div>` : ""}
-    <label class="f"><span>${t("fPlate")}</span><input name="plate" placeholder="${t("optional")}" value="${esc(c.plate || "")}" autocapitalize="characters"></label>
     <label class="f"><span>${t("fLouRef")}</span><input name="louRef" placeholder="BRM/72(137137)/V106/NW/25/2914080" value="${esc(c.louRef || "")}" autocapitalize="characters" autocomplete="off"></label>
     <label class="f"><span>${t("fLouDate")}</span><input name="louDate" type="date" value="${esc(c.louDate || "")}"></label>
     <div class="f2"><label class="f"><span>${t("fChassis")}</span><input name="chassis" placeholder="PM7LRNC1WSCP05102" value="${esc(c.chassis || "")}" autocapitalize="characters" autocomplete="off"></label>
       <label class="f"><span>${t("fEngine")}</span><input name="engine" placeholder="4A91KCR9902" value="${esc(c.engine || "")}" autocapitalize="characters" autocomplete="off"></label></div>
     <label class="f"><span>${t("fClaim")}</span><input name="claim" placeholder="${t("fClaimPh")}" value="${esc(c.claim || "")}" autocapitalize="characters" autocomplete="off"></label>
-    <label class="f"><span>${t("fRegNo")}</span><input name="regNo" placeholder="${t("optional")}" value="${esc(c.regNo || "")}" autocapitalize="characters" autocomplete="off"></label>
+    <label class="f"><span>${t("fRegNo")}</span><input name="regNo" placeholder="${t("optional")}" value="${esc(regOf(c))}" autocapitalize="characters" autocomplete="off"></label>
   </div>
   <div class="sec">${t("secDealer")}</div>
   <div class="fg">
@@ -1188,7 +1189,8 @@ function readForm(draft) {
     if (n === "carstat") { c.allocated = el.value === "allocated"; c.allocating = el.value === "allocating"; return; }
     if (n === "yearMake") { c.yearMake = el.value.replace(/\D/g, "").slice(0, 4); return; }
     if (n === "chassis" || n === "engine") { c[n] = el.value.toUpperCase().replace(/[^A-Z0-9-]/g, ""); return; } // sama seperti e-Hak
-    if (n === "louRef" || n === "regNo" || n === "claim" || n === "dealerCo") { c[n] = el.value.trim().toUpperCase(); return; }
+    if (n === "regNo") { c.regNo = el.value.trim().toUpperCase(); delete c.plate; return; }
+    if (n === "louRef" || n === "claim" || n === "dealerCo") { c[n] = el.value.trim().toUpperCase(); return; }
     c[n] = n === "name" ? properCase(el.value) : el.value.trim();
   });
   // Bank submit yang baru ditaip (belum ditekan Enter) turut dimasukkan sebelum simpan/render semula.
@@ -1345,7 +1347,7 @@ function download(name, text, type) {
   setTimeout(() => URL.revokeObjectURL(a.href), 2000);
 }
 function exportCSV(rows) {
-  const cols = [["name", t("fName")], ["phone", t("fPhone")], ["ic", t("fIc")], ["email", t("fEmail")], ["address", t("fAddr")], ["status", t("fStatus")], ["carstat", t("carStatus")], ["brand", t("fBrand")], ["model", t("fModel")], ["variant", t("fVariant")], ["yearMake", t("fYear")], ["colour", t("fColour")], ["plate", t("fPlate")], ["louRef", t("fLouRef")], ["louDate", t("fLouDate")], ["chassis", t("fChassis")], ["engine", t("fEngine")], ["claim", t("fClaim")], ["regNo", t("fRegNo")], ["source", t("fSource")], ["followUp", t("fNext")], ["payment", t("fPay")], ["banks", t("fBanks")], ["bankApproved", t("fApproved")], ["bankAddr", t("fBankAddr")], ["banker", t("fBanker")], ["submitDate", t("fSubmit")], ["registerDate", t("fRegister")], ["renewDate", t("fRenew")], ["job", t("fJob")], ["docs", t("docs")], ["notes", t("fNotes")], ["createdAt", t("created")]];
+  const cols = [["name", t("fName")], ["phone", t("fPhone")], ["ic", t("fIc")], ["email", t("fEmail")], ["address", t("fAddr")], ["status", t("fStatus")], ["carstat", t("carStatus")], ["brand", t("fBrand")], ["model", t("fModel")], ["variant", t("fVariant")], ["yearMake", t("fYear")], ["colour", t("fColour")], ["louRef", t("fLouRef")], ["louDate", t("fLouDate")], ["chassis", t("fChassis")], ["engine", t("fEngine")], ["claim", t("fClaim")], ["regNo", t("fRegNo")], ["source", t("fSource")], ["followUp", t("fNext")], ["payment", t("fPay")], ["banks", t("fBanks")], ["bankApproved", t("fApproved")], ["bankAddr", t("fBankAddr")], ["banker", t("fBanker")], ["submitDate", t("fSubmit")], ["registerDate", t("fRegister")], ["renewDate", t("fRenew")], ["job", t("fJob")], ["docs", t("docs")], ["notes", t("fNotes")], ["createdAt", t("created")]];
   const val = (c, k) => k === "status" ? L(stat(c.status)) : k === "carstat" ? (c.allocated ? L(ALLOC) : c.allocating ? L(ALLOCING) : "") : k === "source" ? srcName(c.source) : k === "job" ? L(jobOf(c.job)) : k === "banks" ? (c.banks || []).join(" / ") : k === "payment" ? (c.payment === "cash" ? t("cash") : t("loan")) : k === "docs" ? (c.job ? docCount(c).done + "/" + docCount(c).total : "") : k === "createdAt" ? (c.createdAt || "").slice(0, 10) : k === "brand" ? (c.brand || "Toyota") : (c[k] || "");
   const q = s => `"${String(s).replace(/"/g, '""')}"`;
   const csv = "﻿" + [cols.map(c => q(c[1])).join(","), ...(rows || live()).map(c => cols.map(([k]) => q(val(c, k))).join(","))].join("\r\n");
@@ -1367,7 +1369,7 @@ const dobOf = c => c.icDob ? `${+c.icDob.slice(8, 10)} ${MONTHS_FULL[+c.icDob.sl
 function pdfRows(c) {
   // IC/passport PENUH dalam PDF (untuk bank/insurans; keputusan Wan 8 Dec); di skrin app kekal bertopeng.
   const personal = [[t("fName"), c.name, 1], [t("fPhone"), c.phone], [t("fIc"), c.ic], [t("fDob"), dobOf(c)], [t("fJob"), c.job ? L(jobOf(c.job)) : ""], [t("fEmail"), c.email, 1], [t("fAddr"), c.address, 1]];
-  const car = [[t("fBrand"), c.brand || "Toyota"], [t("fModel"), c.model], [t("fVariant"), c.variant, 1], [t("fYear"), c.yearMake], [t("fCode"), carCodeOf(c)], [t("fColour"), c.colour], [t("fPlate"), c.plate], [t("fRegNo"), c.regNo],
+  const car = [[t("fBrand"), c.brand || "Toyota"], [t("fModel"), c.model], [t("fVariant"), c.variant, 1], [t("fYear"), c.yearMake], [t("fCode"), carCodeOf(c)], [t("fColour"), c.colour], [t("fRegNo"), regOf(c)],
     [t("fChassis"), c.chassis], [t("fEngine"), c.engine], [t("fClaim"), c.claim, 1], [t("fLouRef"), c.louRef], [t("fLouDate"), fmtDate(c.louDate)],
     [t("carStatus"), c.allocated ? L(ALLOC) : c.allocating ? L(ALLOCING) : ""], [t("fRegister"), fmtDate(c.registerDate)], [t("fRenew"), fmtDate(c.renewDate)]];
   const loan = c.payment !== "cash";
@@ -1511,7 +1513,7 @@ function ehakData(c) {
   dealerFill(c);
   return { date: todayISO(), bank: String(c.bankApproved || "").toUpperCase(), bankaddr: c.bankAddr || "", hirer: String(c.name || "").toUpperCase(), nirc: c.ic || "",
     lou: c.louRef || "", loud: c.louDate || "", model: fullModel(c), year: c.yearMake || "",
-    chassis: c.chassis || "", engine: c.engine || "", reg: c.regNo || "", claim: c.claim || "",
+    chassis: c.chassis || "", engine: c.engine || "", reg: regOf(c), claim: c.claim || "",
     co: c.dealerCo, addr: c.dealerAddr, fax: c.dealerFax, confirm: c.dealerBy };
 }
 // Wan 8 Dec: no. telefon Sales Advisor dicetak di bawah "Confirmed by" (gaya sama: Inter 9 pt, warna 20, x = margin kiri surat).
@@ -1544,7 +1546,7 @@ function vcfOf(c) {
   const e = s => String(s || "").replace(/\\/g, "\\\\").replace(/\r?\n/g, "\\n").replace(/([,;])/g, "\\$1");
   const car = [c.brand && !/^toyota$/i.test(c.brand) ? c.brand : "Toyota", c.variant || c.model].filter(Boolean).join(" ");
   const note = [c.ic ? "IC: " + c.ic : "", c.model || c.variant ? "Car: " + car + (c.model && c.variant && !c.variant.startsWith(c.model) ? " (" + c.model + ")" : "") : "",
-    c.yearMake ? "Year Make: " + c.yearMake : "", c.colour ? "Colour: " + c.colour : "", c.plate ? "Plate: " + c.plate : ""].filter(Boolean).join("\n");
+    c.yearMake ? "Year Make: " + c.yearMake : "", c.colour ? "Colour: " + c.colour : "", regOf(c) ? "Reg No.: " + regOf(c) : ""].filter(Boolean).join("\n");
   const L2 = ["BEGIN:VCARD", "VERSION:3.0", `N:;${e(c.name)};;;`, `FN:${e(c.name)}`];
   if (c.phone) L2.push(`TEL;TYPE=CELL:+${waNum(c.phone)}`);
   if (c.email) L2.push(`EMAIL;TYPE=INTERNET:${e(c.email)}`);
