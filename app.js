@@ -923,6 +923,8 @@ function openForm(id) {
   let c = ex ? JSON.parse(JSON.stringify(ex)) : { status: "pdoc", brand: "Toyota", payment: "loan", followUp: addDays(todayISO(), 1), banks: [], docs: {} };
   if (!ex && CARS[0]) { c.model = CARS[0].name; c.variant = CARS[0].grades[0].name; }
   dealerFill(c);
+  // Wan 8 Dec 12:53: Year Make diprefill tahun semasa bila belum pernah diisi; boleh dipadam dan ditaip sendiri (dikosongkan = kekal kosong).
+  if (c.yearMake === undefined) c.yearMake = String(new Date().getFullYear());
   // Wan 8 Dec: draf auto-simpan dipulihkan (kecuali rekod customer telah dikemas kini selepas draf, cth dari phone lain).
   const dr = drafts()[id || "new"], restored = !!dr && (!ex || !ex.updatedAt || dr.t >= Date.parse(ex.updatedAt));
   if (restored) c = dr.c;
