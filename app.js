@@ -35,7 +35,7 @@ const T = {
     secSale: "Jualan", fStatus: "Status", fSource: "Sumber Lead", choose: "Pilih", fNext: "Follow up seterusnya",
     fPay: "Bayaran", loan: "Pinjaman bank", cash: "Tunai", fBanks: "Bank submit", fApproved: "Bank lulus", fBanker: "Banker",
     fSubmit: "Submit ke bank", fRegister: "Register", fNotes: "Catatan", notesPh: "Contoh: tunggu slip gaji", del: "Padam customer",
-    delAsk: "Padam customer ini?", deleted: "Customer dipadam", saved: "Disimpan", needName: "Isi nama customer dahulu",
+    delAsk: "Padam customer ini?", deleted: "Customer dipadam", saved: "Disimpan", needReg: "Isi Registration No. dahulu sebelum pilih Delivered.", needName: "Isi nama customer dahulu",
     whatsapp: "WhatsApp", call: "Telefon", status: "Status", stepOf: "Langkah {a} daripada {n}", ifRelevant: "Jika berkaitan", carStatus: "Status Kereta",
     docs: "Dokumen", change: "Tukar", docsDone: "Dokumen lengkap", details: "Butiran", sale: "Jualan", personal: "Peribadi",
     birthday: "Birthday", created: "Dicipta", notFilled: "Belum diisi", doneFollow: "Dah follow up", followDone: "Follow up direkod. Seterusnya {d}",
@@ -109,7 +109,7 @@ secTools: "Alat", tRenew: "Renewal Roadtax & Insurance", tRenewD: "Peringatan ta
     secSale: "Sale", fStatus: "Status", fSource: "Lead Source", choose: "Choose", fNext: "Next follow up",
     fPay: "Payment", loan: "Bank loan", cash: "Cash", fBanks: "Banks submitted", fApproved: "Bank approved", fBanker: "Banker",
     fSubmit: "Submitted to bank", fRegister: "Register", fNotes: "Notes", notesPh: "Example: waiting for payslip", del: "Delete customer",
-    delAsk: "Delete this customer?", deleted: "Customer deleted", saved: "Saved", needName: "Enter the customer's name first",
+    delAsk: "Delete this customer?", deleted: "Customer deleted", saved: "Saved", needReg: "Fill in Registration No. before choosing Delivered.", needName: "Enter the customer's name first",
     whatsapp: "WhatsApp", call: "Call", status: "Status", stepOf: "Step {a} of {n}", ifRelevant: "If relevant", carStatus: "Car Status",
     docs: "Documents", change: "Change", docsDone: "Documents complete", details: "Details", sale: "Sale", personal: "Personal",
     birthday: "Birthday", created: "Created", notFilled: "Not filled", doneFollow: "Followed up", followDone: "Follow up logged. Next {d}",
@@ -920,6 +920,7 @@ function carOpts(c) {
   const g = m && m.grades.find(x => lc(x.name) === lc(c.variant) || lc(x.name) === lc(m.name + " " + c.variant)) || null;
   return { m, g };
 }
+function focusReg() { setTimeout(() => { const i = document.querySelector('#sheet input[name="regNo"], input[name="regNo"]'); if (i) { i.scrollIntoView({ block: "center", behavior: "smooth" }); i.focus({ preventScroll: true }); i.classList.add("need"); i.addEventListener("input", () => i.classList.remove("need"), { once: true }); } }, 80); }
 function openForm(id) {
   const ex = id ? DB.customers.find(x => x.id === id) : null;
   let c = ex ? JSON.parse(JSON.stringify(ex)) : { status: "pdoc", brand: "Toyota", payment: "loan", followUp: addDays(todayISO(), 1), banks: [], docs: {} };
@@ -1227,6 +1228,8 @@ function saveForm() {
   readForm();
   const c = SHEET.c;
   if (!c.name) { toast(t("needName")); return; }
+  const was = SHEET.id && DB.customers.find(x => x.id === SHEET.id);
+  if (c.status === "deliver" && !regOf(c) && (!was || was.status !== "deliver")) { toast(t("needReg")); focusReg(); return; }
   if (CAR_CODE[c.variant]) c.carCode = CAR_CODE[c.variant];
   else { const o = SHEET.id && DB.customers.find(x => x.id === SHEET.id); if (!o || o.variant !== c.variant) delete c.carCode; }
   const now = new Date().toISOString();
@@ -1593,7 +1596,10 @@ document.addEventListener("click", e => {
   if (d.vcf) return exportContact(DB.customers.find(x => x.id === d.vcf));
   if (d.ehak) return genEhak(DB.customers.find(x => x.id === d.ehak));
   if (d.status && SHEET && SHEET.mode === "detail") {
-    const c = DB.customers.find(x => x.id === SHEET.id); if (c.status !== d.status) { c.status = d.status; log(c, t("logStatus", { s: L(stat(c.status)) })); markDelivered(c); touch(c); saveDB(); syncAfterSave(); }
+    const c = DB.customers.find(x => x.id === SHEET.id);
+    // Wan 9 Dec: Delivered perlu Registration No. dahulu; buka borang terus ke medan itu.
+    if (d.status === "deliver" && c.status !== "deliver" && !regOf(c)) { toast(t("needReg")); openForm(c.id); return focusReg(); }
+    if (c.status !== d.status) { c.status = d.status; log(c, t("logStatus", { s: L(stat(c.status)) })); markDelivered(c); touch(c); saveDB(); syncAfterSave(); }
     return openDetail(c.id);
   }
   if (d.alloc && SHEET && SHEET.mode === "detail") {
