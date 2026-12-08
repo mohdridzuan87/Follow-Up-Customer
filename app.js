@@ -31,7 +31,7 @@ const T = {
     more: "Lagi", newCust: "Customer Baru", editCust: "Edit Customer", cancel: "Batal", save: "Simpan", close: "Tutup", edit: "Edit",
     ehakName: "Vehicle Make/Model dalam e-Hak", ehakSrcVso: "dari VSO", ehakSrcPl: "ikut price list Toyota", ehakSrcOwn: "ditaip sendiri, semak dengan price list", secCust: "Maklumat customer", fEmail: "Email", fAddr: "Alamat", fBankAddr: "Alamat bank (maks 5 baris)", fLouRef: "LOU Reference No.", fLouDate: "Date of LOU", fChassis: "Chassis No.", fEngine: "Engine No.", fRegNo: "Registration No.", fClaim: "Bank Ownership Claim No.", fClaimPh: "Leave empty if not yet received", dCo: "Company", dAddr: "Address", dFax: "Fax", dBy: "Confirmed By", dPhone: "Phone", ehakBtn: "Generate e-Hak", secDealer: "Daripada (Dealer)", ehakNeed: "Isi dahulu: ", ehakSaved: "Surat e-Hak dimuat turun.", pdfBtn: "Kongsi PDF", vcfBtn: "Save To Contacts", pdfTitle: "Maklumat Customer", pdfPersonal: "Maklumat Peribadi", pdfCar: "Maklumat Kereta", pdfSale: "Maklumat Jualan", pdfBy: "Disediakan oleh", pdfSaved: "PDF dimuat turun. Hantar melalui WhatsApp dari folder Download.", pdfErr: "Gagal buat PDF: ", vcfDone: "Fail kenalan dimuat turun. Buka fail itu dan simpan ke akaun Google.", fDob: "Tarikh lahir", fCode: "Kod model", vsoBtn: "Add Data From VSO", vsoTitle: "Pilih order VSO", vsoNone: "Tiada order VSO dalam browser ini. Dalam VSO tekan Follow Up pada order, kemudian Paste di sini.", vsoPaste: "Paste dari VSO", vsoPasteHere: "Tampal di sini", vsoNoClip: "Clipboard tiada data VSO. Dalam VSO tekan Follow Up pada order dahulu.", vsoDone: "Data VSO dimasukkan", fName: "Nama penuh", required: "Wajib", fPhone: "No. telefon", fIc: "No. IC / Passport", ic12: "900101-14-5678",
     fJob: "Jenis pekerjaan", notChosen: "Belum pilih", icNote: "IC Malaysia: tarikh lahir diambil automatik untuk birthday. Warga asing: isi no. passport.",
-    secCar: "Kereta", fBrand: "Jenama", typeOrPick: "Taip atau pilih", otherBrand: "Jenama lain…", typeOwn: "Taip sendiri", typeOwnPh: "Taip di sini, cth. Corolla Cross 1.8V AT", fModel: "Model", fVariant: "Variant", fYear: "Year Make", fColour: "Warna", optional: "Pilihan",
+    secCar: "Kereta", fBrand: "Jenama", typeOrPick: "Taip atau pilih", otherBrand: "Jenama lain…", typeOwn: "Taip sendiri", typeOwnPh: "Taip di sini, cth. Corolla Cross 1.8V AT", fModel: "Model", fVariant: "Variant", fYear: "Year Make", fYearPh: "Taip tahun, cth. 2025", fColour: "Warna", optional: "Pilihan",
     fPlate: "No. plat", secSale: "Jualan", fStatus: "Status", fSource: "Sumber Lead", choose: "Pilih", fNext: "Follow up seterusnya",
     fPay: "Bayaran", loan: "Pinjaman bank", cash: "Tunai", fBanks: "Bank submit", fApproved: "Bank lulus", fBanker: "Banker",
     fSubmit: "Submit ke bank", fRegister: "Register", fNotes: "Catatan", notesPh: "Contoh: tunggu slip gaji", del: "Padam customer",
@@ -105,7 +105,7 @@ secTools: "Alat", tRenew: "Renewal Roadtax & Insurance", tRenewD: "Peringatan ta
     more: "More", newCust: "New Customer", editCust: "Edit Customer", cancel: "Cancel", save: "Save", close: "Close", edit: "Edit",
     ehakName: "Vehicle Make/Model on e-Hak", ehakSrcVso: "from VSO", ehakSrcPl: "per Toyota price list", ehakSrcOwn: "typed manually, check against the price list", secCust: "Customer details", fEmail: "Email", fAddr: "Address", fBankAddr: "Bank address (max 5 lines)", fLouRef: "LOU Reference No.", fLouDate: "Date of LOU", fChassis: "Chassis No.", fEngine: "Engine No.", fRegNo: "Registration No.", fClaim: "Bank Ownership Claim No.", fClaimPh: "Leave empty if not yet received", dCo: "Company", dAddr: "Address", dFax: "Fax", dBy: "Confirmed By", dPhone: "Phone", ehakBtn: "Generate e-Hak", secDealer: "From (Dealer)", ehakNeed: "Please fill in: ", ehakSaved: "e-Hak letter downloaded.", pdfBtn: "Share PDF", vcfBtn: "Save To Contacts", pdfTitle: "Customer Information", pdfPersonal: "Personal Information", pdfCar: "Car Information", pdfSale: "Sale Information", pdfBy: "Prepared by", pdfSaved: "PDF downloaded. Send it on WhatsApp from your Downloads.", pdfErr: "Could not make the PDF: ", vcfDone: "Contact file downloaded. Open it and save to your Google account.", fDob: "Date of birth", fCode: "Model code", vsoBtn: "Add Data From VSO", vsoTitle: "Choose a VSO order", vsoNone: "No VSO orders in this browser. In VSO tap Follow Up on an order, then Paste here.", vsoPaste: "Paste from VSO", vsoPasteHere: "Paste here", vsoNoClip: "Clipboard has no VSO data. In VSO tap Follow Up on an order first.", vsoDone: "VSO data added", fName: "Full name", required: "Required", fPhone: "Phone no.", fIc: "IC / Passport no.", ic12: "900101-14-5678",
     fJob: "Employment type", notChosen: "Not chosen", icNote: "Malaysian IC: date of birth is taken automatically for birthdays. Foreigners: enter the passport no.",
-    secCar: "Car", fBrand: "Brand", typeOrPick: "Type or pick", otherBrand: "Other brand…", typeOwn: "Type manually", typeOwnPh: "Type here, e.g. Corolla Cross 1.8V AT", fModel: "Model", fVariant: "Variant", fYear: "Year Make", fColour: "Colour", optional: "Optional",
+    secCar: "Car", fBrand: "Brand", typeOrPick: "Type or pick", otherBrand: "Other brand…", typeOwn: "Type manually", typeOwnPh: "Type here, e.g. Corolla Cross 1.8V AT", fModel: "Model", fVariant: "Variant", fYear: "Year Make", fYearPh: "Type the year, e.g. 2025", fColour: "Colour", optional: "Optional",
     fPlate: "Plate no.", secSale: "Sale", fStatus: "Status", fSource: "Lead Source", choose: "Choose", fNext: "Next follow up",
     fPay: "Payment", loan: "Bank loan", cash: "Cash", fBanks: "Banks submitted", fApproved: "Bank approved", fBanker: "Banker",
     fSubmit: "Submitted to bank", fRegister: "Register", fNotes: "Notes", notesPh: "Example: waiting for payslip", del: "Delete customer",
@@ -1116,7 +1116,7 @@ function formHTML(c) {
   <div class="fg">
     <div class="f2">${cb("brand", t("fBrand"), c.brand, "Toyota")}${cb("model", t("fModel"), c.model, typeHint)}</div>
     ${cb("variant", t("fVariant"), c.variant, typeHint)}
-    <label class="f"><span>${t("fYear")}</span><input name="yearMake" inputmode="numeric" maxlength="4" placeholder="${new Date().getFullYear()}" value="${esc(c.yearMake || "")}" autocomplete="off"></label>
+    <label class="f"><span>${t("fYear")}</span><input name="yearMake" inputmode="numeric" maxlength="4" placeholder="${t("fYearPh")}" value="${esc(c.yearMake || "")}" autocomplete="off"></label>
     ${cb("colour", t("fColour"), c.colour, typeHint)}
     ${colours.length ? `<div class="cchips">${colours.map(x => `<button type="button" class="cchip ${x[0] === c.colour ? "on" : ""}" data-colour="${esc(x[0])}"><span class="sw" style="background:${esc(x[1])}"></span>${esc(x[0])}</button>`).join("")}</div>` : ""}
     <label class="f"><span>${t("fPlate")}</span><input name="plate" placeholder="${t("optional")}" value="${esc(c.plate || "")}" autocapitalize="characters"></label>
@@ -1448,7 +1448,7 @@ function loadEhak() {
   // fon e-Hak juga guna window.INTER_PDF (Regular/Bold/Italic) - berbeza dengan fon PDF customer (window.INTER_SB).
   return ehakP = ehakP || Promise.all([loadJsPdf(), js("ehak/inter-pdf.js?v=83"), js("ehak/signature-pdf.js?v=83"), js("ehak/ehak-pdf.js?v=83")]).catch(e => { ehakP = null; throw e; });
 }
-// Data customer -> borang e-Hak (kunci sama seperti app e-Hak). Tarikh surat = hari ini, Year Make = isian customer, atau tahun semasa (lalai e-Hak) jika kosong.
+// Data customer -> borang e-Hak (kunci sama seperti app e-Hak). Tarikh surat = hari ini, Year Make = ditaip sendiri (Wan 8 Dec: wajib, tiada lalai tahun semasa).
 // Wan 8 Dec: Vehicle Make/Model dalam e-Hak = model PENUH, cth "Corolla Cross 1.8V AT" (sama seperti senarai model app e-Hak).
 // Variant yang ditaip tanpa nama model ("1.8V AT") disambung dengan model; jenama bukan Toyota didahulukan.
 // Wan 8 Dec (12:23): e-Hak untuk bank/JPJ, jadi "Vehicle Make/Model" MESTI sama 100% dengan nama dalam PDF price list rasmi
@@ -1508,7 +1508,7 @@ const fullModel = c => fullModelSrc(c).name;
 function ehakData(c) {
   dealerFill(c);
   return { date: todayISO(), bank: String(c.bankApproved || "").toUpperCase(), bankaddr: c.bankAddr || "", hirer: String(c.name || "").toUpperCase(), nirc: c.ic || "",
-    lou: c.louRef || "", loud: c.louDate || "", model: fullModel(c), year: c.yearMake || String(new Date().getFullYear()),
+    lou: c.louRef || "", loud: c.louDate || "", model: fullModel(c), year: c.yearMake || "",
     chassis: c.chassis || "", engine: c.engine || "", reg: c.regNo || "", claim: c.claim || "",
     co: c.dealerCo, addr: c.dealerAddr, fax: c.dealerFax, confirm: c.dealerBy };
 }
@@ -1525,7 +1525,7 @@ async function genEhak(c) {
   if (!c) return;
   const d = ehakData(c);
   // 8 medan wajib seperti app e-Hak.
-  const need = [[t("fApproved"), d.bank], [t("fName"), d.hirer], [t("fIc"), d.nirc], [t("fLouRef"), d.lou], [t("fLouDate"), d.loud], [t("fVariant"), c.variant], [t("fChassis"), d.chassis], [t("fEngine"), d.engine]].filter(([, v]) => !String(v).trim()).map(([k]) => k);
+  const need = [[t("fApproved"), d.bank], [t("fName"), d.hirer], [t("fIc"), d.nirc], [t("fLouRef"), d.lou], [t("fLouDate"), d.loud], [t("fVariant"), c.variant], [t("fYear"), d.year], [t("fChassis"), d.chassis], [t("fEngine"), d.engine]].filter(([, v]) => !String(v).trim()).map(([k]) => k);
   if (need.length) return toast(t("ehakNeed") + need.join(", "));
   let blob;
   try { await loadEhak(); blob = ehakPhone(window.EHAK.buildPdf(d), c.dealerPhone || SET.phone).output("blob"); } catch (e) { return toast(t("pdfErr") + e.message); }
