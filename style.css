@@ -255,3 +255,7 @@ html[data-theme=light] .spill{color:color-mix(in srgb,var(--c) 62%,#000)}
 .gt{width:fit-content;max-width:100%;--g1:var(--g1d);--g2:var(--g2d);background:linear-gradient(90deg,var(--g1),var(--g2));-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
 html[data-theme=light] .gt{--g1:var(--g1l);--g2:var(--g2l)}
 .sec.gt,.sec .gt{font-weight:700;letter-spacing:.02em}
+/* Wan 8 Dec: "Good morning" di Home 30% lebih kecil (34px -> 24px) */
+h1.hello{font-size:24px}
+/* teks gradient: ruang bawah supaya huruf berekor (g, y, p) tidak terpotong oleh background-clip */
+.gt{padding-bottom:.12em;line-height:1.2}

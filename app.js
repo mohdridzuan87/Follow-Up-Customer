@@ -354,7 +354,7 @@ function viewHome() {
   const srcMax = Math.max(1, ...Object.values(src));
   return `
   <p class="sub" style="margin:6px 0 0">${t("days")[now.getDay()]}, ${now.getDate()} ${MONTHS_FULL[now.getMonth()]}</p>
-  <h1>${greet}${SET.name ? ", " + esc(SET.name) : ""}</h1>
+  <h1 class="hello">${greet}${SET.name ? ", " + esc(SET.name) : ""}</h1>
   <div style="height:12px"></div>
   ${SET.name && SET.phone ? "" : `<button class="banner warn" data-go="more"><span>⚠ ${t("profileNeed")}</span>${ICON.chev}</button>`}
   ${driveBanner()}
