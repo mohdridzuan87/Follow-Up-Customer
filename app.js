@@ -29,7 +29,7 @@ const T = {
     complete: "Dokumen", allDone: "Selesai", allDoneD: "Delivered: semua langkah dan dokumen selesai.", followUp: "Follow Up", followHint: "Tekan ✓ bila dah hubungi. Peringatan seterusnya diset 3 hari lagi.",
     late: "Lewat", today: "Hari ini", next7: "7 hari", next7t: "7 hari akan datang", nothingFollow: "Tiada follow up dalam 7 hari.",
     more: "Lagi", newCust: "Customer Baru", editCust: "Edit Customer", cancel: "Batal", save: "Simpan", close: "Tutup", edit: "Edit",
-    secCust: "Maklumat customer", fEmail: "Email", fAddr: "Alamat", fBankAddr: "Alamat bank (maks 5 baris)", fLouRef: "LOU Reference No.", fLouDate: "Date of LOU", fChassis: "Chassis No.", fEngine: "Engine No.", fRegNo: "Registration No.", fClaim: "Bank Ownership Claim No.", fClaimPh: "Leave empty if not yet received", dCo: "Company", dAddr: "Address", dFax: "Fax", dBy: "Confirmed By", dPhone: "Phone", ehakBtn: "Generate e-Hak", secDealer: "Daripada (Dealer)", ehakNeed: "Isi dahulu: ", ehakSaved: "Surat e-Hak dimuat turun.", pdfBtn: "Kongsi PDF", vcfBtn: "Save To Contacts", pdfTitle: "Maklumat Customer", pdfPersonal: "Maklumat Peribadi", pdfCar: "Maklumat Kereta", pdfSale: "Maklumat Jualan", pdfBy: "Disediakan oleh", pdfSaved: "PDF dimuat turun. Hantar melalui WhatsApp dari folder Download.", pdfErr: "Gagal buat PDF: ", vcfDone: "Fail kenalan dimuat turun. Buka fail itu dan simpan ke akaun Google.", fDob: "Tarikh lahir", fCode: "Kod model", vsoBtn: "Add Data From VSO", vsoTitle: "Pilih order VSO", vsoNone: "Tiada order VSO dalam browser ini. Dalam VSO tekan Follow Up pada order, kemudian Paste di sini.", vsoPaste: "Paste dari VSO", vsoPasteHere: "Tampal di sini", vsoNoClip: "Clipboard tiada data VSO. Dalam VSO tekan Follow Up pada order dahulu.", vsoDone: "Data VSO dimasukkan", fName: "Nama penuh", required: "Wajib", fPhone: "No. telefon", fIc: "No. IC / Passport", ic12: "900101-14-5678",
+    ehakName: "Vehicle Make/Model dalam e-Hak", ehakSrcVso: "dari VSO", ehakSrcPl: "ikut price list Toyota", ehakSrcOwn: "ditaip sendiri, semak dengan price list", secCust: "Maklumat customer", fEmail: "Email", fAddr: "Alamat", fBankAddr: "Alamat bank (maks 5 baris)", fLouRef: "LOU Reference No.", fLouDate: "Date of LOU", fChassis: "Chassis No.", fEngine: "Engine No.", fRegNo: "Registration No.", fClaim: "Bank Ownership Claim No.", fClaimPh: "Leave empty if not yet received", dCo: "Company", dAddr: "Address", dFax: "Fax", dBy: "Confirmed By", dPhone: "Phone", ehakBtn: "Generate e-Hak", secDealer: "Daripada (Dealer)", ehakNeed: "Isi dahulu: ", ehakSaved: "Surat e-Hak dimuat turun.", pdfBtn: "Kongsi PDF", vcfBtn: "Save To Contacts", pdfTitle: "Maklumat Customer", pdfPersonal: "Maklumat Peribadi", pdfCar: "Maklumat Kereta", pdfSale: "Maklumat Jualan", pdfBy: "Disediakan oleh", pdfSaved: "PDF dimuat turun. Hantar melalui WhatsApp dari folder Download.", pdfErr: "Gagal buat PDF: ", vcfDone: "Fail kenalan dimuat turun. Buka fail itu dan simpan ke akaun Google.", fDob: "Tarikh lahir", fCode: "Kod model", vsoBtn: "Add Data From VSO", vsoTitle: "Pilih order VSO", vsoNone: "Tiada order VSO dalam browser ini. Dalam VSO tekan Follow Up pada order, kemudian Paste di sini.", vsoPaste: "Paste dari VSO", vsoPasteHere: "Tampal di sini", vsoNoClip: "Clipboard tiada data VSO. Dalam VSO tekan Follow Up pada order dahulu.", vsoDone: "Data VSO dimasukkan", fName: "Nama penuh", required: "Wajib", fPhone: "No. telefon", fIc: "No. IC / Passport", ic12: "900101-14-5678",
     fJob: "Jenis pekerjaan", notChosen: "Belum pilih", icNote: "IC Malaysia: tarikh lahir diambil automatik untuk birthday. Warga asing: isi no. passport.",
     secCar: "Kereta", fBrand: "Jenama", typeOrPick: "Taip atau pilih", otherBrand: "Jenama lain…", typeOwn: "Taip sendiri", typeOwnPh: "Taip di sini, cth. Corolla Cross 1.8V AT", fModel: "Model", fVariant: "Variant", fYear: "Year Make", fColour: "Warna", optional: "Pilihan",
     fPlate: "No. plat", secSale: "Jualan", fStatus: "Status", fSource: "Sumber Lead", choose: "Pilih", fNext: "Follow up seterusnya",
@@ -103,7 +103,7 @@ secTools: "Alat", tRenew: "Renewal Roadtax & Insurance", tRenewD: "Peringatan ta
     complete: "Documents", allDone: "All complete", allDoneD: "Delivered: all steps and documents complete.", followUp: "Follow Up", followHint: "Tap ✓ once contacted. Next reminder is set 3 days later.",
     late: "Overdue", today: "Today", next7: "7 days", next7t: "Next 7 days", nothingFollow: "No follow ups in the next 7 days.",
     more: "More", newCust: "New Customer", editCust: "Edit Customer", cancel: "Cancel", save: "Save", close: "Close", edit: "Edit",
-    secCust: "Customer details", fEmail: "Email", fAddr: "Address", fBankAddr: "Bank address (max 5 lines)", fLouRef: "LOU Reference No.", fLouDate: "Date of LOU", fChassis: "Chassis No.", fEngine: "Engine No.", fRegNo: "Registration No.", fClaim: "Bank Ownership Claim No.", fClaimPh: "Leave empty if not yet received", dCo: "Company", dAddr: "Address", dFax: "Fax", dBy: "Confirmed By", dPhone: "Phone", ehakBtn: "Generate e-Hak", secDealer: "From (Dealer)", ehakNeed: "Please fill in: ", ehakSaved: "e-Hak letter downloaded.", pdfBtn: "Share PDF", vcfBtn: "Save To Contacts", pdfTitle: "Customer Information", pdfPersonal: "Personal Information", pdfCar: "Car Information", pdfSale: "Sale Information", pdfBy: "Prepared by", pdfSaved: "PDF downloaded. Send it on WhatsApp from your Downloads.", pdfErr: "Could not make the PDF: ", vcfDone: "Contact file downloaded. Open it and save to your Google account.", fDob: "Date of birth", fCode: "Model code", vsoBtn: "Add Data From VSO", vsoTitle: "Choose a VSO order", vsoNone: "No VSO orders in this browser. In VSO tap Follow Up on an order, then Paste here.", vsoPaste: "Paste from VSO", vsoPasteHere: "Paste here", vsoNoClip: "Clipboard has no VSO data. In VSO tap Follow Up on an order first.", vsoDone: "VSO data added", fName: "Full name", required: "Required", fPhone: "Phone no.", fIc: "IC / Passport no.", ic12: "900101-14-5678",
+    ehakName: "Vehicle Make/Model on e-Hak", ehakSrcVso: "from VSO", ehakSrcPl: "per Toyota price list", ehakSrcOwn: "typed manually, check against the price list", secCust: "Customer details", fEmail: "Email", fAddr: "Address", fBankAddr: "Bank address (max 5 lines)", fLouRef: "LOU Reference No.", fLouDate: "Date of LOU", fChassis: "Chassis No.", fEngine: "Engine No.", fRegNo: "Registration No.", fClaim: "Bank Ownership Claim No.", fClaimPh: "Leave empty if not yet received", dCo: "Company", dAddr: "Address", dFax: "Fax", dBy: "Confirmed By", dPhone: "Phone", ehakBtn: "Generate e-Hak", secDealer: "From (Dealer)", ehakNeed: "Please fill in: ", ehakSaved: "e-Hak letter downloaded.", pdfBtn: "Share PDF", vcfBtn: "Save To Contacts", pdfTitle: "Customer Information", pdfPersonal: "Personal Information", pdfCar: "Car Information", pdfSale: "Sale Information", pdfBy: "Prepared by", pdfSaved: "PDF downloaded. Send it on WhatsApp from your Downloads.", pdfErr: "Could not make the PDF: ", vcfDone: "Contact file downloaded. Open it and save to your Google account.", fDob: "Date of birth", fCode: "Model code", vsoBtn: "Add Data From VSO", vsoTitle: "Choose a VSO order", vsoNone: "No VSO orders in this browser. In VSO tap Follow Up on an order, then Paste here.", vsoPaste: "Paste from VSO", vsoPasteHere: "Paste here", vsoNoClip: "Clipboard has no VSO data. In VSO tap Follow Up on an order first.", vsoDone: "VSO data added", fName: "Full name", required: "Required", fPhone: "Phone no.", fIc: "IC / Passport no.", ic12: "900101-14-5678",
     fJob: "Employment type", notChosen: "Not chosen", icNote: "Malaysian IC: date of birth is taken automatically for birthdays. Foreigners: enter the passport no.",
     secCar: "Car", fBrand: "Brand", typeOrPick: "Type or pick", otherBrand: "Other brand…", typeOwn: "Type manually", typeOwnPh: "Type here, e.g. Corolla Cross 1.8V AT", fModel: "Model", fVariant: "Variant", fYear: "Year Make", fColour: "Colour", optional: "Optional",
     fPlate: "Plate no.", secSale: "Sale", fStatus: "Status", fSource: "Lead Source", choose: "Choose", fNext: "Next follow up",
@@ -896,6 +896,7 @@ function openDetail(id) {
     : `<span class="mut">${t("chooseJob")}</span> <button class="link" data-edit="${c.id}">${t("edit")}</button>`}</div>
   <div class="sec">${t("details")}</div>
   <div class="card">${kv(t("fBrand"), c.brand || "Toyota")}${kv(t("fModel"), c.model)}${kv(t("fVariant"), c.variant).replace(/<\/span><\/div>$/, showCode(c) ? `<span class="pill code">${esc(carCodeOf(c))}</span></span></div>` : "</span></div>")}${kv(t("fYear"), c.yearMake)}${kv(t("fColour"), c.colour)}${kv(t("fPlate"), c.plate)}${kv(t("fLouRef"), c.louRef)}${kv(t("fLouDate"), fmtDate(c.louDate))}${kv(t("fChassis"), c.chassis)}${kv(t("fEngine"), c.engine)}${kv(t("fClaim"), c.claim)}${kv(t("fRegNo"), c.regNo)}</div>
+  ${(() => { const fm = fullModelSrc(c); return fm.name ? `<p class="hint ehakname">${t("ehakName")}: <b>${esc(fm.name)}</b> <span class="${fm.src === "own" ? "warn" : ""}">(${t(fm.src === "vso" ? "ehakSrcVso" : fm.src === "pl" ? "ehakSrcPl" : "ehakSrcOwn")})</span></p>` : ""; })()}
   <button class="btn" data-ehak="${c.id}">📄 ${t("ehakBtn")}</button>
   <div class="sec">${t("secDealer")}</div>
   <div class="card">${kv(t("dCo"), c.dealerCo)}${kv(t("dAddr"), c.dealerAddr)}${kv(t("dFax"), c.dealerFax)}${kv(t("dBy"), c.dealerBy)}${kv(t("dPhone"), c.dealerPhone)}</div>
@@ -1047,6 +1048,8 @@ function applyVso(o) {
   // Wan 5 Dec: "Submitted to bank" diisi automatik dengan tarikh order VSO (jika ada).
   if (/^\d{4}-\d{2}-\d{2}$/.test(s(d.date))) c.submitDate = s(d.date);
   if (car.model) { c.brand = "Toyota"; c.model = car.model; c.variant = car.variant; }
+  // Wan 8 Dec: model_desc VSO = nama rasmi (sama dengan PDF price list), dipakai terus dalam e-Hak selagi variant tidak ditukar.
+  if (s(d.model_desc)) { c.vsoModel = s(d.model_desc).toUpperCase().replace(/\s+/g, " "); c.vsoFor = c.variant || ""; } else { delete c.vsoModel; delete c.vsoFor; }
   if (car.colour) c.colour = car.colour;
   // Wan 5 Dis: data dari VSO bermakna customer sudah serah dokumen: customer BAHARU terus Pending Processing (Pending Documents ditukar manual jika dokumen tak lengkap).
   if (!SHEET.id && c.status === "pdoc") c.status = "pproc";
@@ -1448,32 +1451,55 @@ function loadEhak() {
 // Data customer -> borang e-Hak (kunci sama seperti app e-Hak). Tarikh surat = hari ini, Year Make = isian customer, atau tahun semasa (lalai e-Hak) jika kosong.
 // Wan 8 Dec: Vehicle Make/Model dalam e-Hak = model PENUH, cth "Corolla Cross 1.8V AT" (sama seperti senarai model app e-Hak).
 // Variant yang ditaip tanpa nama model ("1.8V AT") disambung dengan model; jenama bukan Toyota didahulukan.
-// Wan 8 Dec (12:03): untuk rujukan bank, model penuh MESTI ada saiz enjin + transmisi, cth "Corolla Cross HEV GR Sport 1.8 AT".
-// Variant yang namanya tiada enjin/transmisi dilengkapkan di sini. Transmisi disemak dengan spec toyota.com.my (SEO_TOYOTA/site/data/features.json).
+// Wan 8 Dec (12:23): e-Hak untuk bank/JPJ, jadi "Vehicle Make/Model" MESTI sama 100% dengan nama dalam PDF price list rasmi
+// toyota.com.my/en/price-and-model-tools/price-list.html (baris "TOYOTA <MODEL>" + baris variant, ejaan dan huruf seperti dalam PDF).
+// Disemak 8 Dec 2026 dengan: node scraper/pdf-headers.mjs (repo toyota-price-list). Bila Toyota keluarkan PDF / variant baharu, jalankan semula dan kemas kini jadual ini.
+// Kunci = nama variant dalam loan calculator / app ini.
 const EHAK_FULL = {
-  "Vios 1.5 HEV GR Sport": "Vios 1.5 HEV GR Sport AT",
-  "Yaris Cross 1.5S": "Yaris Cross 1.5S AT", "Yaris Cross 1.5S HEV": "Yaris Cross 1.5S HEV AT",
-  "Corolla 1.8G": "Corolla 1.8G AT", "Corolla GR Sport": "Corolla GR Sport 1.8 AT",
-  "Corolla Cross HEV": "Corolla Cross HEV 1.8 AT", "Corolla Cross HEV GR Sport": "Corolla Cross HEV GR Sport 1.8 AT",
-  "Camry 2.5 HEV": "Camry 2.5 HEV AT",
-  "Innova Zenix 2.0V": "Innova Zenix 2.0V AT", "Innova Zenix 2.0 HEV": "Innova Zenix 2.0 HEV AT",
-  "Hilux GR Sport": "Hilux GR Sport 2.8 AT 4WD",
-  "Harrier 2.5 HEV": "Harrier 2.5 HEV AT",
-  "Alphard 2.4T Executive Lounge": "Alphard 2.4T Executive Lounge AT",
-  "Vellfire 2.5": "Vellfire 2.5 AT", "Vellfire 2.5 HEV Executive Lounge": "Vellfire 2.5 HEV Executive Lounge AT",
-  // Transmisi Hiace ikut spec toyota.com.my (Wan 8 Dec): Panel Van 3.0 = 5-speed Manual, SLWB 2.8 = 6-speed Automatic
-  "Hiace Panel Van 3.0 Turbo Diesel": "Hiace Panel Van 3.0 Turbo Diesel MT", "Hiace SLWB 2.8 Turbo Diesel": "Hiace SLWB 2.8 Turbo Diesel AT"
+  "Vios 1.5E AT": "TOYOTA VIOS 1.5E AT", "Vios 1.5G AT": "TOYOTA VIOS 1.5G AT",
+  "Vios 1.5 HEV AT": "TOYOTA VIOS 1.5 HEV AT", "Vios 1.5 HEV GR Sport": "TOYOTA VIOS 1.5 HEV GR-S AT",
+  "Yaris 1.5E AT": "TOYOTA YARIS 1.5E AT", "Yaris 1.5G AT": "TOYOTA YARIS 1.5G AT", // "Old Yaris" dibuang "Old" dahulu (lihat fullModel)
+  "Yaris Cross 1.5S": "TOYOTA YARIS CROSS 1.5S", "Yaris Cross 1.5S HEV": "TOYOTA YARIS CROSS 1.5S HEV",
+  "Corolla 1.8G": "TOYOTA COROLLA 1.8G A/T", "Corolla GR Sport": "TOYOTA COROLLA 1.8GR Sport A/T",
+  "Corolla Cross 1.8V AT": "TOYOTA COROLLA CROSS 1.8V A/T", "Corolla Cross HEV": "TOYOTA COROLLA CROSS 1.8 HEV A/T",
+  "Corolla Cross HEV GR Sport": "TOYOTA COROLLA CROSS 1.8 HEV GR-S A/T",
+  "Camry 2.5V AT": "TOYOTA CAMRY 2.5V A/T", "Camry 2.5 HEV": "TOYOTA CAMRY 2.5 HEV",
+  "Veloz 1.5 AT": "TOYOTA VELOZ 1.5 A/T",
+  "Innova Zenix 2.0V": "TOYOTA INNOVA ZENIX 2.0V", "Innova Zenix 2.0 HEV": "TOYOTA INNOVA ZENIX 2.0 HEV",
+  "Fortuner 2.4 AT 4WD": "TOYOTA FORTUNER 2.4 A/T 4x4", "Fortuner 2.8 VRZ AT 4WD": "TOYOTA FORTUNER 2.8 VRZ A/T 4x4",
+  "Fortuner 2.7 SRZ AT 4WD": "TOYOTA FORTUNER 2.7 SRZ A/T 4x4",
+  "Hilux Single Cab 2.4 MT 4WD": "TOYOTA HILUX S/CAB 2.4 MT 4x4", "Hilux Double Cab 2.4E MT 4WD": "TOYOTA HILUX D/CAB 2.4E MT 4x4",
+  "Hilux Double Cab 2.4E AT 4WD": "TOYOTA HILUX D/CAB 2.4E AT 4x4", "Hilux Double Cab 2.4V AT 4WD": "TOYOTA HILUX D/CAB 2.4V AT 4x4",
+  "Hilux Double Cab 2.8 Rogue AT 4WD": "TOYOTA HILUX D/CAB 2.8 Rogue AT 4x4",
+  "Hilux GR Sport 2.8 AT 4WD": "TOYOTA HILUX D/CAB 2.8 GR-S AT 4x4", "Hilux GR Sport": "TOYOTA HILUX D/CAB 2.8 GR-S AT 4x4",
+  "Hilux BEV": "TOYOTA HILUX D/CAB BEV 4x4",
+  "Hiace Panel Van 3.0 Turbo Diesel": "Toyota Hiace Panel Van 3.0 D M/T",
+  "Hiace SLWB 2.8 Turbo Diesel": "TOYOTA HIACE SLWB 2.8D AT WINDOW VAN", // PDF: "HIACE SLWB 2.8D AT WINDOW VAN" (tanpa TOYOTA), jenama ditambah
+  "Harrier 2.5 HEV": "TOYOTA HARRIER 2.5 HEV",
+  "Alphard 2.4T Executive Lounge": "TOYOTA ALPHARD 2.4T AT EXECUTIVE LOUNGE",
+  "Vellfire 2.5": "TOYOTA VELLFIRE 2.5 AT", "Vellfire 2.5 HEV Executive Lounge": "TOYOTA VELLFIRE 2.5 HEV AT EXECUTIVE LOUNGE",
+  "bZ4X": "TOYOTA bZ4X", "Urban Cruiser": "TOYOTA URBAN CRUISER",
+  "GR86 2.4 M/T": "TOYOTA GR86 2.4 M/T", "GR86 2.4 A/T": "TOYOTA GR86 2.4 A/T",
+  "GR Corolla 1.6 M/T": "TOYOTA GR COROLLA 1.6T M/T", "GR Corolla 1.6 A/T": "TOYOTA GR COROLLA 1.6T A/T",
+  "GR Yaris 1.6 M/T": "TOYOTA GR YARIS 1.6L M/T", "GR Yaris 1.6 A/T": "TOYOTA GR YARIS 1.6L A/T"
 };
-function fullModel(c) {
-  const m = String(c.model || "").trim(), v = String(c.variant || "").trim(), b = String(c.brand || "Toyota").trim();
-  let out = !v ? m : !m || v.toLowerCase().startsWith(m.toLowerCase()) ? v : m + " " + v;
-  if (/^toyota$/i.test(b)) {
-    out = out.replace(/^Old\s+/i, ""); // "Old Yaris 1.5E AT" = Yaris 1.5E AT dalam dokumen bank
+// Sumber nama: "vso" (model_desc order VSO), "pl" (jadual price list di atas) atau "own" (teks model/variant yang ditaip).
+function fullModelSrc(c) {
+  const b = String(c.brand || "Toyota").trim(), isT = /^toyota$/i.test(b), v = String(c.variant || "").trim();
+  const up = x => String(x).toUpperCase().replace(/\s+/g, " ").trim();
+  if (isT && c.vsoModel && (c.vsoFor || "") === v) return { name: /^TOYOTA\b/.test(c.vsoModel) ? c.vsoModel : "TOYOTA " + c.vsoModel, src: "vso" };
+  const unOld = x => isT ? String(x || "").trim().replace(/^Old\s+/i, "") : String(x || "").trim(); // "Old Yaris 1.5E AT" = YARIS 1.5E AT
+  const m = unOld(c.model), vv = unOld(v);
+  const out = !vv ? m : !m || vv.toLowerCase().startsWith(m.toLowerCase()) ? vv : m + " " + vv;
+  if (!out) return { name: "", src: "own" };
+  if (isT) {
     const hit = Object.keys(EHAK_FULL).find(k => k.toLowerCase() === out.toLowerCase());
-    if (hit) out = EHAK_FULL[hit];
-  } else if (out && b && !out.toLowerCase().startsWith(b.toLowerCase())) out = b + " " + out;
-  return out;
+    if (hit) return { name: up(EHAK_FULL[hit]), src: "pl" };
+    return { name: up(/^toyota\b/i.test(out) ? out : "Toyota " + out), src: "own" };
+  }
+  return { name: up(out.toLowerCase().startsWith(b.toLowerCase()) ? out : b + " " + out), src: "own" };
 }
+const fullModel = c => fullModelSrc(c).name;
 function ehakData(c) {
   dealerFill(c);
   return { date: todayISO(), bank: String(c.bankApproved || "").toUpperCase(), bankaddr: c.bankAddr || "", hirer: String(c.name || "").toUpperCase(), nirc: c.ic || "",

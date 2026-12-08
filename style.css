@@ -268,3 +268,8 @@ h1.hello{font-size:24px}
 
 /* Wan 8 Dec: pilihan "Taip sendiri" di atas senarai model/variant/warna */
 .pick-i.own{color:var(--accent,#0a84ff);font-weight:600}
+
+/* Wan 8 Dec: nama Vehicle Make/Model yang akan dicetak dalam e-Hak (di atas butang Generate e-Hak) */
+.hint.ehakname{margin:10px 4px 6px;line-height:1.4}
+.hint.ehakname b{color:var(--text,inherit)}
+.hint.ehakname .warn{color:#ff9f0a}
