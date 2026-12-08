@@ -1439,10 +1439,18 @@ function loadEhak() {
   return ehakP = ehakP || Promise.all([loadJsPdf(), js("ehak/inter-pdf.js?v=83"), js("ehak/signature-pdf.js?v=83"), js("ehak/ehak-pdf.js?v=83")]).catch(e => { ehakP = null; throw e; });
 }
 // Data customer -> borang e-Hak (kunci sama seperti app e-Hak). Tarikh surat = hari ini, Year Make = tahun semasa (lalai e-Hak).
+// Wan 8 Dec: Vehicle Make/Model dalam e-Hak = model PENUH, cth "Corolla Cross 1.8V AT" (sama seperti senarai model app e-Hak).
+// Variant yang ditaip tanpa nama model ("1.8V AT") disambung dengan model; jenama bukan Toyota didahulukan.
+function fullModel(c) {
+  const m = String(c.model || "").trim(), v = String(c.variant || "").trim(), b = String(c.brand || "Toyota").trim();
+  let out = !v ? m : !m || v.toLowerCase().startsWith(m.toLowerCase()) ? v : m + " " + v;
+  if (out && b && !/^toyota$/i.test(b) && !out.toLowerCase().startsWith(b.toLowerCase())) out = b + " " + out;
+  return out;
+}
 function ehakData(c) {
   dealerFill(c);
   return { date: todayISO(), bank: String(c.bankApproved || "").toUpperCase(), bankaddr: c.bankAddr || "", hirer: String(c.name || "").toUpperCase(), nirc: c.ic || "",
-    lou: c.louRef || "", loud: c.louDate || "", model: c.variant || c.model || "", year: String(new Date().getFullYear()),
+    lou: c.louRef || "", loud: c.louDate || "", model: fullModel(c), year: String(new Date().getFullYear()),
     chassis: c.chassis || "", engine: c.engine || "", reg: c.regNo || "", claim: c.claim || "",
     co: c.dealerCo, addr: c.dealerAddr, fax: c.dealerFax, confirm: c.dealerBy };
 }
@@ -1459,7 +1467,7 @@ async function genEhak(c) {
   if (!c) return;
   const d = ehakData(c);
   // 8 medan wajib seperti app e-Hak.
-  const need = [[t("fApproved"), d.bank], [t("fName"), d.hirer], [t("fIc"), d.nirc], [t("fLouRef"), d.lou], [t("fLouDate"), d.loud], [t("fVariant"), d.model], [t("fChassis"), d.chassis], [t("fEngine"), d.engine]].filter(([, v]) => !String(v).trim()).map(([k]) => k);
+  const need = [[t("fApproved"), d.bank], [t("fName"), d.hirer], [t("fIc"), d.nirc], [t("fLouRef"), d.lou], [t("fLouDate"), d.loud], [t("fVariant"), c.variant], [t("fChassis"), d.chassis], [t("fEngine"), d.engine]].filter(([, v]) => !String(v).trim()).map(([k]) => k);
   if (need.length) return toast(t("ehakNeed") + need.join(", "));
   let blob;
   try { await loadEhak(); blob = ehakPhone(window.EHAK.buildPdf(d), c.dealerPhone || SET.phone).output("blob"); } catch (e) { return toast(t("pdfErr") + e.message); }
