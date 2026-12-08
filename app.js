@@ -29,7 +29,7 @@ const T = {
     complete: "Dokumen", allDone: "Selesai", allDoneD: "Delivered: semua langkah dan dokumen selesai.", followUp: "Follow Up", followHint: "Tekan ✓ bila dah hubungi. Peringatan seterusnya diset 3 hari lagi.",
     late: "Lewat", today: "Hari ini", next7: "7 hari", next7t: "7 hari akan datang", nothingFollow: "Tiada follow up dalam 7 hari.",
     more: "Lagi", newCust: "Customer Baru", editCust: "Edit Customer", cancel: "Batal", save: "Simpan", close: "Tutup", edit: "Edit",
-    secCust: "Maklumat customer", fEmail: "Email", fAddr: "Alamat", fLouRef: "LOU Reference No.", fLouDate: "Date of LOU", fChassis: "Chassis No.", fEngine: "Engine No.", fRegNo: "Registration No.", dCo: "Company", dAddr: "Address", dFax: "Fax", dBy: "Confirmed By", dPhone: "Phone", ehakBtn: "Generate e-Hak", secDealer: "Daripada (Dealer)", ehakNeed: "Isi dahulu: ", ehakSaved: "Surat e-Hak dimuat turun.", pdfBtn: "Kongsi PDF", vcfBtn: "Save To Contacts", pdfTitle: "Maklumat Customer", pdfPersonal: "Maklumat Peribadi", pdfCar: "Maklumat Kereta", pdfSale: "Maklumat Jualan", pdfBy: "Disediakan oleh", pdfSaved: "PDF dimuat turun. Hantar melalui WhatsApp dari folder Download.", pdfErr: "Gagal buat PDF: ", vcfDone: "Fail kenalan dimuat turun. Buka fail itu dan simpan ke akaun Google.", fDob: "Tarikh lahir", fCode: "Kod model", vsoBtn: "Add Data From VSO", vsoTitle: "Pilih order VSO", vsoNone: "Tiada order VSO dalam browser ini. Dalam VSO tekan Follow Up pada order, kemudian Paste di sini.", vsoPaste: "Paste dari VSO", vsoPasteHere: "Tampal di sini", vsoNoClip: "Clipboard tiada data VSO. Dalam VSO tekan Follow Up pada order dahulu.", vsoDone: "Data VSO dimasukkan", fName: "Nama penuh", required: "Wajib", fPhone: "No. telefon", fIc: "No. IC / Passport", ic12: "900101-14-5678",
+    secCust: "Maklumat customer", fEmail: "Email", fAddr: "Alamat", fBankAddr: "Alamat bank (maks 5 baris)", fLouRef: "LOU Reference No.", fLouDate: "Date of LOU", fChassis: "Chassis No.", fEngine: "Engine No.", fRegNo: "Registration No.", dCo: "Company", dAddr: "Address", dFax: "Fax", dBy: "Confirmed By", dPhone: "Phone", ehakBtn: "Generate e-Hak", secDealer: "Daripada (Dealer)", ehakNeed: "Isi dahulu: ", ehakSaved: "Surat e-Hak dimuat turun.", pdfBtn: "Kongsi PDF", vcfBtn: "Save To Contacts", pdfTitle: "Maklumat Customer", pdfPersonal: "Maklumat Peribadi", pdfCar: "Maklumat Kereta", pdfSale: "Maklumat Jualan", pdfBy: "Disediakan oleh", pdfSaved: "PDF dimuat turun. Hantar melalui WhatsApp dari folder Download.", pdfErr: "Gagal buat PDF: ", vcfDone: "Fail kenalan dimuat turun. Buka fail itu dan simpan ke akaun Google.", fDob: "Tarikh lahir", fCode: "Kod model", vsoBtn: "Add Data From VSO", vsoTitle: "Pilih order VSO", vsoNone: "Tiada order VSO dalam browser ini. Dalam VSO tekan Follow Up pada order, kemudian Paste di sini.", vsoPaste: "Paste dari VSO", vsoPasteHere: "Tampal di sini", vsoNoClip: "Clipboard tiada data VSO. Dalam VSO tekan Follow Up pada order dahulu.", vsoDone: "Data VSO dimasukkan", fName: "Nama penuh", required: "Wajib", fPhone: "No. telefon", fIc: "No. IC / Passport", ic12: "900101-14-5678",
     fJob: "Jenis pekerjaan", notChosen: "Belum pilih", icNote: "IC Malaysia: tarikh lahir diambil automatik untuk birthday. Warga asing: isi no. passport.",
     secCar: "Kereta", fBrand: "Jenama", typeOrPick: "Taip atau pilih", otherBrand: "Jenama lain…", fModel: "Model", fVariant: "Variant", fColour: "Warna", optional: "Pilihan",
     fPlate: "No. plat", secSale: "Jualan", fStatus: "Status", fSource: "Sumber Lead", choose: "Pilih", fNext: "Follow up seterusnya",
@@ -103,7 +103,7 @@ secTools: "Alat", tRenew: "Renewal Roadtax & Insurance", tRenewD: "Peringatan ta
     complete: "Documents", allDone: "All complete", allDoneD: "Delivered: all steps and documents complete.", followUp: "Follow Up", followHint: "Tap ✓ once contacted. Next reminder is set 3 days later.",
     late: "Overdue", today: "Today", next7: "7 days", next7t: "Next 7 days", nothingFollow: "No follow ups in the next 7 days.",
     more: "More", newCust: "New Customer", editCust: "Edit Customer", cancel: "Cancel", save: "Save", close: "Close", edit: "Edit",
-    secCust: "Customer details", fEmail: "Email", fAddr: "Address", fLouRef: "LOU Reference No.", fLouDate: "Date of LOU", fChassis: "Chassis No.", fEngine: "Engine No.", fRegNo: "Registration No.", dCo: "Company", dAddr: "Address", dFax: "Fax", dBy: "Confirmed By", dPhone: "Phone", ehakBtn: "Generate e-Hak", secDealer: "From (Dealer)", ehakNeed: "Please fill in: ", ehakSaved: "e-Hak letter downloaded.", pdfBtn: "Share PDF", vcfBtn: "Save To Contacts", pdfTitle: "Customer Information", pdfPersonal: "Personal Information", pdfCar: "Car Information", pdfSale: "Sale Information", pdfBy: "Prepared by", pdfSaved: "PDF downloaded. Send it on WhatsApp from your Downloads.", pdfErr: "Could not make the PDF: ", vcfDone: "Contact file downloaded. Open it and save to your Google account.", fDob: "Date of birth", fCode: "Model code", vsoBtn: "Add Data From VSO", vsoTitle: "Choose a VSO order", vsoNone: "No VSO orders in this browser. In VSO tap Follow Up on an order, then Paste here.", vsoPaste: "Paste from VSO", vsoPasteHere: "Paste here", vsoNoClip: "Clipboard has no VSO data. In VSO tap Follow Up on an order first.", vsoDone: "VSO data added", fName: "Full name", required: "Required", fPhone: "Phone no.", fIc: "IC / Passport no.", ic12: "900101-14-5678",
+    secCust: "Customer details", fEmail: "Email", fAddr: "Address", fBankAddr: "Bank address (max 5 lines)", fLouRef: "LOU Reference No.", fLouDate: "Date of LOU", fChassis: "Chassis No.", fEngine: "Engine No.", fRegNo: "Registration No.", dCo: "Company", dAddr: "Address", dFax: "Fax", dBy: "Confirmed By", dPhone: "Phone", ehakBtn: "Generate e-Hak", secDealer: "From (Dealer)", ehakNeed: "Please fill in: ", ehakSaved: "e-Hak letter downloaded.", pdfBtn: "Share PDF", vcfBtn: "Save To Contacts", pdfTitle: "Customer Information", pdfPersonal: "Personal Information", pdfCar: "Car Information", pdfSale: "Sale Information", pdfBy: "Prepared by", pdfSaved: "PDF downloaded. Send it on WhatsApp from your Downloads.", pdfErr: "Could not make the PDF: ", vcfDone: "Contact file downloaded. Open it and save to your Google account.", fDob: "Date of birth", fCode: "Model code", vsoBtn: "Add Data From VSO", vsoTitle: "Choose a VSO order", vsoNone: "No VSO orders in this browser. In VSO tap Follow Up on an order, then Paste here.", vsoPaste: "Paste from VSO", vsoPasteHere: "Paste here", vsoNoClip: "Clipboard has no VSO data. In VSO tap Follow Up on an order first.", vsoDone: "VSO data added", fName: "Full name", required: "Required", fPhone: "Phone no.", fIc: "IC / Passport no.", ic12: "900101-14-5678",
     fJob: "Employment type", notChosen: "Not chosen", icNote: "Malaysian IC: date of birth is taken automatically for birthdays. Foreigners: enter the passport no.",
     secCar: "Car", fBrand: "Brand", typeOrPick: "Type or pick", otherBrand: "Other brand…", fModel: "Model", fVariant: "Variant", fColour: "Colour", optional: "Optional",
     fPlate: "Plate no.", secSale: "Sale", fStatus: "Status", fSource: "Lead Source", choose: "Choose", fNext: "Next follow up",
@@ -899,7 +899,7 @@ function openDetail(id) {
   <div class="card">${kv(t("dCo"), c.dealerCo)}${kv(t("dAddr"), c.dealerAddr)}${kv(t("dFax"), c.dealerFax)}${kv(t("dBy"), c.dealerBy)}${kv(t("dPhone"), c.dealerPhone)}</div>
   <div class="sec">${t("sale")}</div>
   <div class="card">${kv(t("fSource"), srcName(c.source))}${kv(t("followUp"), fmtDate(c.followUp))}${kv(t("fPay"), c.payment === "cash" ? t("cash") : c.payment === "loan" ? t("loan") : "")}
-    ${c.payment !== "cash" ? kv(t("fBanks"), banks) + kv(t("fApproved"), c.bankApproved) + kv(t("fBanker"), c.banker) + kv(t("fSubmit"), fmtDate(c.submitDate)) : ""}${kv(t("fRegister"), fmtDate(c.registerDate))}${c.renewDate ? kv(t("fRenew"), fmtDate(c.renewDate)) : ""}</div>
+    ${c.payment !== "cash" ? kv(t("fBanks"), banks) + kv(t("fApproved"), c.bankApproved) + kv(t("fBankAddr"), c.bankAddr) + kv(t("fBanker"), c.banker) + kv(t("fSubmit"), fmtDate(c.submitDate)) : ""}${kv(t("fRegister"), fmtDate(c.registerDate))}${c.renewDate ? kv(t("fRenew"), fmtDate(c.renewDate)) : ""}</div>
   <div class="sec">${t("personal")}</div>
   <div class="card">${kv(t("fEmail"), c.email)}${kv(t("fAddr"), c.address)}${kv(t("fIc"), c.ic ? maskIc(c.ic) : c.icLast4 ? "••••••-••-****" : "")}${kv(t("birthday"), bday)}${kv(t("created"), fmtDate((c.createdAt || "").slice(0, 10)))}${kv(t("fNotes"), c.notes)}</div>
   ${isActive(c) ? `<button class="btn" data-done="${c.id}">✓ ${t("doneFollow")}</button>` : ""}
@@ -1134,6 +1134,7 @@ function formHTML(c) {
     ${(c.banks || []).length ? `<div class="cchips">${[...c.banks].sort(bankCmp).map(b => `<button type="button" class="cchip on" data-bank="${esc(b)}">${esc(b)} ✕</button>`).join("")}</div>` : ""}
     <div class="f2"><label class="f sel"><span>${t("fApproved")}</span><select name="bankApproved">${opt("", t("notFilled"), c.bankApproved || "")}${bankList(c).map(b => opt(b, b, c.bankApproved)).join("")}</select></label>
       ${bankerField(c)}</div>
+    <label class="f"><span>${t("fBankAddr")}</span><textarea name="bankAddr" rows="4" placeholder="Level 3, Menara Contoh,&#10;Jalan Sultan Ismail,&#10;50250 Kuala Lumpur.">${esc(c.bankAddr || "")}</textarea></label>
     <label class="f"><span>${t("fSubmit")}</span><input name="submitDate" type="date" value="${esc(c.submitDate || "")}"></label>` : ""}
     <div class="f2"><label class="f"><span>${t("fRegister")}</span><input name="registerDate" type="date" value="${esc(c.registerDate || "")}"></label>
       <label class="f"><span>${t("fRenew")}</span><input name="renewDate" type="date" value="${esc(c.renewDate || "")}" title="${t("fRenewPh")}"></label></div>
@@ -1300,7 +1301,7 @@ function download(name, text, type) {
   setTimeout(() => URL.revokeObjectURL(a.href), 2000);
 }
 function exportCSV(rows) {
-  const cols = [["name", t("fName")], ["phone", t("fPhone")], ["ic", t("fIc")], ["email", t("fEmail")], ["address", t("fAddr")], ["status", t("fStatus")], ["carstat", t("carStatus")], ["brand", t("fBrand")], ["model", t("fModel")], ["variant", t("fVariant")], ["colour", t("fColour")], ["plate", t("fPlate")], ["louRef", t("fLouRef")], ["louDate", t("fLouDate")], ["chassis", t("fChassis")], ["engine", t("fEngine")], ["regNo", t("fRegNo")], ["source", t("fSource")], ["followUp", t("fNext")], ["payment", t("fPay")], ["banks", t("fBanks")], ["bankApproved", t("fApproved")], ["banker", t("fBanker")], ["submitDate", t("fSubmit")], ["registerDate", t("fRegister")], ["renewDate", t("fRenew")], ["job", t("fJob")], ["docs", t("docs")], ["notes", t("fNotes")], ["createdAt", t("created")]];
+  const cols = [["name", t("fName")], ["phone", t("fPhone")], ["ic", t("fIc")], ["email", t("fEmail")], ["address", t("fAddr")], ["status", t("fStatus")], ["carstat", t("carStatus")], ["brand", t("fBrand")], ["model", t("fModel")], ["variant", t("fVariant")], ["colour", t("fColour")], ["plate", t("fPlate")], ["louRef", t("fLouRef")], ["louDate", t("fLouDate")], ["chassis", t("fChassis")], ["engine", t("fEngine")], ["regNo", t("fRegNo")], ["source", t("fSource")], ["followUp", t("fNext")], ["payment", t("fPay")], ["banks", t("fBanks")], ["bankApproved", t("fApproved")], ["bankAddr", t("fBankAddr")], ["banker", t("fBanker")], ["submitDate", t("fSubmit")], ["registerDate", t("fRegister")], ["renewDate", t("fRenew")], ["job", t("fJob")], ["docs", t("docs")], ["notes", t("fNotes")], ["createdAt", t("created")]];
   const val = (c, k) => k === "status" ? L(stat(c.status)) : k === "carstat" ? (c.allocated ? L(ALLOC) : c.allocating ? L(ALLOCING) : "") : k === "source" ? srcName(c.source) : k === "job" ? L(jobOf(c.job)) : k === "banks" ? (c.banks || []).join(" / ") : k === "payment" ? (c.payment === "cash" ? t("cash") : t("loan")) : k === "docs" ? (c.job ? docCount(c).done + "/" + docCount(c).total : "") : k === "createdAt" ? (c.createdAt || "").slice(0, 10) : k === "brand" ? (c.brand || "Toyota") : (c[k] || "");
   const q = s => `"${String(s).replace(/"/g, '""')}"`;
   const csv = "﻿" + [cols.map(c => q(c[1])).join(","), ...(rows || live()).map(c => cols.map(([k]) => q(val(c, k))).join(","))].join("\r\n");
@@ -1327,7 +1328,7 @@ function pdfRows(c) {
     [t("carStatus"), c.allocated ? L(ALLOC) : c.allocating ? L(ALLOCING) : ""], [t("fRegister"), fmtDate(c.registerDate)], [t("fRenew"), fmtDate(c.renewDate)]];
   const loan = c.payment !== "cash";
   const sale = [[t("fStatus"), L(stat(c.status))], [t("fPay"), loan ? t("loan") : t("cash")],
-    ...(loan ? [[t("fBanks"), (c.banks || []).join(", "), 1], [t("fApproved"), c.bankApproved], [t("fBanker"), c.banker], [t("fSubmit"), fmtDate(c.submitDate)]] : [])];
+    ...(loan ? [[t("fBanks"), (c.banks || []).join(", "), 1], [t("fApproved"), c.bankApproved], [t("fBankAddr"), c.bankAddr, 1], [t("fBanker"), c.banker], [t("fSubmit"), fmtDate(c.submitDate)]] : [])];
   return { personal, car, sale };
 }
 // Gaya apple.com: putih, teks #1d1d1f, label #6e6e73, kad #f5f5f7 bucu bulat, garis halus #d2d2d7, font Inter.
@@ -1347,13 +1348,20 @@ function buildPdf(c) {
   const sub = [c.variant || c.model ? [c.brand || "Toyota", c.variant || c.model].join(" ") : "", c.colour].filter(Boolean).join(" · ");
   if (sub) { y += 8; font("normal", 12, GREY); doc.text(sub, M, y); }
   y += 6;
-  const section = (title, items) => {
-    // Susun baris: dua kolum, medan "penuh" satu baris sendiri.
+  // Susun baris: dua kolum, medan "penuh" satu baris sendiri. RB = tinggi baris; dikecilkan (11 > 9 mm) supaya muat satu halaman A4.
+  let RB = 11;
+  const layout = items => {
     const rows = []; let cur = [];
     items.forEach(it => { if (it[2]) { if (cur.length) rows.push(cur); rows.push([it]); cur = []; } else { cur.push(it); if (cur.length === 2) { rows.push(cur); cur = []; } } });
     if (cur.length) rows.push(cur);
     font("normal", 11.5, INK);
-    const lay = rows.map(r => { const lines = r.map(([, v, full]) => doc.splitTextToSize(val(v) || "–", full ? CW - 2 * PX : COL)); return { r, lines, h: 11 + (Math.max(...lines.map(l => l.length)) - 1) * 5 }; });
+    return rows.map(r => { const lines = r.map(([, v, full]) => doc.splitTextToSize(val(v) || "–", full ? CW - 2 * PX : COL)); return { r, lines, h: RB + (Math.max(...lines.map(l => l.length)) - 1) * 5 }; });
+  };
+  const { personal, car, sale } = pdfRows(c);
+  const secs = [[t("pdfPersonal"), personal], [t("pdfCar"), car], [t("pdfSale"), sale]];
+  for (const rb of [11, 10.5, 10, 9.5, 9]) { RB = rb; if (y + secs.reduce((a, [, it]) => a + 16 + layout(it).reduce((s, x) => s + x.h, 0), 0) <= 285) break; }
+  const section = (title, items) => {
+    const lay = layout(items);
     const cardH = lay.reduce((a, x) => a + x.h, 0) + 2;
     if (y + 14 + cardH > 285) { doc.addPage(); y = 20; }
     y += 10; font("bold", 15, INK); doc.text(title, M, y);
@@ -1363,17 +1371,14 @@ function buildPdf(c) {
       if (i) { doc.setDrawColor(...LINE); doc.setLineWidth(0.2); doc.line(M + PX, ry, M + CW - PX, ry); }
       x.r.forEach(([k, v], j) => {
         const cx = M + PX + j * (COL + GAP);
-        font("normal", 9, GREY); doc.text(k, cx, ry + 4.8);
-        font("normal", 11.5, val(v) ? INK : [174, 174, 178]); doc.text(x.lines[j], cx, ry + 9.5);
+        font("normal", 9, GREY); doc.text(k, cx, ry + RB * 0.44);
+        font("normal", 11.5, val(v) ? INK : [174, 174, 178]); doc.text(x.lines[j], cx, ry + RB * 0.86);
       });
       ry += x.h;
     });
     y += cardH;
   };
-  const { personal, car, sale } = pdfRows(c);
-  section(t("pdfPersonal"), personal);
-  section(t("pdfCar"), car);
-  section(t("pdfSale"), sale);
+  secs.forEach(([title, items]) => section(title, items));
   return doc.output("blob");
 }
 async function sharePdf(c) {
@@ -1404,7 +1409,7 @@ function loadEhak() {
 // Data customer -> borang e-Hak (kunci sama seperti app e-Hak). Tarikh surat = hari ini, Year Make = tahun semasa (lalai e-Hak).
 function ehakData(c) {
   dealerFill(c);
-  return { date: todayISO(), bank: String(c.bankApproved || "").toUpperCase(), bankaddr: "", hirer: String(c.name || "").toUpperCase(), nirc: c.ic || "",
+  return { date: todayISO(), bank: String(c.bankApproved || "").toUpperCase(), bankaddr: c.bankAddr || "", hirer: String(c.name || "").toUpperCase(), nirc: c.ic || "",
     lou: c.louRef || "", loud: c.louDate || "", model: c.variant || c.model || "", year: String(new Date().getFullYear()),
     chassis: c.chassis || "", engine: c.engine || "", reg: c.regNo || "", claim: "",
     co: c.dealerCo, addr: c.dealerAddr, fax: c.dealerFax, confirm: c.dealerBy };
@@ -1413,7 +1418,7 @@ async function genEhak(c) {
   if (!c) return;
   const d = ehakData(c);
   // 8 medan wajib seperti app e-Hak.
-  const need = [[t("fName"), d.hirer], [t("fIc"), d.nirc], [t("fLouRef"), d.lou], [t("fLouDate"), d.loud], [t("fVariant"), d.model], [t("fChassis"), d.chassis], [t("fEngine"), d.engine]].filter(([, v]) => !String(v).trim()).map(([k]) => k);
+  const need = [[t("fApproved"), d.bank], [t("fName"), d.hirer], [t("fIc"), d.nirc], [t("fLouRef"), d.lou], [t("fLouDate"), d.loud], [t("fVariant"), d.model], [t("fChassis"), d.chassis], [t("fEngine"), d.engine]].filter(([, v]) => !String(v).trim()).map(([k]) => k);
   if (need.length) return toast(t("ehakNeed") + need.join(", "));
   let blob;
   try { await loadEhak(); blob = window.EHAK.buildPdf(d).output("blob"); } catch (e) { return toast(t("pdfErr") + e.message); }
