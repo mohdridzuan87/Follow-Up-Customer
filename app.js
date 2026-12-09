@@ -1322,7 +1322,7 @@ async function syncNow(interactive, quiet) {
       DB.customers = fixStatus(merge(DB.customers, remote.customers)); DB.bankers = merge(DB.bankers, remote.bankers || []);
       const have = new Set(DB.customers.map(c => c.id));
       if (remote.customers.some(c => !have.has(c.id))) throw new Error("MERGE_GUARD"); // tidak sepatutnya berlaku; jangan tulis
-      if (firstLink && remote.customers.length) await Drive.copy(fileId, `${Drive.fileName()} (backup ${todayISO()})`);
+      // Wan 9 Dec 2026: satu fail data sahaja, tiada lagi salinan "(backup tarikh)" bila phone link kali pertama.
     }
     const payload = { app: "Follow Up Cust", version: 2, updatedAt: new Date().toISOString(), customers: DB.customers, bankers: DB.bankers };
     if (fileId) await Drive.update(fileId, payload); else fileId = (await Drive.create(payload)).id;

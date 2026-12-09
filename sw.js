@@ -1,6 +1,6 @@
 ﻿// Cache ringkas supaya app boleh dibuka tanpa internet. Network dahulu untuk fail app.
 // Juga: notifikasi renewal roadtax & insurans + birthday (Periodic Background Sync, Android Chrome bila app dipasang).
-const C = "fuc-v104";
+const C = "fuc-v105";
 // cache "reload"/"no-cache": jangan guna salinan lama cache HTTP pelayar (GitHub Pages max-age 600 s) - 8 Dec 2026
 const REM = "fuc-rem"; // senarai peringatan yang ditulis oleh app (bukan fail app, jangan dipadam)
 const FILES = ["./", "index.html", "app-logo.png", "app-icon-192.png", "app-icon-180.png", "manifest.json"];
