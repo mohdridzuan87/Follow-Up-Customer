@@ -876,7 +876,7 @@ function openDetail(id) {
   const banks = (c.banks || []).join(", ");
   const bday = c.icDob ? `${+c.icDob.slice(8, 10)} ${MONTHS_FULL[+c.icDob.slice(5, 7) - 1]}` : "";
   const body = `
-  <div class="dhead"><div class="av">${esc(initials(c.name))}</div><h3>${esc(c.name)}</h3><div class="mut">${esc(c.phone || "")}</div>${c.email ? `<div class="mut">${esc(c.email)}</div>` : ""}
+  <div class="dhead"><div class="av">${esc(initials(c.name))}</div><h3>${esc(c.name)}</h3><div class="mut">${esc(c.phone || "")}</div>${c.email ? `<div class="mut">${esc(c.email)}</div>` : ""}${c.notes && c.notes.trim() ? `<div class="dnote"><b>${t("fNotes")}</b>${esc(c.notes.trim())}</div>` : ""}
     <div class="dbtns"><button type="button" class="dbtn" data-pdf="${c.id}">${ICON.chat}${t("pdfBtn")}</button><button type="button" class="dbtn" data-vcf="${c.id}">${ICON.contact}${t("vcfBtn")}</button></div>
     <div style="margin-top:8px"><span class="pill spill" style="--c:${STATUS_COLOR[st.k]}">${L(st)}</span>${carPill(c) ? " " + carPill(c) : ""}</div></div>
   <div class="acts">
@@ -906,7 +906,7 @@ function openDetail(id) {
   <div class="card">${kv(t("fSource"), srcName(c.source))}${kv(t("followUp"), fmtDate(c.followUp))}${kv(t("fPay"), c.payment === "cash" ? t("cash") : c.payment === "loan" ? t("loan") : "")}
     ${c.payment !== "cash" ? kv(t("fBanks"), banks) + kv(t("fApproved"), c.bankApproved) + kv(t("fBankAddr"), c.bankAddr) + kv(t("fBanker"), c.banker) + kv(t("fSubmit"), fmtDate(c.submitDate)) : ""}${kv(t("fRegister"), fmtDate(c.registerDate))}${c.renewDate ? kv(t("fRenew"), fmtDate(c.renewDate)) : ""}</div>
   <div class="sec">${t("personal")}</div>
-  <div class="card">${kv(t("fEmail"), c.email)}${kv(t("fAddr"), c.address)}${kv(t("fIc"), c.ic ? maskIc(c.ic) : c.icLast4 ? "••••••-••-****" : "")}${kv(t("birthday"), bday)}${kv(t("created"), fmtDate((c.createdAt || "").slice(0, 10)))}${kv(t("fNotes"), c.notes)}</div>
+  <div class="card">${kv(t("fEmail"), c.email)}${kv(t("fAddr"), c.address)}${kv(t("fIc"), c.ic ? maskIc(c.ic) : c.icLast4 ? "••••••-••-****" : "")}${kv(t("birthday"), bday)}${kv(t("created"), fmtDate((c.createdAt || "").slice(0, 10)))}</div>
   ${isActive(c) ? `<button class="btn" data-done="${c.id}">✓ ${t("doneFollow")}</button>` : ""}
   ${c.icDob || c.registerDate || c.renewDate ? `<button class="btn" data-calone="${c.id}">📅 ${t("calOne")}</button>` : ""}
   ${(c.logs || []).length ? `<div class="sec">${t("history")}</div><div class="card">${c.logs.slice(0, 15).map(l => `<div class="log">${fmtDate(l.t.slice(0, 10))} · ${esc(l.text)}</div>`).join("")}</div>` : ""}`;

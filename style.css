@@ -276,3 +276,5 @@ h1.hello{font-size:24px}
 
 /* Wan 9 Dec: Delivered perlu Registration No.: medan disorot merah */
 .f input.need{border-color:#ff3b30 !important;box-shadow:0 0 0 3px rgba(255,59,48,.18)}
+.dnote{margin:10px auto 0;max-width:340px;padding:8px 12px;border-radius:12px;background:var(--card,rgba(255,255,255,.06));font-size:13px;line-height:1.4;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere}
+.dnote b{display:block;font-size:11px;font-weight:600;opacity:.6;text-transform:uppercase;letter-spacing:.04em;margin-bottom:2px}
