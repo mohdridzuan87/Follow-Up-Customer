@@ -449,7 +449,9 @@ function viewCustomers() {
   const all = live(), q = QUERY.toLowerCase().trim(), qd = q.replace(/\D/g, "");
   let list = all.filter(c => FILTER === "all" || inStat(c, FILTER));
   if (q) list = list.filter(c => (c.name || "").toLowerCase().includes(q) || regOf(c).toLowerCase().replace(/\s/g, "").includes(q.replace(/\s/g, "")) || (qd && waNum(c.phone).includes(qd.replace(/^0/, ""))));
-  list.sort((a, b) => (b.updatedAt || "").localeCompare(a.updatedAt || ""));
+  // Wan 13 Dis: susunan senarai ikut status (Pending Processing paling atas; Delivered, Disbursed, Loan Rejected di bawah; Lost paling bawah), dalam status sama yang terkini dahulu.
+  const RANK = ["pproc", "pdoc", "lou", "agree", "ehak", "jpj", "deliver", "disburse", "rejected", "lost"], rk = c => { const i = RANK.indexOf(c.status); return i < 0 ? RANK.length : i; };
+  list.sort((a, b) => rk(a) - rk(b) || (b.updatedAt || "").localeCompare(a.updatedAt || ""));
   const cnt = k => k === "all" ? all.length : all.filter(c => inStat(c, k)).length;
   return `<h1>${t("customers")}</h1><p class="sub">${t("ofRecords", { a: list.length, b: all.length })}</p>
   <label class="search">${ICON.search}<input id="q" type="search" placeholder="${t("search")}" value="${esc(QUERY)}"></label>
