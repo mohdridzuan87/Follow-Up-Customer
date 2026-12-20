@@ -314,6 +314,14 @@ const LOWER_WORDS = []; // Wan 4 Dec: semua perkataan proper case, termasuk Bin/
 const properCase = v => String(v || "").trim().replace(/\s+/g, " ").toLowerCase().split(" ").map((w, i) => i && LOWER_WORDS.includes(w) ? w : w.replace(/(^|[-(\/.])(\p{L})/gu, (m, p, ch) => p + ch.toUpperCase())).join(" ");
 const isClosed = c => c.status === "deliver" || c.status === "disburse"; // Delivered dan Disbursed = semua selesai
 const markDelivered = c => { if (c.status !== "deliver" && c.status !== "disburse") return; c.docs = c.docs || {}; docList(c).forEach(d => c.docs[d.k] = true); };
+// Wan 21 Dis: status JPJ Registration ditekan -> Registered Date diisi tarikh hari itu (tarikh yang sudah ada tidak diganti).
+// Tersalah tekan: tukar balik ke status sebelum pendaftaran pada HARI YANG SAMA -> tarikh yang diisi automatik itu dibuang.
+const syncRegDate = c => {
+  const today = todayISO();
+  if (c.status === "jpj") { if (c.registerDate) return false; c.registerDate = c.regAuto = today; return true; }
+  if (!["deliver", "disburse"].includes(c.status) && c.regAuto === today && c.registerDate === today) c.registerDate = c.regAuto = "";
+  return false;
+};
 // Kes mati: Lost atau Loan Rejected (Wan 4 Dec: tiada reminder/wish, tidak dikira dalam pipeline aktif)
 const isDead = c => c.status === "lost" || c.status === "rejected";
 const isActive = c => !isDead(c) && !isClosed(c);
@@ -1654,7 +1662,7 @@ document.addEventListener("click", e => {
     const c = DB.customers.find(x => x.id === SHEET.id);
     // Wan 9 Dec: Delivered perlu Registration No. dahulu; buka borang terus ke medan itu.
     if (d.status === "deliver" && c.status !== "deliver" && !regOf(c)) { toast(t("needReg")); openForm(c.id); return focusReg(); }
-    if (c.status !== d.status) { c.status = d.status; log(c, t("logStatus", { s: L(stat(c.status)) })); markDelivered(c); touch(c); saveDB(); syncAfterSave(); }
+    if (c.status !== d.status) { c.status = d.status; log(c, t("logStatus", { s: L(stat(c.status)) })); if (syncRegDate(c)) toast(t("fRegister") + ": " + fmtDate(c.registerDate)); markDelivered(c); touch(c); saveDB(); syncAfterSave(); }
     return openDetail(c.id);
   }
   if (d.alloc && SHEET && SHEET.mode === "detail") {
@@ -1718,7 +1726,10 @@ document.addEventListener("change", e => {
   if (el.id === "saTarget") { SET.target = Math.max(1, +el.value || 6); saveSet(); return; }
   if (el.dataset.rf) { RF[el.dataset.rf] = el.value; return render(); }
   if (el.id === "notifHour") { SET.notifMin = +el.value; saveSet(); writeReminders(); return; }
-  if (SHEET && SHEET.mode === "form" && el.name === "status") { readForm(); return rerenderForm(); }
+  if (SHEET && SHEET.mode === "form" && el.name === "status") {
+    readForm(); syncRegDate(SHEET.c);
+    return rerenderForm();
+  }
   if (SHEET && SHEET.mode === "form" && el.name === "bankerId") { readForm(); return rerenderForm(); }
   if (SHEET && SHEET.mode === "form" && el.dataset.bankadd !== undefined) { readForm(); return rerenderForm(); }
   if (SHEET && SHEET.mode === "form" && ["brand", "model", "variant", "payment", "colour"].includes(el.name)) {
