@@ -20,10 +20,8 @@ const eq = (label, got, want) => { const ok = got === want; if (!ok) fail++; con
 
 const CH = "PN1BF8CY902046762", EN = "2NR0R63899";
 eq("chasis betul kekal PN", parseVoc(doc(CH + " / " + EN, "TOYOTA / VIOS 1.5G A/T")).chassis, CH);
-eq("chasis PH -> PN", parseVoc(doc("PH1BF8CY902046762 / " + EN, "TOYOTA / VIOS 1.5G A/T")).chassis, CH);
-eq("chasis PHI (I jadi 1) -> PN1", parseVoc(doc("PHIBF8CY902046762 / " + EN, "TOYOTA / VIOS 1.5G A/T")).chassis, CH);
 eq("enjin dipisah betul", parseVoc(doc("PH1BF8CY902046762 / " + EN, "TOYOTA / VIOS 1.5G A/T")).engine, EN);
-eq("chasis O -> 0 dan PH -> PN", parseVoc(doc("PH1BF8CYO02046762 / " + EN, "TOYOTA / VIOS 1.5G A/T")).chassis, "PN1BF8CY002046762");
+eq("chasis O -> 0 (awalan tidak diubah)", parseVoc(doc("PH1BF8CYO02046762 / " + EN, "TOYOTA / VIOS 1.5G A/T")).chassis, "PH1BF8CY002046762");
 eq("model penuh Corolla Cross", parseVoc(doc(CH + " / " + EN, "TOYOTA / COROLLA CROSS 1.8 HEV A/T")).modelRaw, "COROLLA CROSS 1.8 HEV A/T");
 eq("jenama dipisah", parseVoc(doc(CH + " / " + EN, "TOYOTA / COROLLA CROSS 1.8 HEV A/T")).brandRaw, "TOYOTA");
 eq("tanpa '/' jenama: A/T tidak dipecah", parseVoc(doc(CH + " / " + EN, "TOYOTA COROLLA CROSS 1.8 HEV A/T")).modelRaw, "COROLLA CROSS 1.8 HEV A/T");
@@ -36,7 +34,7 @@ eq("M/T", parseVoc(doc(CH + " / " + EN, "TOYOTA / HILUX 2.4 M/T")).modelRaw, "HI
 eq("CVT", parseVoc(doc(CH + " / " + EN, "TOYOTA / VIOS 1.5G CVT")).modelRaw, "VIOS 1.5G CVT");
 // Undian: chasis dengan huruf di tempat digit semak (aksara ke-9) kalah walaupun undian sama
 eq("undi chasis: digit semak menang seri", voteVoc([{ chassis: "PN1ZXAAGE00123456" }, { chassis: "PN1ZXAAG600123456" }]).chassis, "PN1ZXAAG600123456");
-eq("undi chasis: digit semak menang walau kurang undi", voteVoc([{ chassis: "PN1ZXAAGE00123456" }, { chassis: "PN1ZXAAGE00123456" }, { chassis: "PN1ZXAAG600123456" }]).chassis, "PN1ZXAAG600123456");
+eq("undi chasis: undian terbanyak menang walau huruf di tempat ke-9 (chasis Perodua/Proton sah)", voteVoc([{ chassis: "PM2B301S003133706" }, { chassis: "PM2B301S003133706" }, { chassis: "PM2B3016003133706" }]).chassis, "PM2B301S003133706");
 eq("undi chasis: sama sah, ikut bilangan undi", voteVoc([{ chassis: "PN1ZXAAG600123456" }, { chassis: "PN1ZXAAG600123457" }, { chassis: "PN1ZXAAG600123457" }]).chassis, "PN1ZXAAG600123457");
 // Enjin: label "Chasis" bukan nombor enjin; mesti ada digit
 eq("enjin bukan perkataan label", parseVoc(["No. Chasis/No. Enjin : PN1ZXAAG600123456 / 2ZRZ111222", "x"].map(l => "\u00a9 Mo. " + l).join("\n")).engine, "2ZRZ111222");

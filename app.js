@@ -1298,7 +1298,6 @@ function parseVoc(text) {
     const v = lines[iCh].replace(/^.*enj\w*\W*/i, "");
     const tk = v.toUpperCase().split(/[\s\/|\\]+/).map(x => x.replace(/[^A-Z0-9]/g, "")).filter(x => x.length >= 5);
     const ch = tk.find(x => x.length === 17) || tk.find(x => x.length >= 15 && x.length <= 18);
-    // Wan 28 Dis: OCR baca "PN1..." sebagai "PH1...". Awalan WMI Malaysia ialah PN (Toyota PN1), tiada "PH", jadi H kedua dibetulkan kepada N.
     if (ch) { const f = vinFix(ch); if (f) out.chassis = f; }
     const en = tk.filter(x => x !== ch && /\d/.test(x))[0]; // nombor enjin mesti ada digit
     if (en && en.length >= 6 && en.length <= 12) out.engine = en.replace(/O/g, "0");
@@ -1315,7 +1314,7 @@ function parseVoc(text) {
 }
 /* ---- Zum (Wan 28 Dis): ralat OCR bukan hanya PH/PN tetapi aksara rawak. Baris kritikal (nama, IC, chasis/enjin, plat, tarikh) dipotong,
    dibesarkan dan dibaca semula banyak kali dengan senarai aksara terhad, kemudian diundi aksara demi aksara. Fungsi di bawah tulen (diuji dalam scripts/test-voc-parse.mjs). ---- */
-const vinFix = ch => { const f = String(ch || "").toUpperCase().replace(/[^A-Z0-9]/g, "").replace(/[OQ]/g, "0").replace(/I/g, "1").replace(/^PH(?=\d)/, "PN"); return f.length === 17 ? f : ""; }; // VIN tiada I/O/Q; WMI Malaysia PN (bukan PH)
+const vinFix = ch => { const f = String(ch || "").toUpperCase().replace(/[^A-Z0-9]/g, "").replace(/[OQ]/g, "0").replace(/I/g, "1"); return f.length === 17 ? f : ""; };
 const engFix = e => { e = String(e || "").toUpperCase().replace(/[^A-Z0-9]/g, "").replace(/O/g, "0"); return e.length >= 6 && e.length <= 12 && /\d/.test(e) ? e : ""; };
 // Plat Malaysia: huruf (1-3) + nombor (1-4) + huruf pilihan. Huruf "O" tidak digunakan pada plat (disalah baca daripada Q): O -> Q; dalam bahagian nombor O -> 0, I/L -> 1.
 const plateFix = s => { const m = String(s || "").toUpperCase().replace(/[^A-Z0-9]/g, "").match(/^([A-Z]{1,3})([0-9OIL]{1,4})([A-Z]?)$/); return m ? m[1].replace(/O/g, "Q") + m[2].replace(/O/g, "0").replace(/[IL]/g, "1") + m[3] : ""; };
@@ -1367,9 +1366,9 @@ function voteVoc(list) {
   const out = {}, norm = v => String(v).toUpperCase().replace(/\s+/g, " ");
   ["name", "ic", "brandRaw", "modelRaw", "date", "year", "chassis", "engine", "reg"].forEach(k => {
     const tally = {}; list.forEach((o, i) => { if (o[k]) { const n = norm(o[k]); (tally[n] = tally[n] || { v: o[k], n: 0, i }).n++; } });
-    // Chasis: aksara ke-9 ialah digit semak, mesti angka atau X; bacaan dengan huruf di situ (cth "GE" ganti "G6") kalah walaupun sama banyak undi.
+    // Chasis: bila undian SAMA banyak, pilih yang aksara ke-9 angka atau X (cth "G6" menang atas "GE"). Hanya pemutus seri: chasis Perodua/Proton sah boleh ada huruf di situ (PM2B301S0...).
     const okVin = o => /^[0-9X]$/.test(String(o.v).charAt(8)) ? 1 : 0;
-    const best = Object.values(tally).sort((x, y) => (k === "chassis" ? okVin(y) - okVin(x) : 0) || y.n - x.n || (k === "name" ? String(y.v).length - String(x.v).length : 0) || x.i - y.i)[0]; if (best) out[k] = best.v;
+    const best = Object.values(tally).sort((x, y) => y.n - x.n || (k === "chassis" ? okVin(y) - okVin(x) : 0) || (k === "name" ? String(y.v).length - String(x.v).length : 0) || x.i - y.i)[0]; if (best) out[k] = best.v;
   });
   const sc = o => ["name", "ic", "modelRaw", "date", "address"].filter(k => o[k]).length;
   const bestAdr = list.filter(o => o.address).sort((x, y) => sc(y) - sc(x))[0]; if (bestAdr) out.address = bestAdr.address;
