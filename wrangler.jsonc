@@ -1,0 +1,7 @@
+{
+  // Follow Up Cust dihos sebagai Cloudflare Worker (static assets). Deploy: node scripts/deploy.mjs
+  "name": "follow-up-customer",
+  "compatibility_date": "2026-12-17",
+  "workers_dev": true,
+  "assets": { "directory": "./.dist" }
+}
