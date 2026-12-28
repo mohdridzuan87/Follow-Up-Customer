@@ -293,3 +293,9 @@ h1.hello{font-size:24px}
 .f input.need{border-color:#ff3b30 !important;box-shadow:0 0 0 3px rgba(255,59,48,.18)}
 .dnote{margin:10px auto 0;max-width:340px;padding:8px 12px;border-radius:12px;background:var(--card,rgba(255,255,255,.06));font-size:13px;line-height:1.4;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere}
 .dnote b{display:block;font-size:11px;font-weight:600;opacity:.6;text-transform:uppercase;letter-spacing:.04em;margin-bottom:2px}
+/* V.O.C (Wan 28 Dis 2026): dua butang kecil sebelah menyebelah + paparan sedang membaca */
+.vsobs{display:flex;gap:8px;flex:none}
+.vocbusy{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;padding:24px}
+.vocbox{background:var(--card,#fff);color:var(--txt,#1d1d1f);border-radius:16px;padding:22px 24px;max-width:300px;text-align:center;font-size:15px;line-height:1.4;box-shadow:0 8px 30px rgba(0,0,0,.25);display:flex;flex-direction:column;align-items:center;gap:14px}
+.vocspin{width:30px;height:30px;border:3px solid var(--line,#d2d2d7);border-top-color:var(--acc,#0071e3);border-radius:50%;animation:vocspin .8s linear infinite}
+@keyframes vocspin{to{transform:rotate(360deg)}}

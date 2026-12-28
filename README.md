@@ -6,6 +6,7 @@ Buka: **https://mohdridzuan87.github.io/Follow-Up-Customer/** (boleh "Add to Hom
 ## Ciri
 - Utama: customer baru bulan ini, perlu follow up, dokumen pending, skor prestasi (4 kriteria), pipeline, sumber lead.
 - Customer: cari nama / telefon / plat, tapis ikut status (Prospect → Pending Dokumen → Pending Processing → LOU → Allocate → Deliver → Disburse, Lost).
+- Borang customer: butang **V.O.C** baca gambar/PDF Sijil Pemilikan Kenderaan (JPJ) dalam phone (OCR percuma, `vendor/ocr`) dan isi nama, IC, alamat, model, tahun dan tarikh register. Butang **Add Data From VSO** untuk order VSO.
 - Butiran customer: WhatsApp, telefon, status, senarai dokumen ikut jenis pekerjaan, bank, sejarah.
 - Follow up: lewat / hari ini / 7 hari; tekan ✓ bila dah hubungi, peringatan seterusnya 3 hari lagi.
 - Model, varian dan warna diambil terus dari [toyota-loan-calculator](https://github.com/mohdridzuan87/toyota-loan-calculator) (`data.js`, `colours.json`). Harga diabaikan. `cars.js` = salinan sandaran bila tiada internet (`node scripts/build-cars.mjs` untuk jana semula).
