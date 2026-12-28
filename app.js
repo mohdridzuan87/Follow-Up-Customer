@@ -1255,6 +1255,8 @@ function parseVoc(text) {
   const iName = lines.findIndex(l => /pemu|berdaf/i.test(l));
   if (iName >= 0) {
     let v = after(lines[iName]); if (v === null) v = lines[iName].replace(/^.*berdaftar/i, "");
+    // Huruf "I" huruf besar sering dibaca sebagai | ! 1 l (cth NASRI -> NASR|): betulkan sebelum "|" dibuang sebagai sampah.
+    v = v.replace(/([A-Z]{2})[|!1l\]\[](?=\s|$)/g, "$1I").replace(/(?<=[A-Z])[|!](?=[A-Z])/g, "I");
     v = junk(v).replace(/\bBINT[\]\[|!1lI]/g, "BINTI").replace(/[^A-Za-z '/@.-]/g, " ").replace(/^[^A-Za-z]+/, "").replace(/\s+/g, " ").trim();
     const tk = v.split(" "), up = tk.filter(w => w !== w.toLowerCase());
     v = (up.length ? tk.filter(w => w !== w.toLowerCase() || w.length > 4) : tk).join(" ").trim();
@@ -1323,7 +1325,7 @@ function voteVoc(list) {
   const out = {}, norm = v => String(v).toUpperCase().replace(/\s+/g, " ");
   ["name", "ic", "brandRaw", "modelRaw", "date", "year", "chassis", "engine", "reg"].forEach(k => {
     const tally = {}; list.forEach((o, i) => { if (o[k]) { const n = norm(o[k]); (tally[n] = tally[n] || { v: o[k], n: 0, i }).n++; } });
-    const best = Object.values(tally).sort((x, y) => y.n - x.n || x.i - y.i)[0]; if (best) out[k] = best.v;
+    const best = Object.values(tally).sort((x, y) => y.n - x.n || (k === "name" ? String(y.v).length - String(x.v).length : 0) || x.i - y.i)[0]; if (best) out[k] = best.v;
   });
   const sc = o => ["name", "ic", "modelRaw", "date", "address"].filter(k => o[k]).length;
   const bestAdr = list.filter(o => o.address).sort((x, y) => sc(y) - sc(x))[0]; if (bestAdr) out.address = bestAdr.address;
@@ -1398,9 +1400,10 @@ async function runVoc(file) {
       if (best.hits < 2) continue; // bukan muka depan V.O.C: cuba halaman seterusnya (PDF)
       best.cv = vocRotate(pg.canvas, best.deg, 1800);
       const list = [parseVoc(await read(best.cv, 120))];
-      for (const thr of [0, 150]) { // ada medan hilang: baca semula dengan ambang lain dan undi
-        if (vocFull(voteVoc(list))) break;
+      for (const thr of [150, 0]) { // sahkan dengan ambang lain: berhenti bila dua bacaan terakhir sama (nama/IC/chasis/enjin/plat/tarikh/model), jika tidak undi 3 bacaan
         list.push(parseVoc(await read(best.cv, thr)));
+        const x = list[list.length - 2], y = list[list.length - 1];
+        if (["name", "ic", "modelRaw", "date", "chassis", "engine", "reg"].every(k => x[k] === y[k])) break;
       }
       const nv = voteVoc(list); if (Object.keys(nv).length >= Object.keys(res).length) res = nv; // halaman kemudian (cth cukai jalan) tidak menimpa halaman V.O.C
     }
