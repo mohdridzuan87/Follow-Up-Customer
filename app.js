@@ -124,7 +124,7 @@ secTools: "Alat", tRenew: "Renewal Roadtax & Insurance", tRenewD: "Peringatan ta
     msgLang: "Bahasa mesej", msgLangD: "Ayat WhatsApp siap ditulis", remindBtn: "Ingatkan", wishBtn: "Wish", pickContact: "Pilih dari kenalan phone",
     srcHint: "Sumber yang bawa customer, dan yang betul betul close.", srcLow: "Data belum cukup", srcLowD: "{n} lead · peratus dipaparkan selepas 5 lead",
     srcRate: "{c} close daripada {n} lead", srcNote: "Close bermaksud Delivered. Lost dikira dalam jumlah lead. Peratus closing perlu sekurang-kurangnya 5 lead supaya tidak mengelirukan.", noSource: "Pilih sumber lead dalam borang customer untuk lihat analisis ini.",
-    secNotif: "Notifikasi phone", notifD: "Peringatan renewal roadtax & insurans (30 hari, 7 hari dan pada hari tamat) dan birthday customer (pada hari jadi). Setiap peringatan dihantar 2 kali pada hari itu (masa pilihan dan 6 jam kemudian, paling lewat 21:30).",
+    secNotif: "Notifikasi phone", notifD: "Peringatan follow up customer (pada tarikh follow up), renewal roadtax & insurans (30 hari, 7 hari dan pada hari tamat) dan birthday customer (pada hari jadi). Setiap peringatan dihantar 2 kali pada hari itu (masa pilihan dan 6 jam kemudian, paling lewat 21:30).",
     notifOnBtn: "Hidupkan notifikasi", notifOffBtn: "Matikan notifikasi", notifTest: "Uji notifikasi", notifHour: "Masa peringatan",
     notifOn: "Aktif", notifOff: "Tidak aktif", notifDenied: "Notifikasi disekat. Benarkan notifikasi untuk app ini dalam tetapan browser atau phone.",
     notifNoSupport: "Browser ini tidak menyokong notifikasi. Guna kalendar phone di bawah.", notifBg: "Notifikasi automatik walaupun app ditutup: aktif.",
@@ -133,7 +133,7 @@ secTools: "Alat", tRenew: "Renewal Roadtax & Insurance", tRenewD: "Peringatan ta
     notifIos: "iPhone: pasang app ke home screen dahulu (Share > Add to Home Screen), buka dari situ, kemudian hidupkan notifikasi.",
     calAll: "Tambah semua ke kalendar phone", calD: "Fail kalendar (.ics): birthday dan renewal setiap tahun, dengan peringatan. Tambah sekali; untuk customer baru, tekan Kalendar dalam butiran customer.",
     calOne: "Kalendar", calNone: "Tiada birthday atau tarikh register untuk ditambah.", calDone: "{n} acara kalendar disediakan",
-    nRenewT: "Renewal roadtax & insurans", nRenewB: "{name} · {car} · tamat {date} ({when})", nBdayT: "Birthday customer", nBdayB: "{name} · umur {n} hari ini · tekan untuk wish",
+    nFollowT: "Follow up customer", nFollowB: "{name} · {car} · {status}", nRenewT: "Renewal roadtax & insurans", nRenewB: "{name} · {car} · tamat {date} ({when})", nBdayT: "Birthday customer", nBdayB: "{name} · umur {n} hari ini · tekan untuk wish",
     nTestT: "Follow Up Cust", nTestB: "Notifikasi berfungsi. Peringatan renewal dan birthday akan muncul di sini.",
     calRenew: "Renewal roadtax & insurans: {name}", calBday: "Birthday: {name}", calWa: "WhatsApp: {link}",
     about: "Follow Up Cust · data anda, dalam phone dan Google Drive anda sendiri."
@@ -198,7 +198,7 @@ secTools: "Tools", tRenew: "Roadtax & Insurance Renewal", tRenewD: "Yearly remin
     msgLang: "Message language", msgLangD: "WhatsApp text ready to send", remindBtn: "Remind", wishBtn: "Wish", pickContact: "Pick from phone contacts",
     srcHint: "Sources that bring customers, and the ones that actually close.", srcLow: "Not enough data", srcLowD: "{n} leads · percentage shown after 5 leads",
     srcRate: "{c} closed of {n} leads", srcNote: "Closed means Delivered. Lost is counted in total leads. Closing rate needs at least 5 leads so it is not misleading.", noSource: "Choose a lead source in the customer form to see this analysis.",
-    secNotif: "Phone notifications", notifD: "Reminders for roadtax & insurance renewal (30 days, 7 days and on the expiry day) and customer birthdays (on the day). Each reminder is sent twice that day (at your chosen time and 6 hours later, 21:30 at the latest).",
+    secNotif: "Phone notifications", notifD: "Reminders for customer follow ups (on the follow up date), roadtax & insurance renewal (30 days, 7 days and on the expiry day) and customer birthdays (on the day). Each reminder is sent twice that day (at your chosen time and 6 hours later, 21:30 at the latest).",
     notifOnBtn: "Turn on notifications", notifOffBtn: "Turn off notifications", notifTest: "Test notification", notifHour: "Reminder time",
     notifOn: "On", notifOff: "Off", notifDenied: "Notifications are blocked. Allow notifications for this app in your browser or phone settings.",
     notifNoSupport: "This browser does not support notifications. Use the phone calendar below.", notifBg: "Automatic notifications even when the app is closed: on.",
@@ -207,7 +207,7 @@ secTools: "Tools", tRenew: "Roadtax & Insurance Renewal", tRenewD: "Yearly remin
     notifIos: "iPhone: install the app to the home screen first (Share > Add to Home Screen), open it from there, then turn on notifications.",
     calAll: "Add all to phone calendar", calD: "Calendar file (.ics): birthdays and yearly renewals, with reminders. Add once; for new customers, tap Calendar in the customer details.",
     calOne: "Calendar", calNone: "No birthdays or registration dates to add.", calDone: "{n} calendar events ready",
-    nRenewT: "Roadtax & insurance renewal", nRenewB: "{name} · {car} · expires {date} ({when})", nBdayT: "Customer birthday", nBdayB: "{name} · turns {n} today · tap to wish",
+    nFollowT: "Customer follow up", nFollowB: "{name} · {car} · {status}", nRenewT: "Roadtax & insurance renewal", nRenewB: "{name} · {car} · expires {date} ({when})", nBdayT: "Customer birthday", nBdayB: "{name} · turns {n} today · tap to wish",
     nTestT: "Follow Up Cust", nTestB: "Notifications work. Renewal and birthday reminders will show here.",
     calRenew: "Roadtax & insurance renewal: {name}", calBday: "Birthday: {name}", calWa: "WhatsApp: {link}",
     about: "Follow Up Cust · your data, on your phone and in your own Google Drive."
@@ -784,6 +784,8 @@ function buildReminders() {
   const today = todayISO(), items = [];
   live().forEach(c => {
     if (isDead(c)) return;
+    // Wan 28 Dis: peringatan Follow Up pada tarikh follow up (customer aktif sahaja; yang sudah lepas tarikh dipapar dalam tab Follow Up).
+    if (isActive(c) && c.followUp && c.followUp >= today) items.push({ key: `f:${c.id}:${c.followUp}`, notifyOn: c.followUp, url: "./#followup", title: "📞 " + t("nFollowT"), body: t("nFollowB", { name: c.name, car: carTxt(c) || "", status: L(stat(c.status)) }).replace(" ·  · ", " · ") });
     const cyc = nextRenew(c, today);
     if (cyc && c.renewDone !== cyc) [30, 7, 0].forEach(lead => {
       const on = addDays(cyc, -lead); if (on < today) return;
