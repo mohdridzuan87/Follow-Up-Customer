@@ -991,7 +991,7 @@ function openDetailVoc(c) {
     <a class="act" ${c.phone ? `href="tel:+${waNum(c.phone)}"` : ""}>${ICON.phone}${t("call")}</a>
     <button class="act" data-edit="${c.id}">${ICON.pen}${t("edit")}</button></div>
   <div class="sec">${t("details")}</div>
-  <div class="card">${kv(t("fBrand"), c.brand || "Toyota")}${kv(t("fModel"), c.model)}${kv(t("fChassis"), c.chassis)}${kv(t("fEngine"), c.engine)}${kv(t("fRegNo"), regOf(c))}${kv(t("fRegister"), fmtDate(c.registerDate))}${kv(t("followUp"), fmtDate(c.followUp))}</div>
+  <div class="card">${kv(t("fBrand"), c.brand || "Toyota")}${kv(t("fModel"), c.model)}${kv(t("fVariant"), c.variant)}${kv(t("fChassis"), c.chassis)}${kv(t("fEngine"), c.engine)}${kv(t("fRegNo"), regOf(c))}${kv(t("fRegister"), fmtDate(c.registerDate))}${kv(t("followUp"), fmtDate(c.followUp))}</div>
   <div class="sec">${t("personal")}</div>
   <div class="card">${kv(t("fAddr"), c.address)}${kv(t("fIc"), c.ic ? maskIc(c.ic) : c.icLast4 ? "••••••-••-****" : "")}</div>
   ${isActive(c) ? `<button class="btn" data-done="${c.id}">✓ ${t("doneFollow")}</button>` : ""}
@@ -1423,6 +1423,7 @@ function formHTMLVoc(c) {
   <div class="sec">${t("secCar")}</div>
   <div class="fg">
     <div class="f2">${cb("brand", t("fBrand"), c.brand, "Toyota")}${cb("model", t("fModel"), c.model, t("typeOrPick"))}</div>
+    ${cb("variant", t("fVariant"), c.variant, t("typeOrPick"))}
     <div class="f2"><label class="f"><span>${t("fChassis")}</span><input name="chassis" placeholder="PM7LRNC1WSCP05102" value="${esc(c.chassis || "")}" autocapitalize="characters" autocomplete="off"></label>
       <label class="f"><span>${t("fEngine")}</span><input name="engine" placeholder="4A91KCR9902" value="${esc(c.engine || "")}" autocapitalize="characters" autocomplete="off"></label></div>
     <label class="f"><span>${t("fRegNo")}</span><input name="regNo" placeholder="${t("optional")}" value="${esc(regOf(c))}" autocapitalize="characters" autocomplete="off"></label>
