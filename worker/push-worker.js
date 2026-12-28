@@ -17,7 +17,7 @@
 //   POST /test    { endpoint }                            (hantar satu notifikasi ujian sekarang)
 
 const SUBJECT = "https://mohdridzuan87.github.io/Follow-Up-Customer/";
-const ALLOWED = ["https://mohdridzuan87.github.io"];
+const ALLOWED = ["https://mohdridzuan87.github.io", "https://follow-up-customer.mohdridzuanjasni.workers.dev"];
 const MAX_ITEMS = 4000;
 const GAP_MIN = 360;   // peringatan dihantar 2 kali sehari: kali kedua 6 jam selepas kali pertama
 const LAST_MIN = 1290; // kali kedua tidak lewat dari 21:30

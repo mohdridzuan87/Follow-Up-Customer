@@ -80,7 +80,7 @@ const T = {
     complete: "Dokumen", allDone: "Selesai", allDoneD: "Delivered: semua langkah dan dokumen selesai.", followUp: "Follow Up", followHint: "Tekan ✓ bila dah hubungi. Peringatan seterusnya diset 3 hari lagi.",
     late: "Lewat", today: "Hari ini", next7: "7 hari", next7t: "7 hari akan datang", nothingFollow: "Tiada follow up dalam 7 hari.",
     more: "Lagi", newCust: "Customer Baru", editCust: "Edit Customer", cancel: "Batal", save: "Simpan", close: "Tutup", edit: "Edit",
-    ehakName: "Vehicle Make/Model dalam e-Hak", ehakSrcVso: "dari VSO", ehakSrcPl: "ikut price list Toyota", ehakSrcOwn: "ditaip sendiri, semak dengan price list", secCust: "Maklumat customer", fEmail: "Email", fAddr: "Alamat", fBankAddr: "Alamat bank (maks 5 baris)", fLouRef: "LOU Reference No.", fLouDate: "Date of LOU", fChassis: "Chassis No.", fEngine: "Engine No.", fRegNo: "Registration No.", fClaim: "Bank Ownership Claim No.", fClaimPh: "Leave empty if not yet received", dCo: "Company", dAddr: "Address", dFax: "Fax", dBy: "Confirmed By", dPhone: "Phone", ehakBtn: "Generate e-Hak", secDealer: "Daripada (Dealer)", ehakNeed: "Isi dahulu: ", ehakSaved: "Surat e-Hak dimuat turun.", pdfBtn: "Kongsi PDF", vcfBtn: "Save To Contacts", pdfTitle: "Maklumat Customer", pdfPersonal: "Maklumat Peribadi", pdfCar: "Maklumat Kereta", pdfSale: "Maklumat Jualan", pdfBy: "Disediakan oleh", pdfSaved: "PDF dimuat turun. Hantar melalui WhatsApp dari folder Download.", pdfErr: "Gagal buat PDF: ", vcfDone: "Fail kenalan dimuat turun. Buka fail itu dan simpan ke akaun Google.", fDob: "Tarikh lahir", fCode: "Kod model", vsoBtn: "Add Data From VSO", vsoTitle: "Pilih order VSO", vsoNone: "Tiada order VSO dalam browser ini. Dalam VSO tekan Follow Up pada order, kemudian Paste di sini.", vsoPaste: "Paste dari VSO", vsoPasteHere: "Tampal di sini", vsoNoClip: "Clipboard tiada data VSO. Dalam VSO tekan Follow Up pada order dahulu.", vsoDone: "Data VSO dimasukkan", vocBtn: "V.O.C", vocLoad: "Menyediakan bacaan V.O.C (kali pertama lebih lama)...", vocRead: "Membaca V.O.C", vocDone: "Data V.O.C dimasukkan. Semak nama, alamat dan IC.", vocMiss: "Tak dapat dibaca, sila taip: ", vocFail: "Tak dapat baca V.O.C. Guna gambar atau PDF yang lurus dan jelas.", vocNone: "Tiada maklumat V.O.C dijumpai. Guna muka depan Sijil Pemilikan Kenderaan (JPJ).", vocPick: "Pilih fail V.O.C (gambar atau PDF)", fName: "Nama penuh", required: "Wajib", fPhone: "No. telefon", fIc: "No. IC / Passport", ic12: "900101-14-5678",
+    ehakName: "Vehicle Make/Model dalam e-Hak", ehakSrcVso: "dari VSO", ehakSrcPl: "ikut price list Toyota", ehakSrcOwn: "ditaip sendiri, semak dengan price list", secCust: "Maklumat customer", fEmail: "Email", fAddr: "Alamat", fBankAddr: "Alamat bank (maks 5 baris)", fLouRef: "LOU Reference No.", fLouDate: "Date of LOU", fChassis: "Chassis No.", fEngine: "Engine No.", fRegNo: "Registration No.", fClaim: "Bank Ownership Claim No.", fClaimPh: "Leave empty if not yet received", dCo: "Company", dAddr: "Address", dFax: "Fax", dBy: "Confirmed By", dPhone: "Phone", ehakBtn: "Generate e-Hak", secDealer: "Daripada (Dealer)", ehakNeed: "Isi dahulu: ", ehakSaved: "Surat e-Hak dimuat turun.", pdfBtn: "Kongsi PDF", vcfBtn: "Save To Contacts", pdfTitle: "Maklumat Customer", pdfPersonal: "Maklumat Peribadi", pdfCar: "Maklumat Kereta", pdfSale: "Maklumat Jualan", pdfBy: "Disediakan oleh", pdfSaved: "PDF dimuat turun. Hantar melalui WhatsApp dari folder Download.", pdfErr: "Gagal buat PDF: ", vcfDone: "Fail kenalan dimuat turun. Buka fail itu dan simpan ke akaun Google.", fDob: "Tarikh lahir", fCode: "Kod model", vsoBtn: "Add Data From VSO", vsoTitle: "Pilih order VSO", vsoNone: "Tiada order VSO dalam browser ini. Dalam VSO tekan Follow Up pada order, kemudian Paste di sini.", vsoPaste: "Paste dari VSO", vsoPasteHere: "Tampal di sini", vsoNoClip: "Clipboard tiada data VSO. Dalam VSO tekan Follow Up pada order dahulu.", vsoDone: "Data VSO dimasukkan", vocBtn: "V.O.C", vocLoad: "Menyediakan bacaan V.O.C (kali pertama lebih lama)...", vocRead: "Membaca V.O.C", vocFullBtn: "Papar borang penuh", vocDone: "Data V.O.C dimasukkan. Semak nama, alamat, IC, no. chasis dan enjin.", vocMiss: "Tak dapat dibaca, sila taip: ", vocFail: "Tak dapat baca V.O.C. Guna gambar atau PDF yang lurus dan jelas.", vocNone: "Tiada maklumat V.O.C dijumpai. Guna muka depan Sijil Pemilikan Kenderaan (JPJ).", vocPick: "Pilih fail V.O.C (gambar atau PDF)", fName: "Nama penuh", required: "Wajib", fPhone: "No. telefon", fIc: "No. IC / Passport", ic12: "900101-14-5678",
     fJob: "Jenis pekerjaan", notChosen: "Belum pilih", icNote: "IC Malaysia: tarikh lahir diambil automatik untuk birthday. Warga asing: isi no. passport.",
     secCar: "Kereta", fBrand: "Jenama", typeOrPick: "Taip atau pilih", otherBrand: "Jenama lain…", typeOwn: "Taip sendiri", typeOwnPh: "Taip di sini, cth. Corolla Cross 1.8V AT", fModel: "Model", fVariant: "Variant", fYear: "Year Make", fYearPh: "Taip tahun, cth. 2025", fColour: "Warna", optional: "Pilihan",
     secSale: "Jualan", fStatus: "Status", fSource: "Sumber Lead", choose: "Pilih", fNext: "Follow up seterusnya",
@@ -154,7 +154,7 @@ secTools: "Alat", tRenew: "Renewal Roadtax & Insurance", tRenewD: "Peringatan ta
     complete: "Documents", allDone: "All complete", allDoneD: "Delivered: all steps and documents complete.", followUp: "Follow Up", followHint: "Tap ✓ once contacted. Next reminder is set 3 days later.",
     late: "Overdue", today: "Today", next7: "7 days", next7t: "Next 7 days", nothingFollow: "No follow ups in the next 7 days.",
     more: "More", newCust: "New Customer", editCust: "Edit Customer", cancel: "Cancel", save: "Save", close: "Close", edit: "Edit",
-    ehakName: "Vehicle Make/Model on e-Hak", ehakSrcVso: "from VSO", ehakSrcPl: "per Toyota price list", ehakSrcOwn: "typed manually, check against the price list", secCust: "Customer details", fEmail: "Email", fAddr: "Address", fBankAddr: "Bank address (max 5 lines)", fLouRef: "LOU Reference No.", fLouDate: "Date of LOU", fChassis: "Chassis No.", fEngine: "Engine No.", fRegNo: "Registration No.", fClaim: "Bank Ownership Claim No.", fClaimPh: "Leave empty if not yet received", dCo: "Company", dAddr: "Address", dFax: "Fax", dBy: "Confirmed By", dPhone: "Phone", ehakBtn: "Generate e-Hak", secDealer: "From (Dealer)", ehakNeed: "Please fill in: ", ehakSaved: "e-Hak letter downloaded.", pdfBtn: "Share PDF", vcfBtn: "Save To Contacts", pdfTitle: "Customer Information", pdfPersonal: "Personal Information", pdfCar: "Car Information", pdfSale: "Sale Information", pdfBy: "Prepared by", pdfSaved: "PDF downloaded. Send it on WhatsApp from your Downloads.", pdfErr: "Could not make the PDF: ", vcfDone: "Contact file downloaded. Open it and save to your Google account.", fDob: "Date of birth", fCode: "Model code", vsoBtn: "Add Data From VSO", vsoTitle: "Choose a VSO order", vsoNone: "No VSO orders in this browser. In VSO tap Follow Up on an order, then Paste here.", vsoPaste: "Paste from VSO", vsoPasteHere: "Paste here", vsoNoClip: "Clipboard has no VSO data. In VSO tap Follow Up on an order first.", vsoDone: "VSO data added", vocBtn: "V.O.C", vocLoad: "Preparing V.O.C reader (first time takes longer)...", vocRead: "Reading V.O.C", vocDone: "V.O.C data added. Please check the name, address and IC.", vocMiss: "Could not read, please key in: ", vocFail: "Could not read the V.O.C. Use a straight, clear photo or PDF.", vocNone: "No V.O.C details found. Use the front page of the Vehicle Ownership Certificate (JPJ).", vocPick: "Choose V.O.C file (photo or PDF)", fName: "Full name", required: "Required", fPhone: "Phone no.", fIc: "IC / Passport no.", ic12: "900101-14-5678",
+    ehakName: "Vehicle Make/Model on e-Hak", ehakSrcVso: "from VSO", ehakSrcPl: "per Toyota price list", ehakSrcOwn: "typed manually, check against the price list", secCust: "Customer details", fEmail: "Email", fAddr: "Address", fBankAddr: "Bank address (max 5 lines)", fLouRef: "LOU Reference No.", fLouDate: "Date of LOU", fChassis: "Chassis No.", fEngine: "Engine No.", fRegNo: "Registration No.", fClaim: "Bank Ownership Claim No.", fClaimPh: "Leave empty if not yet received", dCo: "Company", dAddr: "Address", dFax: "Fax", dBy: "Confirmed By", dPhone: "Phone", ehakBtn: "Generate e-Hak", secDealer: "From (Dealer)", ehakNeed: "Please fill in: ", ehakSaved: "e-Hak letter downloaded.", pdfBtn: "Share PDF", vcfBtn: "Save To Contacts", pdfTitle: "Customer Information", pdfPersonal: "Personal Information", pdfCar: "Car Information", pdfSale: "Sale Information", pdfBy: "Prepared by", pdfSaved: "PDF downloaded. Send it on WhatsApp from your Downloads.", pdfErr: "Could not make the PDF: ", vcfDone: "Contact file downloaded. Open it and save to your Google account.", fDob: "Date of birth", fCode: "Model code", vsoBtn: "Add Data From VSO", vsoTitle: "Choose a VSO order", vsoNone: "No VSO orders in this browser. In VSO tap Follow Up on an order, then Paste here.", vsoPaste: "Paste from VSO", vsoPasteHere: "Paste here", vsoNoClip: "Clipboard has no VSO data. In VSO tap Follow Up on an order first.", vsoDone: "VSO data added", vocBtn: "V.O.C", vocLoad: "Preparing V.O.C reader (first time takes longer)...", vocRead: "Reading V.O.C", vocFullBtn: "Show full form", vocDone: "V.O.C data added. Please check the name, address, IC, chassis and engine no.", vocMiss: "Could not read, please key in: ", vocFail: "Could not read the V.O.C. Use a straight, clear photo or PDF.", vocNone: "No V.O.C details found. Use the front page of the Vehicle Ownership Certificate (JPJ).", vocPick: "Choose V.O.C file (photo or PDF)", fName: "Full name", required: "Required", fPhone: "Phone no.", fIc: "IC / Passport no.", ic12: "900101-14-5678",
     fJob: "Employment type", notChosen: "Not chosen", icNote: "Malaysian IC: date of birth is taken automatically for birthdays. Foreigners: enter the passport no.",
     secCar: "Car", fBrand: "Brand", typeOrPick: "Type or pick", otherBrand: "Other brand…", typeOwn: "Type manually", typeOwnPh: "Type here, e.g. Corolla Cross 1.8V AT", fModel: "Model", fVariant: "Variant", fYear: "Year Make", fYearPh: "Type the year, e.g. 2025", fColour: "Colour", optional: "Optional",
     secSale: "Sale", fStatus: "Status", fSource: "Lead Source", choose: "Choose", fNext: "Next follow up",
@@ -228,6 +228,7 @@ const STATUS = [
   { k: "jpj", ms: "JPJ Registration", en: "JPJ Registration", step: 6 },
   { k: "deliver", ms: "Delivered", en: "Delivered", step: 7 },
   { k: "disburse", ms: "Disbursed", en: "Disbursed", step: 8 },
+  { k: "ins", ms: "Insurance Sahaja", en: "Insurance Only", step: 0, extra: true }, // Wan 28 Dis: customer V.O.C beli insurans sahaja, bukan kereta
   { k: "rejected", ms: "Loan Rejected", en: "Loan Rejected", step: 0, extra: true },
   { k: "lost", ms: "Lost", en: "Lost", step: 0, extra: true }
 ];
@@ -243,7 +244,7 @@ const PIPE = [...STATUS.slice(0, 3), ALLOCING, ALLOC, ...STATUS.slice(3)];
 const carOn = c => c.status === "lou" || c.status === "agree";
 const carPill = c => !carOn(c) ? "" : c.allocated ? `<span class="pill alloc">${L(ALLOC)}</span>` : c.allocating ? `<span class="pill allocing">${L(ALLOCING)}</span>` : "";
 const inStat = (c, k) => k === "allocated" ? carOn(c) && !!c.allocated : k === "allocating" ? carOn(c) && !!c.allocating : c.status === k;
-const STATUS_COLOR = { prospect: "#8e8e93", pdoc: "#ffcc00", pproc: "#ff9500", lou: "#af52de", allocated: "#25d366", allocating: "#b3122a", agree: "#5856d6", jpj: "#0a84ff", ehak: "#a2845e", deliver: "#34c759", disburse: "#30b0c7", rejected: "#ff2d55", lost: "#ff3b30" }; // warna sistem Apple
+const STATUS_COLOR = { prospect: "#8e8e93", pdoc: "#ffcc00", pproc: "#ff9500", lou: "#af52de", allocated: "#25d366", allocating: "#b3122a", agree: "#5856d6", jpj: "#0a84ff", ehak: "#a2845e", deliver: "#34c759", disburse: "#30b0c7", ins: "#64d2ff", rejected: "#ff2d55", lost: "#ff3b30" }; // warna sistem Apple
 const JOBS = [
   { k: "salary", ms: "Makan gaji", en: "Salaried" },
   { k: "business", ms: "Berniaga", en: "Self-employed" },
@@ -387,7 +388,7 @@ const ICON = {
 /* ---------- Utama ---------- */
 function scoreData() {
   const all = live(), act = all.filter(c => !isDead(c)), today = todayISO(), ym = today.slice(0, 7);
-  const filled = c => c.name && c.phone && c.model && c.source && (isActive(c) ? c.followUp : true);
+  const filled = c => c.name && c.phone && c.model && (c.source || c.voc) && (isActive(c) ? c.followUp : true);
   const dataPct = act.length ? act.filter(filled).length / act.length : 1;
   const fu = all.filter(isActive);
   const followPct = fu.length ? fu.filter(c => c.followUp && c.followUp >= today).length / fu.length : 1;
@@ -458,7 +459,7 @@ function viewCustomers() {
   let list = all.filter(c => FILTER === "all" || inStat(c, FILTER));
   if (q) list = list.filter(c => (c.name || "").toLowerCase().includes(q) || regOf(c).toLowerCase().replace(/\s/g, "").includes(q.replace(/\s/g, "")) || (qd && waNum(c.phone).includes(qd.replace(/^0/, ""))));
   // Wan 13 Dis: susunan senarai ikut status (Pending Processing paling atas; Delivered, Disbursed, Loan Rejected di bawah; Lost paling bawah), dalam status sama yang terkini dahulu.
-  const RANK = ["pproc", "pdoc", "lou", "agree", "ehak", "jpj", "deliver", "disburse", "rejected", "lost"], rk = c => { const i = RANK.indexOf(c.status); return i < 0 ? RANK.length : i; };
+  const RANK = ["pproc", "pdoc", "lou", "agree", "ehak", "jpj", "ins", "deliver", "disburse", "rejected", "lost"], rk = c => { const i = RANK.indexOf(c.status); return i < 0 ? RANK.length : i; };
   list.sort((a, b) => rk(a) - rk(b) || (b.updatedAt || "").localeCompare(a.updatedAt || ""));
   const cnt = k => k === "all" ? all.length : all.filter(c => inStat(c, k)).length;
   return `<h1>${t("customers")}</h1><p class="sub">${t("ofRecords", { a: list.length, b: all.length })}</p>
@@ -934,6 +935,7 @@ function openDetail(id) {
   SHEET = { mode: "detail", id };
   loadJsPdf().catch(() => {}); // sedia untuk butang Share PDF
   if (c.chassis) loadEhak().catch(() => {}); // sedia untuk butang Generate e-Hak
+  if (c.voc) return openDetailVoc(c);
   const st = stat(c.status), d = docCount(c), docs = docList(c), fl = flowOf(c), si = fl.findIndex(x => x.k === c.status) + 1;
   const kv = (k, v) => `<div class="kv"><span>${k}</span><span>${v ? esc(v) : `<span class="mut">${t("notFilled")}</span>`}</span></div>`;
   const banks = (c.banks || []).join(", ");
@@ -973,6 +975,27 @@ function openDetail(id) {
   ${isActive(c) ? `<button class="btn" data-done="${c.id}">✓ ${t("doneFollow")}</button>` : ""}
   ${c.icDob || c.registerDate || c.renewDate ? `<button class="btn" data-calone="${c.id}">📅 ${t("calOne")}</button>` : ""}
   ${(c.logs || []).length ? `<div class="sec">${t("history")}</div><div class="card">${c.logs.slice(0, 15).map(l => `<div class="log">${fmtDate(l.t.slice(0, 10))} · ${esc(l.text)}</div>`).join("")}</div>` : ""}`;
+  openSheet(t("customers").replace(/s$/, ""), body, { label: t("close"), fn: closeSheet }, { label: t("edit"), fn: () => openForm(c.id) });
+}
+
+// Customer V.O.C (insurans sahaja): hanya data dari V.O.C + tarikh follow up, tanpa status jualan, dokumen, dealer, bank atau e-Hak.
+function openDetailVoc(c) {
+  const st = stat(c.status), kv = (k, v) => `<div class="kv"><span>${k}</span><span>${v ? esc(v) : `<span class="mut">${t("notFilled")}</span>`}</span></div>`;
+  const body = `
+  <div class="dhead"><div class="av">${esc(initials(c.name))}</div><h3>${esc(c.name)}</h3><div class="mut">${esc(c.phone || "")}</div>${c.notes && c.notes.trim() ? `<div class="dnote"><b>${t("fNotes")}</b>${esc(c.notes.trim())}</div>` : ""}
+    <div style="margin-top:8px"><span class="pill spill" style="--c:${STATUS_COLOR[st.k]}">${L(st)}</span></div></div>
+  <div class="acts">
+    <a class="act" ${c.phone ? `href="https://wa.me/${waNum(c.phone)}" target="_blank" rel="noopener"` : ""}>${ICON.chat}${t("whatsapp")}</a>
+    <a class="act" ${c.phone ? `href="tel:+${waNum(c.phone)}"` : ""}>${ICON.phone}${t("call")}</a>
+    <button class="act" data-edit="${c.id}">${ICON.pen}${t("edit")}</button></div>
+  <div class="sec">${t("details")}</div>
+  <div class="card">${kv(t("fBrand"), c.brand || "Toyota")}${kv(t("fModel"), c.model)}${kv(t("fChassis"), c.chassis)}${kv(t("fEngine"), c.engine)}${kv(t("fRegNo"), regOf(c))}${kv(t("fRegister"), fmtDate(c.registerDate))}${kv(t("followUp"), fmtDate(c.followUp))}</div>
+  <div class="sec">${t("personal")}</div>
+  <div class="card">${kv(t("fAddr"), c.address)}${kv(t("fIc"), c.ic ? maskIc(c.ic) : c.icLast4 ? "••••••-••-****" : "")}</div>
+  ${isActive(c) ? `<button class="btn" data-done="${c.id}">✓ ${t("doneFollow")}</button>` : ""}
+  ${c.registerDate ? `<button class="btn" data-calone="${c.id}">📅 ${t("calOne")}</button>` : ""}
+  ${(c.logs || []).length ? `<div class="sec">${t("history")}</div><div class="card">${c.logs.slice(0, 15).map(l => `<div class="log">${fmtDate(l.t.slice(0, 10))} · ${esc(l.text)}</div>`).join("")}</div>` : ""}`;
+  SHEET = { mode: "detail", id: c.id };
   openSheet(t("customers").replace(/s$/, ""), body, { label: t("close"), fn: closeSheet }, { label: t("edit"), fn: () => openForm(c.id) });
 }
 
@@ -1254,6 +1277,22 @@ function parseVoc(text) {
     else if (v.includes(" ")) { out.brandRaw = v.split(" ")[0]; out.modelRaw = v.slice(v.indexOf(" ") + 1).trim(); }
     if (!out.modelRaw) delete out.brandRaw;
   }
+  // No. Pendaftaran (plat): "VNK2204". Bukan "Tarikh Pendaftaran" / "Syarat Pendaftaran". Hanya diisi jika bentuknya plat (huruf + nombor).
+  const iPl = lines.findIndex(l => /n[o0]\.?\s*pendaftaran/i.test(l) && !/tarikh|syarat/i.test(l));
+  if (iPl >= 0) {
+    const v = (after(lines[iPl]) || lines[iPl].replace(/^.*pendaftaran\W*/i, "")).toUpperCase().replace(/[^A-Z0-9]/g, "");
+    if (/^[A-Z]{1,3}\d{1,4}[A-Z]?$/.test(v)) out.reg = v;
+  }
+  // No. Chasis / No. Enjin: "PN1BF8CY902046762 / 2NR0R63899". Chasis = 17 aksara (VIN tiada I, O, Q: OCR sering tersalah O dengan 0). Hanya diisi jika panjang betul.
+  const iCh = lines.findIndex(l => /chas/i.test(l) && /enj|engin/i.test(l));
+  if (iCh >= 0) {
+    let v = after(lines[iCh]); if (v === null) v = lines[iCh].replace(/^.*enj\w*\W*/i, "");
+    const tk = v.toUpperCase().split(/[\s\/|\\]+/).map(x => x.replace(/[^A-Z0-9]/g, "")).filter(x => x.length >= 5);
+    const ch = tk.find(x => x.length === 17) || tk.find(x => x.length >= 15 && x.length <= 18);
+    if (ch) { const f = ch.replace(/[OQ]/g, "0").replace(/I/g, "1"); if (f.length === 17) out.chassis = f; }
+    const en = tk.filter(x => x !== ch)[0];
+    if (en && en.length >= 6 && en.length <= 12) out.engine = en.replace(/O/g, "0");
+  }
   // Tarikh Pendaftaran (dd/mm/yyyy) dan Tahun Dibuat
   const iDt = lines.findIndex(l => /tarikh/i.test(l) && !/syarat/i.test(l));
   if (iDt >= 0) {
@@ -1264,7 +1303,7 @@ function parseVoc(text) {
   if (ym) out.year = ym[1];
   return out;
 }
-const vocFull = o => !!(o.name && o.ic && o.modelRaw && o.date);
+const vocFull = o => !!(o.name && o.ic && o.modelRaw && o.date && o.chassis);
 // Kata kunci label V.O.C dalam teks OCR: bilangan padanan menunjukkan sama ada arah gambar betul.
 const vocHits = txt => (String(txt).match(/pendaftaran|pemunya|berdaftar|alamat|chasis|enjin|kenderaan|jabatan|pengangkutan/gi) || []).length;
 // Putar canvas ikut darjah (0/90/180/270, ikut jam) dan skala semula ke lebar 1800 px.
@@ -1280,7 +1319,7 @@ function vocRotate(cv, deg, W) {
 // Beberapa bacaan (ambang berbeza) -> undi setiap medan pendek (nama, IC, model, tarikh, tahun); alamat dari bacaan yang paling lengkap (OCR kadang tersalah satu dua huruf, undian membetulkannya).
 function voteVoc(list) {
   const out = {}, norm = v => String(v).toUpperCase().replace(/\s+/g, " ");
-  ["name", "ic", "brandRaw", "modelRaw", "date", "year"].forEach(k => {
+  ["name", "ic", "brandRaw", "modelRaw", "date", "year", "chassis", "engine", "reg"].forEach(k => {
     const tally = {}; list.forEach((o, i) => { if (o[k]) { const n = norm(o[k]); (tally[n] = tally[n] || { v: o[k], n: 0, i }).n++; } });
     const best = Object.values(tally).sort((x, y) => y.n - x.n || x.i - y.i)[0]; if (best) out[k] = best.v;
   });
@@ -1310,8 +1349,21 @@ function applyVoc(o) {
     if (was !== c.model) c.colour = "";
     delete c.vsoModel; delete c.vsoFor;
   } else missing.push(t("fModel"));
+  if (o.reg) { c.regNo = o.reg; delete c.plate; } else missing.push(t("fRegNo"));
+  if (!SHEET.id || c.voc) { // customer baharu dari V.O.C = beli insurans sahaja, bukan kereta: borang ringkas, status Insurance Only, catatan automatik
+    c.voc = true; c.status = "ins";
+    if (!/toyota insurance package/i.test(c.notes || "")) c.notes = ((c.notes || "").trim() ? c.notes.trim() + "\n" : "") + "Toyota Insurance Package";
+  }
+  if (o.chassis) c.chassis = o.chassis; else missing.push(t("fChassis"));
+  if (o.engine) c.engine = o.engine; else missing.push(t("fEngine"));
   if (o.year) c.yearMake = o.year;
-  if (o.date) { c.registerDate = o.date; c.regAuto = ""; } else missing.push(t("fRegister"));
+  if (o.date) {
+    c.registerDate = o.date; c.regAuto = "";
+    // Wan 28 Dis: Next Follow Up diisi automatik = 30 hari sebelum ulang tahun register seterusnya (roadtax & insurans renew tahunan, sama jendela dengan peringatan renewal). Jika renewal kurang 30 hari lagi, kekalkan tarikh follow up sedia ada.
+    const today = todayISO(), md = o.date.slice(5, 10); let nx = "";
+    for (let y = +today.slice(0, 4); y <= +today.slice(0, 4) + 2 && !nx; y++) { const d = isoOf(y, md); if (d > today) nx = d; }
+    const fu = nx && addDays(nx, -30); if (fu && fu > today) c.followUp = fu;
+  } else missing.push(t("fRegister"));
   rerenderForm();
   toast(missing.length ? t("vocMiss") + missing.join(", ") : t("vocDone"));
   clearTimeout(toast.t); toast.t = setTimeout(() => { const el = $("#toast"); if (el) el.hidden = true; }, 7000);
@@ -1356,7 +1408,35 @@ async function runVoc(file) {
   } catch (e) { console.error(e); vocBusy(); toast(t("vocFail")); }
   finally { vocBusy(); if (worker) worker.terminate().catch(() => {}); }
 }
+function formHTMLVoc(c) {
+  const lists = carLists(c);
+  const cb = (name, label, val, ph) => `<label class="f cb"><span>${label}</span><input name="${name}" value="${esc(val || "")}" placeholder="${esc(ph)}" autocomplete="off">${lists[name].length ? `<button type="button" class="cbb" data-pick="${name}" aria-label="${esc(label)}"></button>` : ""}</label>`;
+  return `<div class="sec secrow"><span>${t("secCust")}</span><span class="vsobs"><button type="button" class="vsob" data-voc>${t("vocBtn")}</button></span></div>
+  <div class="fg">
+    <label class="f"><span>${t("fName")}</span><input name="name" placeholder="Wan Jasni" value="${esc(c.name || "")}" autocomplete="off"></label>
+    <div class="f2"><label class="f"><span>${t("fPhone")}</span><input name="phone" type="tel" inputmode="tel" placeholder="012-345 6789" value="${esc(c.phone || "")}"></label>
+      <label class="f"><span>${t("fIc")}</span><input name="ic" autocapitalize="characters" autocomplete="off" placeholder="${c.icLast4 && !c.ic ? "••••••-••-****" : t("ic12")}" value="${esc(c.ic ? maskIc(c.ic) : "")}" data-full="${esc(c.ic || "")}" maxlength="30"></label></div>
+    <label class="f"><span>${t("fAddr")}</span><textarea name="address" rows="3" placeholder="${t("optional")}">${esc(c.address || "")}</textarea></label>
+  </div>
+  <div class="sec">${t("secCar")}</div>
+  <div class="fg">
+    <div class="f2">${cb("brand", t("fBrand"), c.brand, "Toyota")}${cb("model", t("fModel"), c.model, t("typeOrPick"))}</div>
+    <div class="f2"><label class="f"><span>${t("fChassis")}</span><input name="chassis" placeholder="PM7LRNC1WSCP05102" value="${esc(c.chassis || "")}" autocapitalize="characters" autocomplete="off"></label>
+      <label class="f"><span>${t("fEngine")}</span><input name="engine" placeholder="4A91KCR9902" value="${esc(c.engine || "")}" autocapitalize="characters" autocomplete="off"></label></div>
+    <label class="f"><span>${t("fRegNo")}</span><input name="regNo" placeholder="${t("optional")}" value="${esc(regOf(c))}" autocapitalize="characters" autocomplete="off"></label>
+    <label class="f"><span>${t("fRegister")}</span><input name="registerDate" type="date" value="${esc(c.registerDate || "")}"></label>
+  </div>
+  <div class="sec">${t("followUp")}</div>
+  <div class="fg">
+    <label class="f"><span>${t("fNext")}</span><input name="followUp" type="date" value="${esc(c.followUp || "")}"></label>
+    <label class="f"><span>${t("fNotes")}</span><textarea name="notes" placeholder="${t("notesPh")}">${esc(c.notes || "")}</textarea></label>
+  </div>
+  <button class="btn" data-saveform>${t("save")}</button>
+  <button type="button" class="link" style="display:block;margin:14px auto" data-vocoff>${t("vocFullBtn")}</button>
+  ${SHEET.id ? `<button class="btn danger" data-delete="${SHEET.id}">${t("del")}</button>` : ""}`;
+}
 function formHTML(c) {
+  if (c.voc) return formHTMLVoc(c);
   const draftBar = SHEET.restored ? `<div class="draftbar"><span>↺ ${t("draftOn")}</span><button type="button" class="link" data-discard>${t("draftDiscard")}</button></div>` : "";
   // Wan 4 Dec: jenama, model, variant, warna boleh ditaip sendiri; senarai loan calculator jadi cadangan sahaja.
   const { m, g } = carOpts(c);
@@ -1891,6 +1971,7 @@ document.addEventListener("click", e => {
   if (d.pickbank !== undefined) return openBankPicker();
   if (d.vso !== undefined) return openVso();
   if (d.voc !== undefined) return openVoc();
+  if (d.vocoff !== undefined) { readForm(true); SHEET.c.voc = false; return rerenderForm(); }
   if (d.keyon !== undefined) return Drive.grantKey(SET.driveEmail).then(() => { toast(Drive.canRefresh() ? t("keyOk") : t("keyNone")); syncNow(false); }).catch(e => toast(t("syncErr") + e.message));
   if (d.signout !== undefined) { Drive.signOut(); SET.driveOn = false; SET.driveFileId = ""; SET.driveFolderFor = ""; SET.driveEmail = ""; SET.lastSync = ""; saveSet(); return render(); }
   if (d.csv !== undefined) return exportCSV();

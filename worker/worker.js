@@ -6,7 +6,7 @@
 // Tetapan (Cloudflare > Worker > Settings > Variables and Secrets):
 //   GOOGLE_CLIENT_ID      (Text)    : OAuth Client ID yang sama dengan config.js
 //   GOOGLE_CLIENT_SECRET  (Secret)  : client secret OAuth Client yang sama
-//   ALLOWED_ORIGINS       (Text)    : https://mohdridzuan87.github.io   (asingkan dengan koma jika lebih)
+//   ALLOWED_ORIGINS       (Text)    : https://mohdridzuan87.github.io,https://follow-up-customer.mohdridzuanjasni.workers.dev   (asingkan dengan koma)
 //
 // Laluan:
 //   POST /exchange  { code }           -> { access_token, expires_in, refresh_token }
