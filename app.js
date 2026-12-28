@@ -991,9 +991,9 @@ function openDetailVoc(c) {
     <a class="act" ${c.phone ? `href="tel:+${waNum(c.phone)}"` : ""}>${ICON.phone}${t("call")}</a>
     <button class="act" data-edit="${c.id}">${ICON.pen}${t("edit")}</button></div>
   <div class="sec">${t("details")}</div>
-  <div class="card">${kv(t("fBrand"), c.brand || "Toyota")}${kv(t("fModel"), c.model)}${kv(t("fVariant"), c.variant)}${kv(t("fChassis"), c.chassis)}${kv(t("fEngine"), c.engine)}${kv(t("fRegNo"), regOf(c))}${kv(t("fRegister"), fmtDate(c.registerDate))}${kv(t("followUp"), fmtDate(c.followUp))}</div>
+  <div class="card">${kv(t("fBrand"), c.brand || "Toyota")}${kv(t("fModel"), vocModelText(c))}${kv(t("fChassis"), c.chassis)}${kv(t("fEngine"), c.engine)}${kv(t("fRegNo"), regOf(c))}${kv(t("fRegister"), fmtDate(c.registerDate))}${kv(t("followUp"), fmtDate(c.followUp))}</div>
   <div class="sec">${t("personal")}</div>
-  <div class="card">${kv(t("fAddr"), c.address)}${kv(t("fIc"), c.ic ? maskIc(c.ic) : c.icLast4 ? "••••••-••-****" : "")}</div>
+  <div class="card">${kv(t("fAddr"), c.address)}${kv(t("fIc"), c.ic || (c.icLast4 ? "••••••-••-****" : ""))}</div>
   ${isActive(c) ? `<button class="btn" data-done="${c.id}">✓ ${t("doneFollow")}</button>` : ""}
   ${c.registerDate ? `<button class="btn" data-calone="${c.id}">📅 ${t("calOne")}</button>` : ""}
   ${(c.logs || []).length ? `<div class="sec">${t("history")}</div><div class="card">${c.logs.slice(0, 15).map(l => `<div class="log">${fmtDate(l.t.slice(0, 10))} · ${esc(l.text)}</div>`).join("")}</div>` : ""}`;
@@ -1410,6 +1410,8 @@ async function runVoc(file) {
   } catch (e) { console.error(e); vocBusy(); toast(t("vocFail")); }
   finally { vocBusy(); if (worker) worker.terminate().catch(() => {}); }
 }
+// Model dan variant digabung dalam satu medan (Wan 28 Dis): variant dari V.O.C sudah mengandungi nama model ("Vios 1.5G AT").
+const vocModelText = c => { const m = (c.model || "").trim(), v = (c.variant || "").trim(); return v ? (m && !v.toUpperCase().startsWith(m.toUpperCase()) ? m + " " + v : v) : m; };
 function formHTMLVoc(c) {
   const lists = carLists(c);
   const cb = (name, label, val, ph) => `<label class="f cb"><span>${label}</span><input name="${name}" value="${esc(val || "")}" placeholder="${esc(ph)}" autocomplete="off">${lists[name].length ? `<button type="button" class="cbb" data-pick="${name}" aria-label="${esc(label)}"></button>` : ""}</label>`;
@@ -1417,13 +1419,13 @@ function formHTMLVoc(c) {
   <div class="fg">
     <label class="f"><span>${t("fName")}</span><input name="name" placeholder="Wan Jasni" value="${esc(c.name || "")}" autocomplete="off"></label>
     <div class="f2"><label class="f"><span>${t("fPhone")}</span><input name="phone" type="tel" inputmode="tel" placeholder="012-345 6789" value="${esc(c.phone || "")}"></label>
-      <label class="f"><span>${t("fIc")}</span><input name="ic" autocapitalize="characters" autocomplete="off" placeholder="${c.icLast4 && !c.ic ? "••••••-••-****" : t("ic12")}" value="${esc(c.ic ? maskIc(c.ic) : "")}" data-full="${esc(c.ic || "")}" maxlength="30"></label></div>
+      <label class="f"><span>${t("fIc")}</span><input name="ic" autocapitalize="characters" autocomplete="off" placeholder="${c.icLast4 && !c.ic ? "••••••-••-****" : t("ic12")}" value="${esc(c.ic || "")}" maxlength="30"></label></div>
     <label class="f"><span>${t("fAddr")}</span><textarea name="address" rows="3" placeholder="${t("optional")}">${esc(c.address || "")}</textarea></label>
   </div>
   <div class="sec">${t("secCar")}</div>
   <div class="fg">
-    <div class="f2">${cb("brand", t("fBrand"), c.brand, "Toyota")}${cb("model", t("fModel"), c.model, t("typeOrPick"))}</div>
-    ${cb("variant", t("fVariant"), c.variant, t("typeOrPick"))}
+    ${cb("brand", t("fBrand"), c.brand, "Toyota")}
+    ${cb("variant", t("fModel"), vocModelText(c), t("typeOrPick"))}
     <div class="f2"><label class="f"><span>${t("fChassis")}</span><input name="chassis" placeholder="PM7LRNC1WSCP05102" value="${esc(c.chassis || "")}" autocapitalize="characters" autocomplete="off"></label>
       <label class="f"><span>${t("fEngine")}</span><input name="engine" placeholder="4A91KCR9902" value="${esc(c.engine || "")}" autocapitalize="characters" autocomplete="off"></label></div>
     <label class="f"><span>${t("fRegNo")}</span><input name="regNo" placeholder="${t("optional")}" value="${esc(regOf(c))}" autocapitalize="characters" autocomplete="off"></label>
@@ -1538,6 +1540,8 @@ function readForm(draft) {
     if (n === "louRef" || n === "claim" || n === "dealerCo") { c[n] = el.value.trim().toUpperCase(); return; }
     c[n] = n === "name" ? properCase(el.value) : el.value.trim();
   });
+  // Borang V.O.C: satu medan Model + Variant disimpan sebagai variant; model diterbitkan semula daripadanya.
+  if (c.voc && c.variant && f.querySelector("[name=variant]") && !f.querySelector("[name=model]")) { const r = vocCar({ brandRaw: String(c.brand || "Toyota").toUpperCase(), modelRaw: c.variant.toUpperCase() }); if (r.model) c.model = r.model; }
   // Bank submit yang baru ditaip (belum ditekan Enter) turut dimasukkan sebelum simpan/render semula.
   const ba = f.querySelector("[data-bankadd]"); if (!draft && ba && ba.value.trim()) { addBank(c, ba.value); ba.value = ""; }
 }
