@@ -226,6 +226,29 @@
     return r.json();
   }
 
+  // ---- Salinan V.O.C customer (Wan 28 Dis): folder berasingan dalam Drive, dicipta jika belum ada ----
+  // Skop drive.file hanya nampak folder/fail yang app ini cipta sendiri. Folder dengan nama sama yang dicipta manual TIDAK kelihatan kepada app.
+  const docFolderName = () => (window.FUC_CONFIG || {}).vocFolderName || "Follow Up Customer App";
+  let docFolderId = "";
+  async function docFolder() {
+    if (docFolderId) return docFolderId;
+    const q = encodeURIComponent(`name='${docFolderName().replace(/'/g, "\\'")}' and mimeType='application/vnd.google-apps.folder' and trashed=false`);
+    const j = await (await api(`${API}?q=${q}&spaces=drive&fields=files(id)&orderBy=createdTime&pageSize=5`)).json();
+    if (j.files && j.files[0]) return (docFolderId = j.files[0].id);
+    const r = await api(`${API}?fields=id`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name: docFolderName(), mimeType: "application/vnd.google-apps.folder", description: "Salinan V.O.C customer (app Follow Up Cust)" }) });
+    return (docFolderId = (await r.json()).id);
+  }
+  // Muat naik satu fail (maks ±5 MB, kaedah multipart) ke folder V.O.C.
+  async function upload(name, blob, mime) {
+    const parent = await docFolder();
+    const meta = { name, mimeType: mime, parents: [parent], description: "V.O.C customer (app Follow Up Cust)" };
+    const b = "fucb" + Math.random().toString(36).slice(2);
+    const body = new Blob([`--${b}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify(meta)}\r\n--${b}\r\nContent-Type: ${mime}\r\n\r\n`, blob, `\r\n--${b}--`]);
+    const r = await api(`${UP}?uploadType=multipart&fields=id,name`, { method: "POST", headers: { "Content-Type": "multipart/related; boundary=" + b }, body });
+    return r.json();
+  }
+  async function download(id) { return (await api(`${API}/${id}?alt=media`)).blob(); }
+
   async function email() {
     try {
       const r = await api("https://www.googleapis.com/oauth2/v3/userinfo");
@@ -248,6 +271,6 @@
     await gisReady();
     return codeGrant(id, hint);
   }
-  window.Drive = { clientId, fileName, folderName, folder, toFolder, getToken, findFile, findFiles, copy, meta, read, create, update, email, signOut,
+  window.Drive = { clientId, fileName, folderName, folder, toFolder, getToken, findFile, findFiles, copy, meta, read, create, update, email, signOut, docFolder, upload, download,
     hasToken, canRefresh, grantKey, hasServer: () => !!server(), connected: () => hasToken() || canRefresh() };
 })();

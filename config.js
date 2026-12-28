@@ -7,6 +7,8 @@ window.FUC_CONFIG = {
   driveFileName: "Data Follow Up Customer",
   // Folder dalam Google Drive Wan untuk semua fail app (data + salinan sandaran).
   driveFolderName: "SA Hub Data",
+  // Folder Drive untuk salinan V.O.C customer (dicipta oleh app jika belum ada).
+  vocFolderName: "Follow Up Customer App",
   // Data model & warna diambil terus dari toyota-loan-calculator (cars.js = salinan sandaran).
   carsSource: "https://mohdridzuan87.github.io/toyota-loan-calculator/",
   // Kunci kekal Google Drive: URL Cloudflare Worker (worker/BACA-SAYA.md). Kosong = cara lama (sambung semula selepas 1 jam).
