@@ -10,4 +10,6 @@ for (const f of FILES) fs.copyFileSync(path.join(root, f), path.join(dist, f));
 for (const d of DIRS) fs.cpSync(path.join(root, d), path.join(dist, d), { recursive: true });
 fs.writeFileSync(path.join(dist, "_headers"), "/*\n  Cache-Control: no-cache\n/vendor/*\n  Cache-Control: public, max-age=31536000, immutable\n");
 
-execSync("npx wrangler deploy", { stdio: "inherit", cwd: root, env: { ...process.env, WRANGLER_HIDE_BANNER: "true" } });
+// .dist dipadam selepas deploy: ia salinan fail app sahaja, dan jangan masuk sandaran Drive/GitHub (imbasan rahsia salah kesan fon base64 di dalamnya).
+try { execSync("npx wrangler deploy", { stdio: "inherit", cwd: root, env: { ...process.env, WRANGLER_HIDE_BANNER: "true" } }); }
+finally { fs.rmSync(dist, { recursive: true, force: true }); }
