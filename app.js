@@ -1236,7 +1236,7 @@ function parseVoc(text) {
     if (v.replace(/[^A-Za-z]/g, "").length >= 3) out.name = properCase(v);
     // Alamat: baris selepas nama sehingga baris No. Chasis / No. Enjin (maks 4 baris)
     const rows = []; let k = iName + 1;
-    for (; k < lines.length && rows.length < 4; k++) { if (/chas|enjin|engin/i.test(lines[k])) break; rows.push(lines[k]); }
+    for (; k < lines.length && rows.length < 6; k++) { if (/chas|enjin|engin/i.test(lines[k])) break; rows.push(lines[k]); }
     const adr = rows.map((r, i) => {
       if (i === 0) { const a = after(r); if (a !== null) r = a; else r = r.replace(/^[^\s]{4,7}\s+(?=\S)/, m0 => /^a[l1i]a?[mn]\w{1,3}\s$/i.test(m0) ? "" : m0); }
       return junk(r).replace(/[^A-Za-z0-9 ,./()'-]/g, " ").replace(/^[^A-Za-z0-9]+/, "").replace(/\s+/g, " ").trim().split(" ").filter((w, j, a) => !(w === w.toLowerCase() && /^[a-z]+$/.test(w) && w.length <= 4 && (j === a.length - 1 || j === 0))).join(" ").toUpperCase();
@@ -1265,6 +1265,18 @@ function parseVoc(text) {
   return out;
 }
 const vocFull = o => !!(o.name && o.ic && o.modelRaw && o.date);
+// Kata kunci label V.O.C dalam teks OCR: bilangan padanan menunjukkan sama ada arah gambar betul.
+const vocHits = txt => (String(txt).match(/pendaftaran|pemunya|berdaftar|alamat|chasis|enjin|kenderaan|jabatan|pengangkutan/gi) || []).length;
+// Putar canvas ikut darjah (0/90/180/270, ikut jam) dan skala semula ke lebar 1800 px.
+function vocRotate(cv, deg, W) {
+  W = W || 1800;
+  if (!deg && cv.width === W) return cv;
+  const swap = deg === 90 || deg === 270, rw = swap ? cv.height : cv.width, rh = swap ? cv.width : cv.height, k = W / rw;
+  const o = document.createElement("canvas"); o.width = W; o.height = Math.round(rh * k);
+  const g = o.getContext("2d", { willReadFrequently: true });
+  g.translate(o.width / 2, o.height / 2); g.rotate(deg * Math.PI / 180); g.scale(k, k); g.drawImage(cv, -cv.width / 2, -cv.height / 2);
+  return o;
+}
 // Beberapa bacaan (ambang berbeza) -> undi setiap medan pendek (nama, IC, model, tarikh, tahun); alamat dari bacaan yang paling lengkap (OCR kadang tersalah satu dua huruf, undian membetulkannya).
 function voteVoc(list) {
   const out = {}, norm = v => String(v).toUpperCase().replace(/\s+/g, " ");
@@ -1315,15 +1327,26 @@ async function runVoc(file) {
   try {
     vocBusy(t("vocLoad"));
     await loadScriptOnce(OCR_DIR + "tesseract.min.js");
-    worker = await window.Tesseract.createWorker("eng", 1, { workerPath: OCR_DIR + "worker.min.js", corePath: OCR_DIR, langPath: OCR_DIR, logger: m => { if (m.status === "recognizing text") vocBusy(t("vocRead") + " " + Math.round(m.progress * 100) + "%"); } });
+    let tries = 0; // nombor bacaan, dipapar supaya jelas app tidak tersangkut
+    worker = await window.Tesseract.createWorker("eng", 1, { workerPath: OCR_DIR + "worker.min.js", corePath: OCR_DIR, langPath: OCR_DIR, logger: m => { if (m.status === "recognizing text") vocBusy(t("vocRead") + (tries > 1 ? " (" + tries + ")" : "") + " " + Math.round(m.progress * 100) + "%"); } });
+    const read = async (cv, thr) => { tries++; return (await worker.recognize(vocBinarize(cv, thr))).data.text; };
     let res = {}, pages = 1;
     for (let p = 1; p <= Math.min(pages, 3) && !vocFull(res); p++) {
       const pg = await vocPage(file, p); pages = pg.pages;
-      const list = [], same = k => list[0][k] && list[0][k] === list[1][k];
-      for (const thr of [120, 0, 150]) { // 120 = ambang tetap (terbaik pada sampel JPJ), 0 = Otsu, 150 = pemutus
-        const r = await worker.recognize(vocBinarize(pg.canvas, thr));
-        list.push(parseVoc(r.data.text));
-        if (list.length === 2 && ["name", "ic", "modelRaw", "date"].every(same)) break; // dua bacaan sama = yakin
+      // Wan 28 Dis: gambar tangkap skrin MyJPJ selalu PUTAR sisi. Cuba arah ikut bentuk gambar (landskap: 0/180, potret: 90/270); berhenti sebaik kata kunci V.O.C jumpa, jadi sijil biasa hanya satu bacaan.
+      const order = pg.canvas.width >= pg.canvas.height ? [0, 180, 90, 270] : [90, 270, 0, 180];
+      let best = { deg: 0, hits: -1 };
+      for (const deg of order) { // probe kecil (900 px, ±1 s) untuk cari arah; bacaan penuh hanya sekali
+        const hits = vocHits((await worker.recognize(vocBinarize(vocRotate(pg.canvas, deg, 900), 120))).data.text);
+        if (hits > best.hits) best = { deg, hits };
+        if (hits >= 3) break;
+      }
+      if (best.hits < 2) continue; // bukan muka depan V.O.C: cuba halaman seterusnya (PDF)
+      best.cv = vocRotate(pg.canvas, best.deg, 1800);
+      const list = [parseVoc(await read(best.cv, 120))];
+      for (const thr of [0, 150]) { // ada medan hilang: baca semula dengan ambang lain dan undi
+        if (vocFull(voteVoc(list))) break;
+        list.push(parseVoc(await read(best.cv, thr)));
       }
       const nv = voteVoc(list); if (Object.keys(nv).length >= Object.keys(res).length) res = nv; // halaman kemudian (cth cukai jalan) tidak menimpa halaman V.O.C
     }
