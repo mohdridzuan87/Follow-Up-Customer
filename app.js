@@ -985,6 +985,7 @@ function openDetailVoc(c) {
   const st = stat(c.status), kv = (k, v) => `<div class="kv"><span>${k}</span><span>${v ? esc(v) : `<span class="mut">${t("notFilled")}</span>`}</span></div>`;
   const body = `
   <div class="dhead"><div class="av">${esc(initials(c.name))}</div><h3>${esc(c.name)}</h3><div class="mut">${esc(c.phone || "")}</div>${c.notes && c.notes.trim() ? `<div class="dnote"><b>${t("fNotes")}</b>${esc(c.notes.trim())}</div>` : ""}
+    <div class="dbtns"><button type="button" class="dbtn" data-pdf="${c.id}">${ICON.chat}${t("pdfBtn")}</button><button type="button" class="dbtn" data-vcf="${c.id}">${ICON.contact}${t("vcfBtn")}</button></div>
     <div style="margin-top:8px"><span class="pill spill" style="--c:${STATUS_COLOR[st.k]}">${L(st)}</span></div></div>
   <div class="acts">
     <a class="act" ${c.phone ? `href="https://wa.me/${waNum(c.phone)}" target="_blank" rel="noopener"` : ""}>${ICON.chat}${t("whatsapp")}</a>
@@ -1360,7 +1361,7 @@ function applyVoc(o) {
   }
   if (o.chassis) c.chassis = o.chassis; else missing.push(t("fChassis"));
   if (o.engine) c.engine = o.engine; else missing.push(t("fEngine"));
-  if (o.year) c.yearMake = o.year;
+  c.yearMake = o.year || ""; // tahun dibuat hanya jika dibaca dari sijil (jangan guna tahun semasa lalai)
   if (o.date) {
     c.registerDate = o.date; c.regAuto = "";
     // Wan 28 Dis: Next Follow Up diisi automatik = 30 hari sebelum ulang tahun register seterusnya (roadtax & insurans renew tahunan, sama jendela dengan peringatan renewal). Jika renewal kurang 30 hari lagi, kekalkan tarikh follow up sedia ada.
@@ -1895,12 +1896,19 @@ async function genEhak(c) {
   setTimeout(() => URL.revokeObjectURL(a.href), 4000); toast(t("ehakSaved"));
 }
 // Google Contacts: fail vCard (.vcf). Android: buka fail > Contacts > simpan ke akaun Google. iPhone: Add to Contacts.
-// Nota: IC, kereta (model/variant/warna) dan no. plat dalam Notes kenalan.
+// Nota: semua maklumat customer yang diisi (IC, kereta, chasis, enjin, tarikh, status, catatan dll) dalam Notes kenalan.
 function vcfOf(c) {
   const e = s => String(s || "").replace(/\\/g, "\\\\").replace(/\r?\n/g, "\\n").replace(/([,;])/g, "\\$1");
   const car = [c.brand && !/^toyota$/i.test(c.brand) ? c.brand : "Toyota", c.variant || c.model].filter(Boolean).join(" ");
-  const note = [c.ic ? "IC: " + c.ic : "", c.model || c.variant ? "Car: " + car + (c.model && c.variant && !c.variant.startsWith(c.model) ? " (" + c.model + ")" : "") : "",
-    c.yearMake ? "Year Make: " + c.yearMake : "", c.colour ? "Colour: " + c.colour : "", regOf(c) ? "Reg No.: " + regOf(c) : ""].filter(Boolean).join("\n");
+  // Wan 28 Dis: semua maklumat customer yang diisi masuk dalam Notes kenalan (setiap medan satu baris, yang kosong dilangkau).
+  const pairs = [["IC", c.ic], ["Birthday", c.icDob ? fmtDate(c.icDob) : ""], ["Address", c.address], ["Email", c.email], ["Job", c.job ? L(jobOf(c.job) || {}) : ""],
+    ["Status", L(stat(c.status))], ["Source", srcName(c.source)],
+    ["Car", c.model || c.variant ? car + (c.model && c.variant && !c.variant.startsWith(c.model) ? " (" + c.model + ")" : "") : ""], ["Year Make", c.yearMake], ["Colour", c.colour],
+    ["Chassis No.", c.chassis], ["Engine No.", c.engine], ["Reg No.", regOf(c)], ["Registered Date", c.registerDate ? fmtDate(c.registerDate) : ""], ["Renewal Date", c.renewDate ? fmtDate(c.renewDate) : ""],
+    ...(c.voc ? [] : [["LOU Ref", c.louRef], ["LOU Date", c.louDate ? fmtDate(c.louDate) : ""], ["Claim", c.claim],
+    ["Payment", c.payment === "cash" ? "Cash" : c.payment === "loan" ? "Loan" : ""], ["Banks", (c.banks || []).join(", ")], ["Bank Approved", c.bankApproved], ["Banker", c.banker], ["Submit Date", c.submitDate ? fmtDate(c.submitDate) : ""]]),
+    ["Next Follow Up", c.followUp ? fmtDate(c.followUp) : ""], ["Notes", (c.notes || "").trim()]];
+  const note = pairs.filter(x => x[1]).map(x => x[0] + ": " + x[1]).join("\n");
   const L2 = ["BEGIN:VCARD", "VERSION:3.0", `N:;${e(c.name)};;;`, `FN:${e(c.name)}`];
   if (c.phone) L2.push(`TEL;TYPE=CELL:+${waNum(c.phone)}`);
   if (c.email) L2.push(`EMAIL;TYPE=INTERNET:${e(c.email)}`);
